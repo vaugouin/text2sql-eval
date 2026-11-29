@@ -1,0 +1,11 @@
+-- new-evaluations-416-director-attribution.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-11-29 08:47:37 +0100
+--
++-------------------+----------------------------+-------------------------------------------------------------+-------------------------------------------------------------------+
+| ID_T2S_EVALUATION | ID_T2S_EVALUATION_CATEGORY | QUESTION                                                    | ASSERTIONS_QUERY_RESULT                                           |
++-------------------+----------------------------+-------------------------------------------------------------+-------------------------------------------------------------------+
+|              2967 |                          4 | What are the 5 longest films directed by Christopher Nolan? | ID_MOVIE NOT IN (126444) AND COUNT(*) == 5                        |
+|              2968 |                          4 | What are the 3 longest films directed by Ridley Scott?      | ID_MOVIE NOT IN (126444) AND COUNT(*) == 3                        |
+|              2969 |                          4 | What is Christopher Nolan's longest film?                   | ID_MOVIE NOT IN (126444, 791373, 209112, 49521) AND COUNT(*) == 1 |
+|              2970 |                          4 | What is the longest film directed by Mike Leigh?            | ID_MOVIE NOT IN (126444) AND COUNT(*) == 1                        |
++-------------------+----------------------------+-------------------------------------------------------------+-------------------------------------------------------------------+
