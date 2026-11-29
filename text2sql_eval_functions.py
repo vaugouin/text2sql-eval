@@ -657,6 +657,31 @@ def _evaluate_comparison_assertion(df: pd.DataFrame, assertion: str) -> dict:
     }
 
 
+DETAIL_MAX_CHARS = 2000  # T_WC_T2S_EVALUATION_EXECUTION.ASSERTIONS_RESULT_DETAILED is varchar(2000)
+
+
+def fit_detail_for_db(text: str, limit: int = DETAIL_MAX_CHARS) -> str:
+    """TEXT2SQL-EVAL-008: keep the detail within the column, or MariaDB refuses the whole phase-20
+    UPDATE (error 1406) and the score, timings and tokens of the row are lost in silence.
+    The `SQL query:` lines are shortened first (the SQL is in JSON_RESULT anyway), so the verdict
+    lines survive; only if that is not enough is the text cut at the end."""
+    if text is None or len(text) <= limit:
+        return text
+    marker = " [...]"
+    lines = text.split("\n")
+    for i, line in enumerate(lines):
+        excess = len("\n".join(lines)) - limit
+        if excess <= 0:
+            break
+        if line.startswith("SQL query: "):
+            keep = max(len("SQL query: "), len(line) - excess - len(marker))
+            lines[i] = line[:keep] + marker
+    text = "\n".join(lines)
+    if len(text) > limit:
+        text = text[: limit - len(marker)] + marker
+    return text
+
+
 def format_detailed_results_for_db(detailed_results: list[dict], overall_pass: bool) -> str:
     """Format assertion results into a readable summary string for database storage."""
     lines = []

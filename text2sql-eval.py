@@ -1503,7 +1503,8 @@ try:
                             if len(scores_for_total) > 0:
                                 assertions_total_score = 1 if all(s == 1 for s in scores_for_total) else 0
                                 arrevalexeccouples["ASSERTIONS_TOTAL_SCORE"] = assertions_total_score
-                            arrevalexeccouples["ASSERTIONS_RESULT_DETAILED"] = detailed_results_string  # NEW: Store detailed results
+                            # TEXT2SQL-EVAL-008: varchar(2000), an overflow loses the whole UPDATE.
+                            arrevalexeccouples["ASSERTIONS_RESULT_DETAILED"] = t2s_eval.fit_detail_for_db(detailed_results_string)
                             def _safe_float(v):
                                 """Convert optional timing values to floats while preserving ``None``."""
                                 try:
