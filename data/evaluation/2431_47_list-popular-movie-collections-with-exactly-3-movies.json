@@ -7,11 +7,11 @@
   "assertions": {
     "entity_extraction": null,
     "sql_query": null,
-    "query_result": "ID_T2S_COLLECTION IN (71, 2876, 67, 70, 1875, 716, 2286, 3839)",
+    "query_result": "ID_T2S_COLLECTION IN (716, 2876, 67, 71, 70, 1875, 2286, 651)",
     "result_shape": null
   },
   "assertion_refresh_sql": "SELECT DISTINCT c.ID_T2S_COLLECTION FROM T_WC_T2S_COLLECTION c WHERE c.MOVIE_COUNT = 3 ORDER BY c.POPULARITY DESC LIMIT 8",
-  "assertion_refresh_last": "2026-11-15T03:54:23",
+  "assertion_refresh_last": "2026-11-28T03:51:49",
   "comment": null,
   "keywords": null,
   "keywords_auto": null,

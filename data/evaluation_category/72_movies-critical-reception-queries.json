@@ -1,0 +1,17 @@
+{
+  "evaluation_category_id": 72,
+  "description": "Movies - Critical Reception Queries",
+  "description_fr": "Films - Questions sur l'accueil critique",
+  "lang": null,
+  "id_parent": 1,
+  "comment": null,
+  "keywords": null,
+  "keywords_auto": null,
+  "display_order": 80,
+  "dat_creat": "2026-11-28",
+  "tim_updated": "2026-11-28T18:38:56",
+  "deleted": 0,
+  "id_creator": 1,
+  "id_owner": 1,
+  "id_user_updated": 1
+}

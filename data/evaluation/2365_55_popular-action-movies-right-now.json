@@ -7,11 +7,11 @@
   "assertions": {
     "entity_extraction": "seteq(entity_keys($), [&quot;Movie_genre1&quot;]) AND matches($.Movie_genre1, /^Action$/i)",
     "sql_query": null,
-    "query_result": "ID_MOVIE IN (1368337, 969681, 1058424, 1507696, 1244523, 1381071, 1616687, 656908)",
+    "query_result": "ID_MOVIE IN (1726, 801688, 1368337, 1300968, 969681, 1003596, 1058424, 1507696)",
     "result_shape": null
   },
   "assertion_refresh_sql": "SELECT DISTINCT T_WC_T2S_MOVIE.ID_MOVIE FROM T_WC_T2S_MOVIE JOIN T_WC_T2S_MOVIE_GENRE ON T_WC_T2S_MOVIE.ID_MOVIE = T_WC_T2S_MOVIE_GENRE.ID_MOVIE WHERE T_WC_T2S_MOVIE_GENRE.ID_GENRE = 28 ORDER BY T_WC_T2S_MOVIE.POPULARITY DESC LIMIT 8",
-  "assertion_refresh_last": "2026-11-15T03:54:20",
+  "assertion_refresh_last": "2026-11-28T03:51:47",
   "comment": null,
   "keywords": null,
   "keywords_auto": null,

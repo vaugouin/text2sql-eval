@@ -7,11 +7,11 @@
   "assertions": {
     "entity_extraction": null,
     "sql_query": null,
-    "query_result": "ID_PERSON IN (1532, 887, 5657, 5667, 5293, 1776, 4785, 1332415, 112, 36422, 8690, 52842, 5950, 5659, 1461, 71555, 17881, 10297, 11090, 193, 368, 1245, 230436, 11115, 6588, 1303037, 56209, 1540615, 5664, 35159, 3388, 138, 4971, 168874, 1769, 17039, 5671, 1032, 12094, 124748, 5779, 39012, 5301, 208519, 1243, 61955, 5656, 1248, 64948, 5658)",
+    "query_result": "ID_PERSON IN (1532, 887, 5657, 5667, 5293, 1776, 4785, 36422, 1332415, 112, 5950, 52842, 5659, 71555, 1461, 17881, 10297, 11090, 8690, 193, 230436, 11115, 6588, 368, 35159, 5664, 56209, 1245, 168874, 17039, 12094, 4971, 1303037, 5671, 124748, 39012, 208519, 1540615, 5779, 3388, 5301, 138, 5656, 1769, 61955, 1032, 5658, 64948, 1243, 155532)",
     "result_shape": null
   },
   "assertion_refresh_sql": "SELECT DISTINCT T_WC_T2S_PERSON.ID_PERSON, COUNT(DISTINCT pm_other.ID_MOVIE) AS SHARED_MOVIE_COUNT FROM T_WC_T2S_PERSON p_named JOIN T_WC_T2S_PERSON_MOVIE pm_named ON pm_named.ID_PERSON = p_named.ID_PERSON JOIN T_WC_T2S_PERSON_MOVIE pm_other ON pm_other.ID_MOVIE = pm_named.ID_MOVIE JOIN T_WC_T2S_PERSON ON T_WC_T2S_PERSON.ID_PERSON = pm_other.ID_PERSON JOIN T_WC_T2S_MOVIE ON T_WC_T2S_MOVIE.ID_MOVIE = pm_named.ID_MOVIE WHERE p_named.PERSON_NAME = &#039;Wes Anderson&#039; AND pm_named.CREDIT_TYPE = &#039;cast&#039; AND pm_other.CREDIT_TYPE = &#039;cast&#039; AND pm_other.ID_PERSON &lt;&gt; p_named.ID_PERSON AND (T_WC_T2S_MOVIE.IS_DOCUMENTARY = 1 OR pm_named.CAST_CHARACTER NOT IN (&#039;Self&#039;, &#039;Himself&#039;, &#039;Herself&#039;, &#039;(archive footage)&#039;, &#039;Self (archive footage)&#039;, &#039;Self (archive footage) (uncredited)&#039;, &#039;Self (uncredited)&#039;)) AND (T_WC_T2S_MOVIE.IS_DOCUMENTARY = 1 OR pm_other.CAST_CHARACTER NOT IN (&#039;Self&#039;, &#039;Himself&#039;, &#039;Herself&#039;, &#039;(archive footage)&#039;, &#039;Self (archive footage)&#039;, &#039;Self (archive footage) (uncredited)&#039;, &#039;Self (uncredited)&#039;)) GROUP BY T_WC_T2S_PERSON.ID_PERSON, T_WC_T2S_PERSON.PERSON_NAME, T_WC_T2S_PERSON.POPULARITY, T_WC_T2S_PERSON.KNOWN_FOR_DEPARTMENT, T_WC_T2S_PERSON.BIRTH_YEAR, T_WC_T2S_PERSON.DEATH_YEAR, T_WC_T2S_PERSON.PROFILE_PATH ORDER BY SHARED_MOVIE_COUNT DESC LIMIT 50;",
-  "assertion_refresh_last": "2026-11-15T03:54:17",
+  "assertion_refresh_last": "2026-11-28T03:51:44",
   "comment": null,
   "keywords": null,
   "keywords_auto": null,
