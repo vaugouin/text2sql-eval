@@ -1,0 +1,22 @@
+-- new-evaluations-production-facts-20261201.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-01 17:36:10 +0100
+--
++-------------------+----------------------------------------------------------------------+------------------------------------------------------------------------------------+
+| ID_T2S_EVALUATION | QUESTION                                                             | ASSERTIONS_SQL_QUERY                                                               |
++-------------------+----------------------------------------------------------------------+------------------------------------------------------------------------------------+
+|              2971 | Which roles did Tom Selleck turn down?                               | (?is)(?=.*\bT_WC_T2S_MOVIE_CASTING_CANDIDATE\b)(?=.*\bID_CASTING_STATUS\s*=\s*2\b) |
+|              2972 | How many roles did Will Smith turn down?                             | (?is)(?=.*\bT_WC_T2S_MOVIE_CASTING_CANDIDATE\b)(?=.*\bID_CASTING_STATUS\s*=\s*2\b) |
+|              2973 | Which actors were considered to voice Buzz Lightyear in Toy Story?   | (?is)(?=.*\bT_WC_T2S_MOVIE_CASTING_CANDIDATE\b)(?=.*\bID_CASTING_STATUS\s*=\s*4\b) |
+|              2974 | Who was first cast as Marty McFly in Back to the Future?             | (?is)(?=.*\bT_WC_T2S_MOVIE_CASTING_CANDIDATE\b)(?=.*\bID_CASTING_STATUS\s*=\s*5\b) |
+|              2975 | Which actors auditioned for Star Wars without getting the part?      | (?is)(?=.*\bT_WC_T2S_MOVIE_CASTING_CANDIDATE\b)(?=.*\bID_CASTING_STATUS\s*=\s*3\b) |
+|              2976 | Which films did Sean Connery turn down?                              | (?is)(?=.*\bT_WC_T2S_MOVIE_CASTING_CANDIDATE\b)(?=.*\bID_CASTING_STATUS\s*=\s*2\b) |
+|              2977 | Which films had a death during production?                           | (?is)(?=.*\bID_PRODUCTION_LABEL\s*=\s*8\b)                                         |
+|              2978 | Which films had their director replaced during production?           | (?is)(?=.*\bID_PRODUCTION_LABEL\s*=\s*2\b)                                         |
+|              2979 | Which Ridley Scott films had reshoots?                               | (?is)(?=.*\bID_PRODUCTION_LABEL\s*=\s*1\b)                                         |
+|              2980 | Which horror films had a troubled production?                        | (?is)(?=.*\bID_PRODUCTION_LABEL\s*=\s*4\b)                                         |
+|              2981 | How many films were stuck in development hell?                       | (?is)(?=.*\bID_PRODUCTION_LABEL\s*=\s*5\b)                                         |
+|              2982 | Which Christopher Nolan films used practical effects instead of CGI? | (?is)(?=.*\bID_PRODUCTION_LABEL\s*=\s*12\b)                                        |
+|              2983 | Which films were shot in chronological order?                        | (?is)(?=.*\bID_PRODUCTION_LABEL\s*=\s*11\b)                                        |
+|              2984 | Which 1970s films had largely improvised dialogue?                   | (?is)(?=.*\bID_PRODUCTION_LABEL\s*=\s*10\b)                                        |
+|              2985 | Which films did Tom Selleck star in?                                 | (?is)(?!.*\bT_WC_T2S_MOVIE_CASTING_CANDIDATE\b)(?!.*\bID_PRODUCTION_LABEL\b)       |
++-------------------+----------------------------------------------------------------------+------------------------------------------------------------------------------------+
