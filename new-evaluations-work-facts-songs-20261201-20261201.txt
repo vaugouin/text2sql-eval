@@ -1,0 +1,22 @@
+-- new-evaluations-work-facts-songs-20261201.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-01 18:06:03 +0100
+--
++-------------------+------------------------------------------------------------+-------------------------------------------------------------------------------------------------+
+| ID_T2S_EVALUATION | QUESTION                                                   | ASSERTIONS_SQL_QUERY                                                                            |
++-------------------+------------------------------------------------------------+-------------------------------------------------------------------------------------------------+
+|              2986 | Which films influenced Star Wars?                          | (?is)(?=.*\bT_WC_T2S_WORK_INFLUENCE\b)                                                          |
+|              2987 | Which films were influenced by Psycho?                     | (?is)(?=.*\bT_WC_T2S_WORK_INFLUENCE\b)                                                          |
+|              2988 | Which films pay homage to Vertigo?                         | (?is)(?=.*\bT_WC_T2S_WORK_INFLUENCE\b)(?=.*\bID_INFLUENCE_RELATION\s*=\s*3\b)                   |
+|              2989 | Which films are parodies of other films?                   | (?is)(?=.*\bT_WC_T2S_WORK_INFLUENCE\b)(?=.*\bID_INFLUENCE_RELATION\s*=\s*4\b)                   |
+|              2990 | Which Quentin Tarantino films reference other films?       | (?is)(?=.*\bT_WC_T2S_WORK_INFLUENCE\b)(?=.*\bID_INFLUENCE_RELATION\s*=\s*5\b)                   |
+|              2991 | Which films have a director's cut?                         | (?is)(?=.*\bT_WC_T2S_MOVIE_VERSION\b)(?=.*\bID_VERSION_TYPE\s*=\s*2\b)                          |
+|              2992 | Which films have a director's cut longer than three hours? | (?is)(?=.*\bT_WC_T2S_MOVIE_VERSION\b)(?=.*\bID_VERSION_TYPE\s*=\s*2\b)(?=.*\bRUNTIME_MINUTES\b) |
+|              2993 | Which black-and-white films were colorized?                | (?is)(?=.*\bT_WC_T2S_MOVIE_VERSION\b)(?=.*\bID_VERSION_TYPE\s*=\s*9\b)                          |
+|              2994 | Which films have an alternate ending?                      | (?is)(?=.*\bT_WC_T2S_MOVIE_VERSION\b)(?=.*\bID_VERSION_TYPE\s*=\s*7\b)                          |
+|              2995 | Which 1980s films were restored in 4K?                     | (?is)(?=.*\bT_WC_T2S_MOVIE_VERSION\b)(?=.*\bID_VERSION_TYPE\s*=\s*6\b)                          |
+|              2996 | Which films use the song Space Oddity?                     | (?is)(?=.*\bT_WC_T2S_MOVIE_SONG\b)                                                              |
+|              2997 | Which films feature the song In the Air Tonight?           | (?is)(?=.*\bT_WC_T2S_MOVIE_SONG\b)                                                              |
+|              2998 | Which songs are used in Guardians of the Galaxy?           | (?is)(?=.*\bT_WC_T2S_MOVIE_SONG\b)                                                              |
+|              2999 | How many films use La Marseillaise?                        | (?is)(?=.*\bT_WC_T2S_MOVIE_SONG\b)                                                              |
+|              3000 | Which films did Hans Zimmer compose the music for?         | (?is)(?!.*\bT_WC_T2S_MOVIE_SONG\b)(?!.*\bT_WC_T2S_SONG\b)                                       |
++-------------------+------------------------------------------------------------+-------------------------------------------------------------------------------------------------+
