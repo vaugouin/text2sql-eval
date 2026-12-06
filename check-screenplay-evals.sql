@@ -1,0 +1,40 @@
+-- Measures behind the screenplay evaluations (new-evaluations-screenplays-20261206.sql), taken on the
+-- T_WC_IMSDB_* load (DATA-DISTRIBUTION-005) before T_WC_T2S_MOVIE_SCRIPT exists, with the filters
+-- of refresh-t2s-movie-script.sql (imsdb-scripts-to-tmdb): linked to a movie, not deleted,
+-- matched or early draft, scene counts dropped when unread.
+
+-- Next display order under category 1
+SELECT MAX(DISPLAY_ORDER) AS MAX_ORDER FROM T_WC_T2S_EVALUATION_CATEGORY WHERE ID_PARENT = 1;
+SELECT ID_T2S_EVALUATION_CATEGORY, DESCRIPTION FROM T_WC_T2S_EVALUATION_CATEGORY WHERE DESCRIPTION LIKE '%creenplay%';
+
+-- The named movies have a screenplay
+SELECT m.ID_MOVIE, m.MOVIE_TITLE, m.RELEASE_YEAR, s.ID_IMSDB_SCRIPT, s.IMSDB_TITLE, s.PAGE_ESTIMATE, s.SCENE_COUNT,
+       s.SPEAKING_CHARACTER_COUNT, s.PARSE_FLAGS
+FROM T_WC_T2S_MOVIE m JOIN T_WC_IMSDB_SCRIPT s ON s.ID_MOVIE = m.ID_MOVIE
+WHERE m.MOVIE_TITLE IN ('Casino', 'Pulp Fiction', 'Titanic', 'The Godfather') AND COALESCE(s.DELETED, 0) = 0
+ORDER BY m.MOVIE_TITLE;
+
+-- Top 3 speakers of Casino and Pulp Fiction
+SELECT s.IMSDB_TITLE, c.SPEAKING_RANK, c.CHARACTER_NAME, c.DIALOGUE_COUNT, c.DIALOGUE_WORD_COUNT, c.CAST_CHARACTER
+FROM T_WC_IMSDB_SCRIPT_CHARACTER c JOIN T_WC_IMSDB_SCRIPT s ON s.ID_IMSDB_SCRIPT = c.ID_IMSDB_SCRIPT
+WHERE s.ID_MOVIE IN (524, 680) AND c.SPEAKING_RANK <= 3 ORDER BY s.ID_MOVIE, c.SPEAKING_RANK;
+
+-- Tarantino screenplays (director credit)
+SELECT COUNT(DISTINCT s.ID_MOVIE) AS TARANTINO_SCRIPTS
+FROM T_WC_IMSDB_SCRIPT s JOIN T_WC_T2S_PERSON_MOVIE pm ON pm.ID_MOVIE = s.ID_MOVIE
+JOIN T_WC_T2S_PERSON p ON p.ID_PERSON = pm.ID_PERSON
+WHERE p.PERSON_NAME = 'Quentin Tarantino' AND pm.CREDIT_TYPE = 'crew' AND pm.CREW_JOB = 'Director'
+  AND COALESCE(s.DELETED, 0) = 0;
+
+-- De Niro speaking roles found in screenplays
+SELECT COUNT(DISTINCT s.ID_MOVIE) AS DE_NIRO_SCRIPTS
+FROM T_WC_IMSDB_SCRIPT_CHARACTER c JOIN T_WC_IMSDB_SCRIPT s ON s.ID_IMSDB_SCRIPT = c.ID_IMSDB_SCRIPT
+JOIN T_WC_T2S_PERSON p ON p.ID_PERSON = c.ID_PERSON
+WHERE p.PERSON_NAME = 'Robert De Niro';
+
+-- 1990s films with a screenplay; screenplays with night scenes; dialogue share known
+SELECT SUM(m.RELEASE_YEAR BETWEEN 1990 AND 1999) AS FILMS_1990S,
+       SUM(s.NIGHT_SCENE_COUNT > 0 AND COALESCE(s.PARSE_FLAGS, '') NOT LIKE '%scene_headings%') AS WITH_NIGHT,
+       SUM(COALESCE(s.PARSE_FLAGS, '') NOT LIKE '%no_dialogue%') AS WITH_DIALOGUE
+FROM T_WC_IMSDB_SCRIPT s JOIN T_WC_T2S_MOVIE m ON m.ID_MOVIE = s.ID_MOVIE
+WHERE COALESCE(s.DELETED, 0) = 0;
