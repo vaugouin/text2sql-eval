@@ -7,11 +7,11 @@
   "assertions": {
     "entity_extraction": "seteq(entity_keys($), [&quot;Serie_type1&quot;])",
     "sql_query": null,
-    "query_result": "ID_SERIE IN (171802, 330613, 213375, 25406, 204269, 300523, 131651, 251892)",
+    "query_result": "ID_SERIE IN (330613, 171802, 25406, 204269, 213375, 334504, 131651, 251892)",
     "result_shape": null
   },
   "assertion_refresh_sql": "SELECT DISTINCT T_WC_T2S_SERIE.ID_SERIE FROM T_WC_T2S_SERIE WHERE T_WC_T2S_SERIE.SERIE_TYPE = &#039;Miniseries&#039; ORDER BY T_WC_T2S_SERIE.POPULARITY DESC LIMIT 8",
-  "assertion_refresh_last": "2026-11-28T03:51:54",
+  "assertion_refresh_last": "2026-12-04T04:04:02",
   "comment": null,
   "keywords": null,
   "keywords_auto": null,

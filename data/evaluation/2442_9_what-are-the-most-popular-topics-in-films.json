@@ -7,11 +7,11 @@
   "assertions": {
     "entity_extraction": null,
     "sql_query": null,
-    "query_result": "ID_TOPIC IN (30649, 27291, 26215, 25027, 19819, 28397, 32914, 21441)",
+    "query_result": "ID_TOPIC IN (25027, 31459, 32914, 25928, 29790, 32645, 32296, 29056)",
     "result_shape": null
   },
   "assertion_refresh_sql": "SELECT DISTINCT ID_TOPIC FROM T_WC_T2S_TOPIC ORDER BY POPULARITY DESC LIMIT 8",
-  "assertion_refresh_last": "2026-11-28T03:51:53",
+  "assertion_refresh_last": "2026-12-04T04:04:02",
   "comment": null,
   "keywords": null,
   "keywords_auto": null,

@@ -7,11 +7,11 @@
   "assertions": {
     "entity_extraction": null,
     "sql_query": null,
-    "query_result": "ID_PERSON IN (121615, 2071, 1857581, 15199, 2330709, 218000, 2211, 162485, 951553, 238621, 1344294, 1134727, 25944, 1694998, 2449384)",
+    "query_result": "ID_PERSON IN (974178, 8687, 99823, 3895, 1277121, 1259210, 1452506, 1246003, 1304260, 2084890, 23188, 1413706, 221585, 127151, 2304191)",
     "result_shape": null
   },
   "assertion_refresh_sql": "SELECT DISTINCT p.ID_PERSON FROM T_WC_T2S_PERSON p WHERE p.DEATH_YEAR IS NOT NULL ORDER BY p.DEATH_YEAR DESC, p.DEATH_MONTH DESC, p.DEATH_DAY DESC LIMIT 15",
-  "assertion_refresh_last": "2026-11-28T03:51:40",
+  "assertion_refresh_last": "2026-12-04T04:03:49",
   "comment": null,
   "keywords": null,
   "keywords_auto": null,

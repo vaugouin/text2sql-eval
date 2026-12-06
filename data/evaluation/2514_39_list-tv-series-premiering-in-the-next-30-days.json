@@ -7,11 +7,11 @@
   "assertions": {
     "entity_extraction": null,
     "sql_query": null,
-    "query_result": "ID_SERIE IN (293142, 312580, 341600, 274660, 277445, 320609, 333437, 337600, 339360, 341182, 341219, 342184, 343290, 294607, 296278)",
+    "query_result": "ID_SERIE IN (233732, 281722, 300398, 328925, 336787, 340516, 258862, 340445, 340658, 342897, 344333, 290789, 228696, 329802, 342184)",
     "result_shape": null
   },
   "assertion_refresh_sql": "SELECT DISTINCT T_WC_T2S_SERIE.ID_SERIE FROM T_WC_T2S_SERIE WHERE T_WC_T2S_SERIE.DAT_FIRST_AIR BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 30 DAY) ORDER BY T_WC_T2S_SERIE.DAT_FIRST_AIR ASC LIMIT 15",
-  "assertion_refresh_last": "2026-11-28T03:51:44",
+  "assertion_refresh_last": "2026-12-04T04:03:52",
   "comment": null,
   "keywords": null,
   "keywords_auto": null,

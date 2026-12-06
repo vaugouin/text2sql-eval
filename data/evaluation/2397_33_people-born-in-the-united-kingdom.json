@@ -7,11 +7,11 @@
   "assertions": {
     "entity_extraction": null,
     "sql_query": null,
-    "query_result": "ID_PERSON IN (1866223, 11288, 2438358, 1043449, 1660351, 114332, 1731959, 1136406)",
+    "query_result": "ID_PERSON IN (3895, 1866223, 2438358, 1043449, 1660351, 114332, 11288, 1731959)",
     "result_shape": null
   },
   "assertion_refresh_sql": "SELECT T_WC_T2S_PERSON.ID_PERSON FROM T_WC_T2S_PERSON WHERE T_WC_T2S_PERSON.COUNTRY_OF_BIRTH = 'gb' ORDER BY T_WC_T2S_PERSON.POPULARITY DESC LIMIT 8",
-  "assertion_refresh_last": "2026-11-28T03:51:42",
+  "assertion_refresh_last": "2026-12-04T04:03:50",
   "comment": null,
   "keywords": null,
   "keywords_auto": null,

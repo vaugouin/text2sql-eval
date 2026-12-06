@@ -7,11 +7,11 @@
   "assertions": {
     "entity_extraction": null,
     "sql_query": null,
-    "query_result": "ID_PERSON IN (18270, 22303, 1438183, 1081095, 1183234, 22066, 27020, 550876, 2209233, 4580908, 3115096, 2568605, 1744300, 1172973, 125364)",
+    "query_result": "ID_PERSON IN (3895, 18270, 22303, 1438183, 1081095, 1183234, 22066, 27020, 550876, 2209233, 4580908, 3115096, 2568605, 1744300, 1172973)",
     "result_shape": null
   },
   "assertion_refresh_sql": "SELECT ID_PERSON FROM T_WC_T2S_PERSON ORDER BY POPULARITY DESC LIMIT 15",
-  "assertion_refresh_last": "2026-11-28T03:51:40",
+  "assertion_refresh_last": "2026-12-04T04:03:49",
   "comment": null,
   "keywords": null,
   "keywords_auto": null,
