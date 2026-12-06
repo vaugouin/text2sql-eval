@@ -1,0 +1,18 @@
+-- new-evaluations-screenplays-20261206.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-06 11:07:20 +0100
+--
++-------------------+------------------------------------------------------------------------+--------------------------------------------------------------------------------+-----------+
+| ID_T2S_EVALUATION | QUESTION                                                               | QUESTION_FR                                                                    | IS_SAMPLE |
++-------------------+------------------------------------------------------------------------+--------------------------------------------------------------------------------+-----------+
+|              3001 | Who has the most lines in Casino?                                      | Qui a le plus de répliques dans Casino ?                                       |         0 |
+|              3002 | Which characters speak the most in the screenplay of Pulp Fiction?     | Quels personnages parlent le plus dans le scénario de Pulp Fiction ?           |         1 |
+|              3003 | How many scenes are in the screenplay of The Godfather?                | Combien de scènes compte le scénario du Parrain ?                              |         0 |
+|              3004 | How long is the screenplay of The Godfather?                           | Quelle est la longueur du scénario du Parrain ?                                |         0 |
+|              3005 | Which Quentin Tarantino screenplays have the most speaking characters? | Quels scénarios de Quentin Tarantino ont le plus de personnages qui parlent ?  |         1 |
+|              3006 | Which films have the most dialogue-heavy screenplays?                  | Quels films ont les scénarios les plus bavards ?                               |         1 |
+|              3007 | Which screenplays have the most night scenes?                          | Quels scénarios ont le plus de scènes de nuit ?                                |         1 |
+|              3008 | In which screenplays does Robert De Niro's character speak the most?   | Dans quels scénarios le personnage de Robert De Niro parle-t-il le plus ?      |         1 |
+|              3009 | Which films of the 1990s have a screenplay available?                  | Quels films des années 1990 ont un scénario disponible ?                       |         1 |
+|              3010 | Which films have the longest screenplays?                              | Quels films ont les scénarios les plus longs ?                                 |         1 |
+|              3011 | Who wrote Casino?                                                      | Qui a écrit Casino ?                                                           |         0 |
++-------------------+------------------------------------------------------------------------+--------------------------------------------------------------------------------+-----------+
