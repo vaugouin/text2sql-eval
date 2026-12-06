@@ -1,0 +1,87 @@
+-- reorganize-sample-categories.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-06 11:15:48 +0100
+--
++---------+------------------------------------------------------------+------+-----+------------------------------------------------------------+---------+-------------+
+| SEC_ORD | SECTION                                                    | ORD  | ID  | DESCRIPTION                                                | SAMPLES | OTHER_EVALS |
++---------+------------------------------------------------------------+------+-----+------------------------------------------------------------+---------+-------------+
+|      10 | Movies                                                     |   10 |   2 | Movies - Find a film                                       |      14 |         191 |
+|      10 | Movies                                                     |   20 |  29 | Movies - Tricky titles: typos, numbers, short words        |      11 |           9 |
+|      10 | Movies                                                     |   30 |  20 | Movies - Titles in other languages                         |      18 |          59 |
+|      10 | Movies                                                     |   40 |   4 | Movies - Directors, cast and crew                          |      18 |          65 |
+|      10 | Movies                                                     |   50 |  55 | Movies - Genres, topics and content                        |      15 |           5 |
+|      10 | Movies                                                     |   60 |  84 | Movies - Where the story takes place                       |       8 |           0 |
+|      10 | Movies                                                     |   70 |   8 | Movies - Filming locations, countries and languages        |      13 |           6 |
+|      10 | Movies                                                     |   80 |  10 | Movies - Release dates and eras                            |       7 |           3 |
+|      10 | Movies                                                     |   90 |  15 | Movies - Characters                                        |       9 |           4 |
+|      10 | Movies                                                     |  100 |  47 | Movies - Sagas, collections and universes                  |      17 |          25 |
+|      10 | Movies                                                     |  110 |  22 | Movies - Box office and budgets                            |       8 |          10 |
+|      10 | Movies                                                     |  120 |  11 | Movies - Awards                                            |      15 |           1 |
+|      10 | Movies                                                     |  130 |  45 | Movies - Canons and famous lists                           |      15 |           9 |
+|      10 | Movies                                                     |  140 |  48 | Movies - Movements and styles                              |       7 |           3 |
+|      10 | Movies                                                     |  150 |   3 | Movies - Technical formats                                 |      11 |          10 |
+|      10 | Movies                                                     |  160 |  72 | Movies - Critical reception                                |      18 |           3 |
+|      10 | Movies                                                     |  170 |  73 | Movies - Behind the scenes                                 |      15 |           0 |
+|      10 | Movies                                                     |  180 |  74 | Movies - Influences, versions and songs                    |      15 |           0 |
+|      10 | Movies                                                     |  190 |  60 | Movies - Guess the film from clues                         |      20 |           1 |
+|      10 | Movies                                                     |  195 |  75 | Movies - Screenplay Queries                                |       7 |           4 |
+|      10 | Movies                                                     |  200 |  85 | Movies - Half-remembered plots                             |       9 |           0 |
+|      10 | Movies                                                     |  210 |  12 | Movies - Several criteria at once                          |      17 |           8 |
+|      10 | Movies                                                     |  220 |  21 | Movies - Documentaries                                     |       7 |          15 |
+|      10 | Movies                                                     |  230 |  50 | Movies - What to watch: trending, popular, recommendations |      14 |           2 |
+|      20 | TV Series                                                  |   10 |   6 | TV Series - Find a series                                  |      16 |          16 |
+|      20 | TV Series                                                  |   20 |  86 | TV Series - Seasons and episodes                           |       8 |           0 |
+|      20 | TV Series                                                  |   30 |  28 | TV Series - Creators, cast and characters                  |       7 |           4 |
+|      20 | TV Series                                                  |   40 |  38 | TV Series - Genres and types                               |      12 |           0 |
+|      20 | TV Series                                                  |   50 |  36 | TV Series - Places and countries                           |       9 |           3 |
+|      20 | TV Series                                                  |   60 |  39 | TV Series - Air dates                                      |       8 |           0 |
+|      20 | TV Series                                                  |   70 |  46 | TV Series - Awards and lists                               |       6 |           0 |
+|      20 | TV Series                                                  |   80 |  62 | TV Series - Guess the series                               |      16 |           0 |
+|      20 | TV Series                                                  |   90 |  51 | TV Series - What to watch                                  |      11 |           0 |
+|      30 | People                                                     |   10 |  16 | People - Find a person                                     |      18 |         119 |
+|      30 | People                                                     |   20 |  43 | People - Names in other scripts                            |      12 |           0 |
+|      30 | People                                                     |   30 |  32 | People - Who played the character?                         |      16 |           0 |
+|      30 | People                                                     |   40 |  27 | People - Cast, crew and collaborations                     |      13 |          14 |
+|      30 | People                                                     |   50 |  33 | People - Birthplaces and nationalities                     |       6 |           0 |
+|      30 | People                                                     |   60 |  35 | People - Births, deaths and lives                          |      17 |           1 |
+|      30 | People                                                     |   70 |  34 | People - Groups and troupes                                |       8 |           1 |
+|      30 | People                                                     |   80 |  49 | People - Awards                                            |      14 |           0 |
+|      30 | People                                                     |   90 |  61 | People - Guess the person                                  |      13 |           0 |
+|      40 | Across movies, series and people                           |   10 |  83 | Adaptations, remakes and source works                      |      14 |           0 |
+|      40 | Across movies, series and people                           |   20 |  17 | Movies and TV series together                              |      13 |           4 |
+|      40 | Across movies, series and people                           |   30 |  87 | Half a title, half a name                                  |      13 |           0 |
+|      40 | Across movies, series and people                           |   40 |   7 | Production companies and networks                          |       8 |          15 |
+|      40 | Across movies, series and people                           |   50 |  19 | Look up by identifier (IMDb, TMDb, Wikidata, Criterion)    |      20 |           8 |
+|      40 | Across movies, series and people                           |   60 |  52 | Trick questions and puzzles                                |       5 |           0 |
+|      50 | Answers beyond a list: facts, comparisons, charts and maps |   10 |  88 | One fact: a date, a runtime, a rating, an amount           |      12 |           0 |
+|      50 | Answers beyond a list: facts, comparisons, charts and maps |   20 |  89 | How many? Counts and totals                                |      15 |           0 |
+|      50 | Answers beyond a list: facts, comparisons, charts and maps |   30 |  90 | Yes or no                                                  |      13 |           0 |
+|      50 | Answers beyond a list: facts, comparisons, charts and maps |   40 |  91 | Compare two or three titles or people                      |      17 |           0 |
+|      50 | Answers beyond a list: facts, comparisons, charts and maps |   50 |  92 | Rankings and top lists                                     |      12 |           0 |
+|      50 | Answers beyond a list: facts, comparisons, charts and maps |   60 |  93 | Rankings of countries and places                           |       7 |           0 |
+|      50 | Answers beyond a list: facts, comparisons, charts and maps |   70 |  94 | One value for each title                                   |      10 |           0 |
+|      50 | Answers beyond a list: facts, comparisons, charts and maps |   80 |  95 | Sagas in viewing order                                     |      12 |           0 |
+|      50 | Answers beyond a list: facts, comparisons, charts and maps |   90 |  96 | When were they released? Timelines                         |      12 |           0 |
+|      50 | Answers beyond a list: facts, comparisons, charts and maps |  100 |  97 | Year by year, decade by decade                             |      15 |           0 |
+|      50 | Answers beyond a list: facts, comparisons, charts and maps |  110 |  98 | Distributions and histograms                               |      10 |           0 |
+|      50 | Answers beyond a list: facts, comparisons, charts and maps |  120 |  99 | Shares and pie charts                                      |      14 |           0 |
+|      50 | Answers beyond a list: facts, comparisons, charts and maps |  130 | 100 | One measure against another                                |      10 |           0 |
+|      50 | Answers beyond a list: facts, comparisons, charts and maps |  140 | 101 | On a map                                                   |      11 |           0 |
+|      50 | Answers beyond a list: facts, comparisons, charts and maps |  150 | 102 | Grouped and nested: trilogies, regions, company trees      |       9 |           0 |
+|      50 | Answers beyond a list: facts, comparisons, charts and maps |  160 | 103 | Chains of remakes and adaptations                          |      10 |           0 |
+|      60 | Pictures and videos                                        |   10 |  13 | Posters                                                    |      10 |          11 |
+|      60 | Pictures and videos                                        |   20 |  23 | Portraits                                                  |      10 |          17 |
+|      60 | Pictures and videos                                        |   30 |  18 | Videos                                                     |       6 |           3 |
+|      70 | Vision - Image Input                                       |   66 |  64 | Vision - Posters and Printed Media                         |      10 |           0 |
+|      70 | Vision - Image Input                                       |   67 |  65 | Vision - Film and Series Frames                            |      27 |           0 |
+|      70 | Vision - Image Input                                       |   68 |  66 | Vision - Screen Photos                                     |      10 |           0 |
+|      70 | Vision - Image Input                                       |   69 |  67 | Vision - Physical Media                                    |       6 |           0 |
+|      70 | Vision - Image Input                                       |   70 |  68 | Vision - Source Books and Adaptations                      |      15 |           0 |
+|      70 | Vision - Image Input                                       |   71 |  69 | Vision - Faces                                             |       9 |           0 |
+|      70 | Vision - Image Input                                       |   72 |  70 | Vision - Iconic Objects                                    |       6 |           0 |
+|      70 | Vision - Image Input                                       |   73 |  71 | Vision - Unidentifiable                                    |       0 |           0 |
+|     900 | Former sample categories (bench only)                      |   11 |   9 | Movies - Topics Queries                                    |       0 |           3 |
+|     900 | Former sample categories (bench only)                      |   32 |  31 | TV Series - Serie title queries                            |       0 |           1 |
+|     900 | Former sample categories (bench only)                      |   40 |  24 | TV Series - Image queries (posters)                        |       0 |           2 |
+|     900 | Former sample categories (bench only)                      |   49 |  30 | Persons - Person name queries                              |       0 |          33 |
+|     900 | Former sample categories (bench only)                      |   59 |  25 | Persons - ID Queries                                       |       0 |           1 |
++---------+------------------------------------------------------------+------+-----+------------------------------------------------------------+---------+-------------+
