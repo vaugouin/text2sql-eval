@@ -1,0 +1,17 @@
+{
+  "evaluation_category_id": 73,
+  "description": "Movies - Production History Queries",
+  "description_fr": "Films - Questions sur l'histoire de la production",
+  "lang": null,
+  "id_parent": 1,
+  "comment": null,
+  "keywords": null,
+  "keywords_auto": null,
+  "display_order": 81,
+  "dat_creat": "2026-12-01",
+  "tim_updated": "2026-12-01T17:36:10",
+  "deleted": 0,
+  "id_creator": 1,
+  "id_owner": 1,
+  "id_user_updated": 1
+}
