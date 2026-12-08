@@ -1,0 +1,99 @@
+-- report-new-evals-2971-3011-api-1-1-21.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-08 17:08:26 +0100
+--
++------+------+------+------+------+------+-------+--------------------------------+------+------------------------------------------------------------------------+
+| ID   | CAT  | LANG | EE   | SQL  | RES  | TOTAL | FAILURE                        | SECS | QUESTION                                                               |
++------+------+------+------+------+------+-------+--------------------------------+------+------------------------------------------------------------------------+
+| 2971 |   73 | en   |    0 |    0 |    1 |     0 | requires_complex_resolution    | 24.2 | Which roles did Tom Selleck turn down?                                 |
+| 2971 |   73 | fr   |    0 |    0 |    1 |     0 | requires_complex_resolution    | 18.2 | Which roles did Tom Selleck turn down?                                 |
+| 2972 |   73 | en   |    0 |    0 |    0 |     0 | NULL                           |  9.0 | How many roles did Will Smith turn down?                               |
+| 2972 |   73 | fr   |    0 |    0 |    0 |     0 | requires_complex_resolution    | 21.4 | How many roles did Will Smith turn down?                               |
+| 2973 |   73 | en   |    0 |    0 |    0 |     0 | requires_complex_resolution    | 19.6 | Which actors were considered to voice Buzz Lightyear in Toy Story?     |
+| 2973 |   73 | fr   |    0 |    0 |    0 |     0 | requires_complex_resolution    | 22.9 | Which actors were considered to voice Buzz Lightyear in Toy Story?     |
+| 2974 |   73 | en   |    0 |    0 |    1 |     0 | NULL                           |  7.1 | Who was first cast as Marty McFly in Back to the Future?               |
+| 2974 |   73 | fr   |    0 |    0 |    1 |     0 | requires_complex_resolution    | 11.8 | Who was first cast as Marty McFly in Back to the Future?               |
+| 2975 |   73 | en   |    0 |    0 |    1 |     0 | requires_complex_resolution    | 20.7 | Which actors auditioned for Star Wars without getting the part?        |
+| 2975 |   73 | fr   |    0 |    0 |    1 |     0 | requires_complex_resolution    | 22.3 | Which actors auditioned for Star Wars without getting the part?        |
+| 2976 |   73 | en   |    0 |    0 |    1 |     0 | requires_complex_resolution    | 19.7 | Which films did Sean Connery turn down?                                |
+| 2976 |   73 | fr   |    0 |    0 |    1 |     0 | requires_complex_resolution    | 20.7 | Which films did Sean Connery turn down?                                |
+| 2977 |   73 | en   |    0 |    0 |    0 |     0 | no_results:no_entity_extracted | 18.1 | Which films had a death during production?                             |
+| 2977 |   73 | fr   |    0 |    0 |    0 |     0 | no_results:no_entity_extracted | 15.7 | Which films had a death during production?                             |
+| 2978 |   73 | en   |    0 |    0 |    0 |     0 | no_results:no_entity_extracted | 31.4 | Which films had their director replaced during production?             |
+| 2978 |   73 | fr   |    0 |    0 |    0 |     0 | no_results:no_entity_extracted | 26.0 | Which films had their director replaced during production?             |
+| 2979 |   73 | en   |    0 |    0 |    0 |     0 | NULL                           |  5.5 | Which Ridley Scott films had reshoots?                                 |
+| 2979 |   73 | fr   |    0 |    0 |    1 |     0 | NULL                           |  5.3 | Which Ridley Scott films had reshoots?                                 |
+| 2980 |   73 | en   |    0 |    0 |    0 |     0 | NULL                           |  4.9 | Which horror films had a troubled production?                          |
+| 2980 |   73 | fr   |    0 |    0 |    0 |     0 | NULL                           |  5.8 | Which horror films had a troubled production?                          |
+| 2981 |   73 | en   |    0 |    0 |    0 |     0 | NULL                           |  4.2 | How many films were stuck in development hell?                         |
+| 2981 |   73 | fr   |    0 |    0 |    0 |     0 | NULL                           |  7.0 | How many films were stuck in development hell?                         |
+| 2982 |   73 | en   |    0 |    0 |    1 |     0 | NULL                           |  6.8 | Which Christopher Nolan films used practical effects instead of CGI?   |
+| 2982 |   73 | fr   |    0 |    0 |    1 |     0 | NULL                           |  5.9 | Which Christopher Nolan films used practical effects instead of CGI?   |
+| 2983 |   73 | en   |    0 |    0 |    1 |     0 | NULL                           |  5.1 | Which films were shot in chronological order?                          |
+| 2983 |   73 | fr   |    0 |    0 |    1 |     0 | NULL                           |  7.5 | Which films were shot in chronological order?                          |
+| 2984 |   73 | en   |    0 |    0 |    1 |     0 | no_results:no_entity_extracted | 30.0 | Which 1970s films had largely improvised dialogue?                     |
+| 2984 |   73 | fr   |    0 |    0 |    1 |     0 | no_results:no_entity_extracted | 22.5 | Which 1970s films had largely improvised dialogue?                     |
+| 2985 |   73 | en   |    1 |    1 |    1 |     1 | NULL                           |  5.2 | Which films did Tom Selleck star in?                                   |
+| 2985 |   73 | fr   |    1 |    1 |    1 |     1 | NULL                           |  5.3 | Which films did Tom Selleck star in?                                   |
+| 2986 |   74 | en   |    0 |    0 |    1 |     0 | requires_complex_resolution    | 17.0 | Which films influenced Star Wars?                                      |
+| 2986 |   74 | fr   |    0 |    0 |    1 |     0 | requires_complex_resolution    | 15.2 | Which films influenced Star Wars?                                      |
+| 2987 |   74 | en   |    1 |    0 |    0 |     0 | NULL                           |  6.1 | Which films were influenced by Psycho?                                 |
+| 2987 |   74 | fr   |    1 |    0 |    1 |     0 | NULL                           |  6.6 | Which films were influenced by Psycho?                                 |
+| 2988 |   74 | en   |    0 |    0 |    0 |     0 | requires_complex_resolution    | 17.1 | Which films pay homage to Vertigo?                                     |
+| 2988 |   74 | fr   |    0 |    0 |    1 |     0 | NULL                           |  6.1 | Which films pay homage to Vertigo?                                     |
+| 2989 |   74 | en   |    0 |    0 |    0 |     0 | unbacked_entity_literal        | 14.5 | Which films are parodies of other films?                               |
+| 2989 |   74 | fr   |    0 |    0 |    0 |     0 | unbacked_entity_literal        | 15.9 | Which films are parodies of other films?                               |
+| 2990 |   74 | en   |    0 |    0 |    0 |     0 | NULL                           |  6.3 | Which Quentin Tarantino films reference other films?                   |
+| 2990 |   74 | fr   |    0 |    0 |    0 |     0 | NULL                           |  6.6 | Which Quentin Tarantino films reference other films?                   |
+| 2991 |   74 | en   |    0 |    0 |    1 |     0 | NULL                           |  5.0 | Which films have a director's cut?                                     |
+| 2991 |   74 | fr   |    0 |    0 |    1 |     0 | NULL                           |  5.2 | Which films have a director's cut?                                     |
+| 2992 |   74 | en   |    0 |    0 |    1 |     0 | NULL                           |  5.3 | Which films have a director's cut longer than three hours?             |
+| 2992 |   74 | fr   |    0 |    0 |    1 |     0 | NULL                           |  5.6 | Which films have a director's cut longer than three hours?             |
+| 2993 |   74 | en   |    0 |    0 |    1 |     0 | NULL                           |  6.2 | Which black-and-white films were colorized?                            |
+| 2993 |   74 | fr   |    0 |    0 |    1 |     0 | NULL                           |  7.1 | Which black-and-white films were colorized?                            |
+| 2994 |   74 | en   |    0 |    0 |    0 |     0 | NULL                           |  5.0 | Which films have an alternate ending?                                  |
+| 2994 |   74 | fr   |    0 |    0 |    0 |     0 | unbacked_entity_literal        | 14.3 | Which films have an alternate ending?                                  |
+| 2995 |   74 | en   |    0 |    0 |    1 |     0 | NULL                           |  4.7 | Which 1980s films were restored in 4K?                                 |
+| 2995 |   74 | fr   |    0 |    0 |    1 |     0 | NULL                           |  5.8 | Which 1980s films were restored in 4K?                                 |
+| 2996 |   74 | en   |    0 |    0 |    1 |     0 | text2sql_error                 | 17.0 | Which films use the song Space Oddity?                                 |
+| 2996 |   74 | fr   |    0 |    0 |    0 |     0 | requires_complex_resolution    | 16.4 | Which films use the song Space Oddity?                                 |
+| 2997 |   74 | en   |    0 |    0 |    1 |     0 | NULL                           |  5.3 | Which films feature the song In the Air Tonight?                       |
+| 2997 |   74 | fr   |    0 |    0 |    0 |     0 | NULL                           |  9.0 | Which films feature the song In the Air Tonight?                       |
+| 2998 |   74 | en   |    1 |    0 |    0 |     0 | text2sql_error                 | 14.0 | Which songs are used in Guardians of the Galaxy?                       |
+| 2998 |   74 | fr   |    0 |    0 |    0 |     0 | NULL                           |  5.8 | Which songs are used in Guardians of the Galaxy?                       |
+| 2999 |   74 | en   |    0 |    0 |    0 |     0 | NULL                           |  4.7 | How many films use La Marseillaise?                                    |
+| 2999 |   74 | fr   |    0 |    0 |    0 |     0 | NULL                           |  4.6 | How many films use La Marseillaise?                                    |
+| 3000 |   74 | en   |    1 |    1 |    1 |     1 | NULL                           |  5.1 | Which films did Hans Zimmer compose the music for?                     |
+| 3000 |   74 | fr   |    1 |    1 |    1 |     1 | NULL                           |  6.0 | Which films did Hans Zimmer compose the music for?                     |
+| 3001 |   75 | en   |    1 |    0 |    1 |     0 | NULL                           |  5.3 | Who has the most lines in Casino?                                      |
+| 3001 |   75 | fr   |    1 |    0 |    1 |     0 | requires_complex_resolution    | 16.7 | Who has the most lines in Casino?                                      |
+| 3002 |   75 | en   |    1 |    0 |    1 |     0 | NULL                           |  5.6 | Which characters speak the most in the screenplay of Pulp Fiction?     |
+| 3002 |   75 | fr   |    1 |    0 |    1 |     0 | NULL                           |  5.9 | Which characters speak the most in the screenplay of Pulp Fiction?     |
+| 3003 |   75 | en   |    1 |    0 |    0 |     0 | text2sql_error                 | 14.4 | How many scenes are in the screenplay of The Godfather?                |
+| 3003 |   75 | fr   |    0 |    0 |    1 |     0 | NULL                           |  6.3 | How many scenes are in the screenplay of The Godfather?                |
+| 3004 |   75 | en   |    1 |    0 |    1 |     0 | NULL                           |  5.1 | How long is the screenplay of The Godfather?                           |
+| 3004 |   75 | fr   |    0 |    0 |    1 |     0 | NULL                           | 10.8 | How long is the screenplay of The Godfather?                           |
+| 3005 |   75 | en   |    1 |    0 |    1 |     0 | NULL                           |  6.3 | Which Quentin Tarantino screenplays have the most speaking characters? |
+| 3005 |   75 | fr   |    1 |    0 |    1 |     0 | NULL                           |  7.4 | Which Quentin Tarantino screenplays have the most speaking characters? |
+| 3006 |   75 | en   | NULL |    0 |    1 |     0 | NULL                           |  5.9 | Which films have the most dialogue-heavy screenplays?                  |
+| 3006 |   75 | fr   | NULL |    0 |    1 |     0 | NULL                           |  6.0 | Which films have the most dialogue-heavy screenplays?                  |
+| 3007 |   75 | en   | NULL |    0 |    1 |     0 | requires_complex_resolution    | 14.7 | Which screenplays have the most night scenes?                          |
+| 3007 |   75 | fr   | NULL |    0 |    1 |     0 | NULL                           |  5.5 | Which screenplays have the most night scenes?                          |
+| 3008 |   75 | en   |    1 |    0 |    1 |     0 | NULL                           |  6.2 | In which screenplays does Robert De Niro's character speak the most?   |
+| 3008 |   75 | fr   |    1 |    0 |    1 |     0 | NULL                           |  6.6 | In which screenplays does Robert De Niro's character speak the most?   |
+| 3009 |   75 | en   | NULL |    0 |    0 |     0 | NULL                           |  4.3 | Which films of the 1990s have a screenplay available?                  |
+| 3009 |   75 | fr   | NULL |    0 |    0 |     0 | NULL                           |  5.0 | Which films of the 1990s have a screenplay available?                  |
+| 3010 |   75 | en   | NULL |    0 |    1 |     0 | NULL                           |  4.7 | Which films have the longest screenplays?                              |
+| 3010 |   75 | fr   | NULL |    0 |    1 |     0 | NULL                           |  5.0 | Which films have the longest screenplays?                              |
+| 3011 |   75 | en   |    1 |    1 |    1 |     1 | NULL                           |  4.8 | Who wrote Casino?                                                      |
+| 3011 |   75 | fr   |    1 |    1 |    1 |     1 | NULL                           |  4.3 | Who wrote Casino?                                                      |
++------+------+------+------+------+------+-------+--------------------------------+------+------------------------------------------------------------------------+
++------+------+------+-----------+--------+---------+---------+-----------+------+
+| CAT  | LANG | RUNS | FULL_PASS | EE_AVG | SQL_AVG | RES_AVG | TOTAL_AVG | COST |
++------+------+------+-----------+--------+---------+---------+-----------+------+
+|   73 | en   |   15 |         1 |   0.07 |    0.07 |    0.53 |      0.07 | NULL |
+|   73 | fr   |   15 |         1 |   0.07 |    0.07 |    0.60 |      0.07 | NULL |
+|   74 | en   |   15 |         1 |   0.20 |    0.07 |    0.53 |      0.07 | NULL |
+|   74 | fr   |   15 |         1 |   0.13 |    0.07 |    0.53 |      0.07 | NULL |
+|   75 | en   |   11 |         1 |   1.00 |    0.09 |    0.82 |      0.09 | NULL |
+|   75 | fr   |   11 |         1 |   0.71 |    0.09 |    0.91 |      0.09 | NULL |
++------+------+------+-----------+--------+---------+---------+-----------+------+
