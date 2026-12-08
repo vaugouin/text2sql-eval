@@ -1116,6 +1116,7 @@ Phase 11 only selects questions where at least one assertion column is non-empty
 
 | Version | Date | Changes |
 |---|---|---|
+| 2.24.35 | 2026-12-08 | **`check-evals-not-run-1-1-21.sql`** (voie 1, read-only): the live evaluations with no live execution on API 1.1.21 per language, and their ids ready for `EVAL_IDS`. No evaluator code change. |
 | 2.24.33 | 2026-12-07 | Bank export sync of `data/evaluation_category/`: categories 73 (Movies - Production history) and 74 (Movies - Influence, versions and songs), which hold evaluations 2971 to 3000. No evaluator code change. |
 | 2.24.32 | 2026-12-06 | Bank export sync of `data/evaluation/`: 129 evaluations with refreshed assertions (`assertion_refresh_last`, 58 new `query_result` lists from the dynamic refresh of 2026-12-04, one `sql_query`), and 34 new evaluation files 2967 to 3000 (longest films, production history in category 73, influences, versions and songs in category 74). No evaluator code change. |
 | 2.24.31 | 2026-12-06 | Result of `reorganize-sample-categories.sql`: `reorganize-sample-categories-20261206.txt`. 66 categories in their sections as planned, no sample left outside the new tree; "Movies - Screenplay Queries" (added the same day) placed in Movies. Five emptied categories still hold evaluations and sit under "Former sample categories (bench only)"; the ten others are soft-deleted. No evaluator code change. |
