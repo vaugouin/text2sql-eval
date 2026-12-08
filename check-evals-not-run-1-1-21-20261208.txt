@@ -1,0 +1,604 @@
+-- check-evals-not-run-1-1-21.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-08 16:03:46 +0100
+--
++------+------+------------+---------+---------+--------------------------------------------------------------------------------------------------+
+| ID   | CAT  | DAT_CREAT  | EN_RUNS | FR_RUNS | QUESTION                                                                                         |
++------+------+------------+---------+---------+--------------------------------------------------------------------------------------------------+
+|   42 |   22 | 2025-10-30 |       0 |       0 | What are the highest grossing pictures this year?                                                |
+|   47 |   89 | 2025-10-30 |       0 |       0 | What in the cumulated duration of all movies in the Criterion Collection?                        |
+|   48 |    8 | 2025-10-30 |       0 |       0 | List Estonian movies                                                                             |
+|   49 |    8 | 2025-10-30 |       0 |       0 | List Portuguese speaking movies                                                                  |
+|   85 |   22 | 2025-12-30 |       0 |       0 | What are the highest grossing pictures this year and what revenue for each movie?                |
+|   87 |    0 | 2025-12-30 |       0 |       0 | Most popular Japanese directors                                                                  |
+|   91 |    0 | 2025-12-30 |       0 |       0 | Give me the 50 English-language feature-length comedies from the 50s with the best IMDb ra       |
+|   93 | NULL | 2025-12-30 |       0 |       0 | Donne moi les comédies de long métrage en langue anglaise des années 50 avec les meilleurs       |
+|  102 | NULL | 2025-12-30 |       0 |       0 | Film Adaptation                                                                                  |
+|  103 | NULL | 2025-12-30 |       0 |       0 | Film named Adaptation                                                                            |
+|  104 | NULL | 2025-12-30 |       0 |       0 | Film named The Adaptation                                                                        |
+|  106 |    0 | 2025-12-30 |       0 |       0 | Science fiction series with multiple seasons                                                     |
+|  110 | NULL | 2025-12-30 |       0 |       0 | All French-language movies released in 1967                                                      |
+|  113 | NULL | 2025-12-30 |       0 |       0 | Les acteurs et actrices nés en France                                                            |
+|  122 | NULL | 2025-12-30 |       0 |       0 | films adaptés de Tolkien                                                                         |
+|  123 | NULL | 2025-12-30 |       0 |       0 | Comédies sorties en 1967                                                                         |
+|  124 | NULL | 2025-12-30 |       0 |       0 | Film noir avec Humphrey Bogart                                                                   |
+|  125 | NULL | 2025-12-30 |       0 |       0 | Film The Master and margarita released in 2024                                                   |
+|  126 | NULL | 2025-12-30 |       0 |       0 | Les films de la nouvelle vague française                                                         |
+|  127 | NULL | 2025-12-30 |       0 |       0 | Quelles sont les séries créées par Alfred Hitchcock ?                                            |
+|  128 | NULL | 2025-12-30 |       0 |       0 | Quelles sont les séries créées ou réalisées par Alfred Hitchcock ?                               |
+|  130 |    0 | 2025-12-30 |       0 |       0 | Give me the crime mini-series.                                                                   |
+|  131 |    0 | 2025-12-30 |       0 |       0 | What are the most popular crime mini-series?                                                     |
+|  132 |    0 | 2025-12-30 |       0 |       0 | What are the most popular crime mini-series on Netflix?                                          |
+|  133 |    0 | 2025-12-30 |       0 |       0 | What are the most popular documentary miniseries on Netflix?                                     |
+|  134 |    0 | 2025-12-30 |       0 |       0 | What are the most popular documentary miniseries on Netflix in French?                           |
+|  135 |    0 | 2025-12-30 |       0 |       0 | Give me the most popular documentary miniseries on the Amazon Prime network in French.           |
+|  136 |    0 | 2025-12-30 |       0 |       0 | What are the most popular documentary miniseries on Prime Video in French?                       |
+|  138 | NULL | 2025-12-30 |       0 |       0 | Quelles sont tous les films avec David Bowie                                                     |
+|  139 | NULL | 2025-12-30 |       0 |       0 | Film Where or When released in 2003                                                              |
+|  140 | NULL | 2025-12-30 |       0 |       0 | Film whose title is « Where or When » released in 2003                                           |
+|  141 | NULL | 2025-12-30 |       0 |       0 | Les films tournés en franscope                                                                   |
+|  142 | NULL | 2025-12-30 |       0 |       0 | Film le feu follet                                                                               |
+|  143 |    0 | 2025-12-30 |       0 |       0 | Film le feu-follet                                                                               |
+|  144 | NULL | 2025-12-30 |       0 |       0 | Movies by Louis malle                                                                            |
+|  145 | NULL | 2025-12-30 |       0 |       0 | Films de Joachim Trier                                                                           |
+|  146 | NULL | 2025-12-30 |       0 |       0 | Film Festen                                                                                      |
+|  147 | NULL | 2025-12-30 |       0 |       0 | Steve McQueen                                                                                    |
+|  149 | NULL | 2025-12-30 |       0 |       0 | Who are the most popular persons?                                                                |
+|  150 | NULL | 2025-12-30 |       0 |       0 | Film Red Desert                                                                                  |
+|  151 |    2 | 2025-12-30 |       0 |       0 | Movie Jaws                                                                                       |
+|  152 | NULL | 2025-12-30 |       0 |       0 | Show series with SERIE_TITLE = “The Office” first aired after 2004.                              |
+|  153 | NULL | 2025-12-30 |       0 |       0 | Show movies with title = “The Thing” released after 1979.                                        |
+|  154 | NULL | 2025-12-30 |       0 |       0 | Show people whose name is “Michael Jordan”                                                       |
+|  155 | NULL | 2025-12-30 |       0 |       0 | List drama series released by HBO                                                                |
+|  156 | NULL | 2025-12-30 |       0 |       0 | List drama series released by HBO sorted by IMDb rating descending                               |
+|  157 | NULL | 2025-12-30 |       0 |       0 | Which people who are primarily known for Writing also have at least one Directing credit o       |
+|  158 | NULL | 2025-12-30 |       0 |       0 | Which creators worked on the series “True Detective”?                                            |
+|  159 | NULL | 2025-12-30 |       0 |       0 | What are the most popular black and white movies?                                                |
+|  160 | NULL | 2025-12-30 |       0 |       0 | What are the most popular black and white movies that are not also in colors?                    |
+|  161 | NULL | 2025-12-30 |       0 |       0 | What are the IMDb highest ranking black and white movies that are not also in colors?            |
+|  162 | NULL | 2025-12-30 |       0 |       0 | Show the movies where Roger Deakins worked in the Camera department.                             |
+|  163 | NULL | 2025-12-30 |       0 |       0 | What documentaries did Werner Herzog direct between 1970 and 1985?                               |
+|  164 | NULL | 2025-12-30 |       0 |       0 | Which short films feature Buster Keaton in the cast?                                             |
+|  165 | NULL | 2025-12-30 |       0 |       0 | Which short films feature Buster Keaton in the cast, ordered with the most popular first         |
+|  166 | NULL | 2025-12-30 |       0 |       0 | Which short films feature Buster Keaton in the cast, ordered with the highest IMDb ranking       |
+|  170 | NULL | 2025-12-30 |       0 |       0 | Which movies credit Hans Zimmer in the Sound department?                                         |
+|  171 |    0 | 2025-12-30 |       0 |       0 | Find Sergio Leone&#039;s movies that are not in color ?                                          |
+|  172 | NULL | 2025-12-30 |       0 |       0 | Which movies with ID_IMDB tt0062622 share the same original language?                            |
+|  173 | NULL | 2025-12-30 |       0 |       0 | Which movies adapted from a novel by Stephen King (Writing credit) were released after 200       |
+|  175 | NULL | 2025-12-30 |       0 |       0 | Which movies featuring “The Joker” character (CAST_CHARACTER = ‘Joker’) are available?           |
+|  178 | NULL | 2025-12-30 |       0 |       0 | What TV series were produced by Netflix in 2024?                                                 |
+|  180 | NULL | 2025-12-30 |       0 |       0 | Which scripted series first aired between 2010 and 2015 on AMC?                                  |
+|  181 | NULL | 2025-12-30 |       0 |       0 | List miniseries in French (ORIGINAL_LANGUAGE=‘fr’) first aired after 2018.                       |
+|  182 | NULL | 2025-12-30 |       0 |       0 | Which series were produced in the UK and aired on BBC One?                                       |
+|  184 | NULL | 2025-12-30 |       0 |       0 | Show documentary series with more than 20 episodes.                                              |
+|  185 | NULL | 2025-12-30 |       0 |       0 | Which series have status “Released” and more than 5 seasons?                                     |
+|  186 | NULL | 2025-12-30 |       0 |       0 | Which series have more than 5 seasons?                                                           |
+|  187 | NULL | 2025-12-30 |       0 |       0 | Which series spoken in Spanish were produced by Netflix and first aired in 2020?                 |
+|  188 | NULL | 2025-12-30 |       0 |       0 | Show all Western movies produced between 1950 and 1975.                                          |
+|  191 | NULL | 2025-12-30 |       0 |       0 | Which highest IMDb rankings Sci-Fi movies have a budget over $100M?                              |
+|  192 | NULL | 2025-12-30 |       0 |       0 | What are the most popular black and white films?                                                 |
+|  193 | NULL | 2025-12-30 |       0 |       0 | Which movies had the biggest budget but lowest revenue?                                          |
+|  194 | NULL | 2025-12-30 |       0 |       0 | What are the shortest feature films (not short films)?                                           |
+|  195 | NULL | 2025-12-30 |       0 |       0 | What movies used Technicolor technology?                                                         |
+|  196 | NULL | 2025-12-30 |       0 |       0 | Show me all IMAX movies                                                                          |
+|  198 | NULL | 2025-12-30 |       0 |       0 | What Netflix original series premiered in 2023?                                                  |
+|  199 | NULL | 2025-12-30 |       0 |       0 | Which TV series have more than 10 seasons?                                                       |
+|  200 | NULL | 2025-12-30 |       0 |       0 | Which TV series from the US have more than 10 seasons?                                           |
+|  201 | NULL | 2025-12-30 |       0 |       0 | List all HBO miniseries                                                                          |
+|  203 | NULL | 2025-12-30 |       0 |       0 | Which streaming services produce the most original content?                                      |
+|  205 | NULL | 2025-12-30 |       0 |       0 | Which network has the most reality TV shows?                                                     |
+|  206 | NULL | 2025-12-30 |       0 |       0 | Which Italian directors made films in Hollywood?                                                 |
+|  207 |   22 | 2025-12-30 |       0 |       0 | What are the highest-grossing Indian films worldwide?                                            |
+|  209 | NULL | 2025-12-30 |       0 |       0 | Which horror films were remade multiple times?                                                   |
+|  210 | NULL | 2025-12-30 |       0 |       0 | What Western movies starred John Wayne?                                                          |
+|  211 | NULL | 2025-12-30 |       0 |       0 | What movies were released on Christmas Day?                                                      |
+|  212 | NULL | 2025-12-30 |       0 |       0 | Which TV series premiered and ended in the same year?                                            |
+|  213 | NULL | 2025-12-30 |       0 |       0 | Which actors died before their final movie was released?                                         |
+|  214 | NULL | 2025-12-30 |       0 |       0 | Most popular movies                                                                              |
+|  215 | NULL | 2025-12-30 |       0 |       0 | Which movies have the most promotional posters?\r\n                                              |
+|  216 | NULL | 2025-12-30 |       0 |       0 | Films avec Humphrey Bogart et Lauren Bacall\r\n                                                  |
+|  217 | NULL | 2025-12-30 |       0 |       0 | Films de Martin Scorsese avec Robert de Niro\r\n                                                 |
+|  218 | NULL | 2025-12-30 |       0 |       0 | films avec Clint Eastwood réalisés par Sergio Leone\r\n                                          |
+|  220 | NULL | 2025-12-30 |       0 |       0 | Photos de Humphrey Bogart                                                                        |
+|  223 | NULL | 2025-12-30 |       0 |       0 | Films de la collection Criterion                                                                 |
+|  224 | NULL | 2025-12-30 |       0 |       0 | Liste des networks                                                                               |
+|  225 | NULL | 2025-12-30 |       0 |       0 | Cast du film The Big Lebowski                                                                    |
+|  226 | NULL | 2025-12-30 |       0 |       0 | Series released in 2025                                                                          |
+|  227 | NULL | 2025-12-30 |       0 |       0 | French TV series released in 2025                                                                |
+|  228 |    0 | 2025-12-30 |       0 |       0 | Films de John Ford                                                                               |
+|  229 |    0 | 2025-12-30 |       0 |       0 | Steven Spielberg&#039;s movies                                                                   |
+|  230 | NULL | 2025-12-30 |       0 |       0 | Drame western                                                                                    |
+|  231 | NULL | 2025-12-30 |       0 |       0 | Films Drame western                                                                              |
+|  232 | NULL | 2025-12-30 |       0 |       0 | Films avec genre Drame et western                                                                |
+|  233 | NULL | 2025-12-30 |       0 |       0 | Films avec genre Drame et western simultanément                                                  |
+|  234 | NULL | 2025-12-30 |       0 |       0 | Les adaptations de King Lear de William Shakespeare                                              |
+|  235 | NULL | 2025-12-30 |       0 |       0 | Western movies with John Wayne                                                                   |
+|  238 | NULL | 2025-12-30 |       0 |       0 | Which films feature both Robert De Niro and Al Pacino?\r\n                                       |
+|  239 |   22 | 2025-12-30 |       0 |       0 | What are the highest-grossing movies of all time?\r\n                                            |
+|  240 | NULL | 2025-12-30 |       0 |       0 | List all silent movies released after 1990\r\n                                                   |
+|  241 | NULL | 2025-12-30 |       0 |       0 | What are the most popular black and white films which are not color films?\r\n\r\n               |
+|  242 | NULL | 2025-12-30 |       0 |       0 | List all movies shot in CinemaScope\r\n\r\n                                                      |
+|  243 | NULL | 2025-12-30 |       0 |       0 | List all science fiction movies shot in CinemaScope\r\n\r\n                                      |
+|  244 | NULL | 2025-12-30 |       0 |       0 | What color movies used Technicolor technology?\r\n\r\n                                           |
+|  246 | NULL | 2025-12-30 |       0 |       0 | What movies were produced by Warner Bros. Entertainment in the 1990s?                            |
+|  247 | NULL | 2025-12-30 |       0 |       0 | What movies were produced by Warner Bros. Pictures in the 1990s?                                 |
+|  248 | NULL | 2025-12-30 |       0 |       0 | Nom du personnage interprété par Mark Hamill dans Star Wars                                      |
+|  249 | NULL | 2025-12-30 |       0 |       0 | Photos de Lauren Bacall                                                                          |
+|  251 | NULL | 2025-12-30 |       0 |       0 | Robert De Niro pictures                                                                          |
+|  253 |    2 | 2025-12-30 |       0 |       0 | Movie Roma Open City                                                                             |
+|  255 |    2 | 2025-12-30 |       0 |       0 | Movie Red Desert                                                                                 |
+|  257 | NULL | 2025-12-30 |       0 |       0 | What’s the correlation between budget and box office success by decade?                          |
+|  258 | NULL | 2025-12-30 |       0 |       0 | What’s the correlation between budget and box office success by decade for movies?               |
+|  259 | NULL | 2025-12-30 |       0 |       0 | What are the most popular black and white films which are not color films?                       |
+|  260 | NULL | 2025-12-30 |       0 |       0 | What's the correlation between budget and box office success by decade?                          |
+|  261 | NULL | 2025-12-30 |       0 |       0 | What's the average movie budget by decade?                                                       |
+|  263 | NULL | 2025-12-30 |       0 |       0 | David Lynch                                                                                      |
+|  264 | NULL | 2025-12-30 |       0 |       0 | Ghost movie                                                                                      |
+|  265 | NULL | 2025-12-30 |       0 |       0 | Les plus gros succès de film au box office                                                       |
+|  266 | NULL | 2025-12-30 |       0 |       0 | Les plus gros succès de film français au box office                                              |
+|  267 | NULL | 2025-12-30 |       0 |       0 | Les plus gros succès de film en langue français au box office                                    |
+|  268 | NULL | 2025-12-30 |       0 |       0 | Kino mit Humphrey Bogart                                                                         |
+|  269 | NULL | 2025-12-30 |       0 |       0 | Which movies have the longest runtime?                                                           |
+|  271 | NULL | 2025-12-30 |       0 |       0 | Quels sont les plus gros succès box office de films en 2025 ?                                    |
+|  272 | NULL | 2025-12-30 |       0 |       0 | Quel film d’horreur ont été refait plusieurs fois                                                |
+|  275 | NULL | 2025-12-30 |       0 |       0 | J. K. Rowling movies                                                                             |
+|  276 | NULL | 2025-12-30 |       0 |       0 | Evasion réussie d’une prison                                                                     |
+|  278 | NULL | 2025-12-30 |       0 |       0 | Film Drame et western                                                                            |
+|  280 | NULL | 2025-12-30 |       0 |       0 | Films en noir et blanc avec Humphrey Bogart et Lauren Bacall                                     |
+|  281 | NULL | 2025-12-30 |       0 |       0 | Films avec Humphrey Bogart réalisés par John Huston                                              |
+|  282 | NULL | 2025-12-30 |       0 |       0 | Tous les films sortis en 1968 en langue française                                                |
+|  283 | NULL | 2025-12-30 |       0 |       0 | Photos de Naomi Watts                                                                            |
+|  284 |    2 | 2025-12-30 |       0 |       0 | Movie Hardcore                                                                                   |
+|  285 |    0 | 2025-12-30 |       0 |       0 | Pictures of naomi wats                                                                           |
+|  286 | NULL | 2025-12-30 |       0 |       0 | Films starring harison ford                                                                      |
+|  287 | NULL | 2025-12-30 |       0 |       0 | Films starring carie fischer and harison ford                                                    |
+|  288 | NULL | 2025-12-30 |       0 |       0 | Film apocalyps now                                                                               |
+|  289 | NULL | 2025-12-30 |       0 |       0 | Films de guerre avec brando marlon                                                               |
+|  294 | NULL | 2025-12-30 |       0 |       0 | Quelles sont les photos de lauren bacal ?                                                        |
+|  295 | NULL | 2025-12-30 |       0 |       0 | Quelles sont les photos de lauren bacall ?                                                       |
+|  296 |   13 | 2025-12-30 |       0 |       0 | Quelles sont les affiches du film The big lebowski ?                                             |
+|  297 | NULL | 2025-12-30 |       0 |       0 | Film Roma città aperta                                                                           |
+|  298 | NULL | 2025-12-30 |       0 |       0 | Film La guerre des étoiles                                                                       |
+|  299 | NULL | 2025-12-30 |       0 |       0 | Film Le fabuleux destin d'Amélie poulain                                                         |
+|  302 | NULL | 2025-12-30 |       0 |       0 | Film Docteur Folamour                                                                            |
+|  303 |   47 | 2025-12-30 |       0 |       0 | Films de la John Ford cavalry trilogy                                                            |
+|  304 | NULL | 2025-12-30 |       0 |       0 | All French-language movies released in 1969                                                      |
+|  306 |   13 | 2025-12-30 |       0 |       0 | Affiches du film Rome Ville Ouverte                                                              |
+|  307 |   13 | 2025-12-30 |       0 |       0 | Affiches du film Star Wars                                                                       |
+|  308 |   24 | 2025-12-30 |       0 |       0 | Affiches de la série game of throne                                                              |
+|  309 | NULL | 2025-12-30 |       0 |       0 | Acteurs du film Le Grand Sommeil de Howard hawks                                                 |
+|  310 | NULL | 2025-12-30 |       0 |       0 | Acteurs du film Le Grand Sommeil réalisé par Howard hawks                                        |
+|  312 |   22 | 2025-12-30 |       0 |       0 | What are the highest-grossing movies of all time in French language?                             |
+|  313 | NULL | 2025-12-30 |       0 |       0 | Films adaptés d’œuvres de Robert Louis Stevenson                                                 |
+|  314 |    2 | 2025-12-30 |       0 |       0 | Movie The Intruder                                                                               |
+|  315 | NULL | 2025-12-30 |       0 |       0 | Quel est le revenu du film Bienvenue chez les chtis ?                                            |
+|  316 | NULL | 2025-12-30 |       0 |       0 | Quel personnage est incarné par Harison Ford dans Star wars ?                                    |
+|  317 | NULL | 2025-12-30 |       0 |       0 | Quel personnage est incarné par carie fisher dans Star wars ?                                    |
+|  318 | NULL | 2025-12-30 |       0 |       0 | Quel personnage est incarné par mark hamil dans Star wars ?                                      |
+|  319 | NULL | 2025-12-30 |       0 |       0 | Les films du Dogme 95                                                                            |
+|  320 | NULL | 2025-12-30 |       0 |       0 | Films Le comte de Monte Cristo                                                                   |
+|  322 | NULL | 2025-12-30 |       0 |       0 | Steve Mac Queen                                                                                  |
+|  324 | NULL | 2025-12-30 |       0 |       0 | films adaptés de Bukowski                                                                        |
+|  325 | NULL | 2025-12-30 |       0 |       0 | Films en technicolor                                                                             |
+|  327 |    0 | 2025-12-30 |       0 |       0 | Films de long métrage en technicolor réalisés dans les années 50                                 |
+|  328 |   28 | 2025-12-30 |       0 |       0 | TV series created by Hitchcock                                                                   |
+|  331 | NULL | 2025-12-30 |       0 |       0 | Films récompensés aux Césars                                                                     |
+|  332 | NULL | 2025-12-30 |       0 |       0 | Films récompensés aux oscars                                                                     |
+|  333 | NULL | 2025-12-30 |       0 |       0 | Film whose title is adaptation                                                                   |
+|  334 | NULL | 2025-12-30 |       0 |       0 | Films avecBogart humphrey et Lauren Bacal                                                        |
+|  336 | NULL | 2025-12-30 |       0 |       0 | Photos de De Niro                                                                                |
+|  337 | NULL | 2025-12-30 |       0 |       0 | Palme d'or Cannes                                                                                |
+|  338 | NULL | 2025-12-30 |       0 |       0 | meilleur film aux oscars                                                                         |
+|  340 | NULL | 2025-12-30 |       0 |       0 | Adaptations de Romain Gary                                                                       |
+|  342 | NULL | 2025-12-30 |       0 |       0 | Donne moi les comédies de long métrage en langue anglaise des années 50                          |
+|  343 | NULL | 2025-12-30 |       0 |       0 | Quelle est la Durée cumulée de la trilogie Samurai avec Toshiro Mifune ?                         |
+|  344 | NULL | 2025-12-30 |       0 |       0 | Quelle est la Durée cumulée de la trilogie Samurai ?                                             |
+|  345 | NULL | 2025-12-30 |       0 |       0 | Quels sont les films sortis en 1967 avec les plus gros revenus ?                                 |
+|  346 | NULL | 2025-12-30 |       0 |       0 | Quels sont les scénaristes les plus populaires ?                                                 |
+|  347 | NULL | 2025-12-30 |       0 |       0 | Films adaptés de l’œuvre de Maurice Druon                                                        |
+|  351 | NULL | 2025-12-30 |       0 |       0 | Quel est le réalisateur avec le plus de films dans la collection Criterion ?                     |
+|  353 | NULL | 2025-12-30 |       0 |       0 | Quels sont les 20 réalisateurs avec le plus de films dans la collection Criterion ?              |
+|  354 | NULL | 2025-12-30 |       0 |       0 | List all science fiction movies in the Criterion collection                                      |
+|  355 |    2 | 2025-12-30 |       0 |       0 | Movie dead ringers                                                                               |
+|  356 | NULL | 2025-12-30 |       0 |       0 | Which movies are starring Lauren Bacall                                                          |
+|  357 | NULL | 2025-12-30 |       0 |       0 | Quels acteurs interprètent le personnage Han Solo ?                                              |
+|  358 | NULL | 2025-12-30 |       0 |       0 | Liste les films ayant un personnage Han Solo ?                                                   |
+|  359 | NULL | 2025-12-30 |       0 |       0 | Liste tous les films de la collection Star Wars                                                  |
+|  360 | NULL | 2025-12-30 |       0 |       0 | Liste tous les films de l’univers Star Wars                                                      |
+|  361 | NULL | 2025-12-30 |       0 |       0 | Liste tous les films de la franchise Star Wars                                                   |
+|  362 | NULL | 2025-12-30 |       0 |       0 | Liste tous les films adaptés de Tolkien                                                          |
+|  363 | NULL | 2025-12-30 |       0 |       0 | Liste tous les films de l’univers Batman                                                         |
+|  365 | NULL | 2025-12-30 |       0 |       0 | Sur quels films Raoul Coutard a-t-il réalisé la cinématographie ?                                |
+|  367 | NULL | 2025-12-30 |       0 |       0 | Films du Marvel cinematic universe                                                               |
+|  368 | NULL | 2025-12-30 |       0 |       0 | Film un témoin                                                                                   |
+|  369 | NULL | 2025-12-30 |       0 |       0 | Film western réalisé par Robert Wise avec Robert Mitchum                                         |
+|  370 | NULL | 2025-12-30 |       0 |       0 | Film western réalisé par Robert Wise                                                             |
+|  371 | NULL | 2025-12-30 |       0 |       0 | Films américains tournés en 70 mm                                                                |
+|  372 | NULL | 2025-12-30 |       0 |       0 | Films américains tournés en pellicule 70 mm                                                      |
+|  373 | NULL | 2025-12-30 |       0 |       0 | Films tournés en pellicule 70 mm                                                                 |
+|  374 | NULL | 2025-12-30 |       0 |       0 | Films tournés en 70 mm                                                                           |
+|  375 | NULL | 2025-12-30 |       0 |       0 | Films with 1,33 aspect ratio                                                                     |
+|  376 | NULL | 2025-12-30 |       0 |       0 | List all movies shot in 70 mm                                                                    |
+|  377 | NULL | 2025-12-30 |       0 |       0 | Movies shot using 70 mm film                                                                     |
+|  379 | NULL | 2025-12-30 |       0 |       0 | Movies by Agnes varda                                                                            |
+|  381 | NULL | 2025-12-30 |       0 |       0 | Quels sont les films avec genre comédie en langue française ?                                    |
+|  382 | NULL | 2025-12-30 |       0 |       0 | Série sex and the city                                                                           |
+|  383 | NULL | 2025-12-30 |       0 |       0 | Les plus gros revenus du cinéma francais                                                         |
+|  384 | NULL | 2025-12-30 |       0 |       0 | Les plus gros revenus des films en langue française                                              |
+|  385 | NULL | 2025-12-30 |       0 |       0 | List of movies with Jim Field writing credit                                                     |
+|  386 |    2 | 2025-12-30 |       0 |       0 | Movie named The last horror movie                                                                |
+|  387 | NULL | 2025-12-30 |       0 |       0 | Quels sont les films du dogme 95 ?                                                               |
+|  389 |   13 | 2025-12-30 |       0 |       0 | Quelles sont les affiches polonaises du film the big Lebowski ?                                  |
+|  391 | NULL | 2025-12-30 |       0 |       0 | Films en langue française des années 50                                                          |
+|  392 |    0 | 2025-12-30 |       0 |       0 | Le film le grand sommeil tourné dans les années 40                                               |
+|  394 | NULL | 2025-12-30 |       0 |       0 | Film avec John Travolta qui est le méchant                                                       |
+|  395 |   13 | 2025-12-30 |       0 |       0 | I want the French posters of the movies starring Louis de Funès                                  |
+|  396 | NULL | 2025-12-30 |       0 |       0 | Quel revenu a généré le film Avatar ?                                                            |
+|  397 | NULL | 2025-12-30 |       0 |       0 | Quel revenu a généré le film Titanic ?                                                           |
+|  398 | NULL | 2025-12-30 |       0 |       0 | Quel revenu a généré le film Titanic réalisé par james Cameron ?                                 |
+|  399 |    2 | 2025-12-30 |       0 |       0 | Movie King Lear                                                                                  |
+|  400 | NULL | 2025-12-30 |       0 |       0 | What is the cumulated duration of movies in the Samurai trilogy with Toshiro Mifune?             |
+|  401 | NULL | 2025-12-30 |       0 |       0 | List movies in the Samurai trilogy?                                                              |
+|  402 | NULL | 2025-12-30 |       0 |       0 | HBO original series by release year                                                              |
+|  403 | NULL | 2025-12-30 |       0 |       0 | How many HBO original series by release year?                                                    |
+|  404 |   21 | 2025-12-30 |       0 |       0 | Documentary series about nature                                                                  |
+|  405 | NULL | 2025-12-30 |       0 |       0 | 1993 movie The changeling                                                                        |
+|  406 | NULL | 2025-12-30 |       0 |       0 | 2010 Movie In your hands                                                                         |
+|  408 | NULL | 2025-12-30 |       0 |       0 | Quels sont les réalisateurs avec le plus de films dans la collection Criterion ?                 |
+|  409 | NULL | 2025-12-30 |       0 |       0 | Quels sont les réalisateurs avec le plus de films dans la collection Criterion et indiquer       |
+|  410 | NULL | 2025-12-30 |       0 |       0 | Les plus gros revenus des films dont la langue principale est le français                        |
+|  411 | NULL | 2025-12-30 |       0 |       0 | Réalisateurs japonais                                                                            |
+|  412 | NULL | 2025-12-30 |       0 |       0 | Listes les Réalisateurs japonais les plus populaires                                             |
+|  414 | NULL | 2025-12-30 |       0 |       0 | What movies were produced by the Pixarfilm Ltd production company?                               |
+|  415 | NULL | 2025-12-30 |       0 |       0 | What movies were produced by the Lucasfilm Ltd production company?                               |
+|  417 | NULL | 2025-12-30 |       0 |       0 | Quelle est la relation entre Geraldine Chaplin et Carlos Saura ?                                 |
+|  418 | NULL | 2025-12-30 |       0 |       0 | Quelle est la relation professionnelle entre Geraldine Chaplin et Carlos Saura ?                 |
+|  419 | NULL | 2025-12-30 |       0 |       0 | Quelle est la relation professionnelle (films fait ensemble) entre Geraldine Chaplin et Ca       |
+|  420 | NULL | 2025-12-30 |       0 |       0 | Liste les réalisateurs espagnols ayant réalisé le plus de films                                  |
+|  421 | NULL | 2025-12-30 |       0 |       0 | Liste les réalisateurs espagnols ayant réalisé le plus de films et indique le nombre de fi       |
+|  422 |    2 | 2025-12-30 |       0 |       0 | Movie the Phantom of Liberty                                                                     |
+|  425 | NULL | 2025-12-30 |       0 |       0 | what are the most popular french directors?                                                      |
+|  426 | NULL | 2025-12-30 |       0 |       0 | Movies with bacall lauren and bogart humphrey                                                    |
+|  427 | NULL | 2025-12-30 |       0 |       0 | List all movies with lauren bacall and humphrey bogart                                           |
+|  428 | NULL | 2025-12-30 |       0 |       0 | Donne-moi tous les films avec Humphrey Bogart et Lauren Bacall                                   |
+|  429 | NULL | 2025-12-30 |       0 |       0 | Film Kontinental '25                                                                             |
+|  430 | NULL | 2025-12-30 |       0 |       0 | Movies of the Flamenco trilogy                                                                   |
+|  431 | NULL | 2025-12-30 |       0 |       0 | Movies in the Flamenco trilogy                                                                   |
+|  433 | NULL | 2025-12-30 |       0 |       0 | List color movies with Edward g Robinson                                                         |
+|  434 |    2 | 2025-12-30 |       0 |       0 | Movie flash dance                                                                                |
+|  435 | NULL | 2025-12-30 |       0 |       0 | List movies with English primary language and shot in 70 mm film                                 |
+|  436 | NULL | 2025-12-30 |       0 |       0 | List movies with English primary language WHERE FILM_TYPE = ‘70 mm’                              |
+|  437 | NULL | 2025-12-30 |       0 |       0 | Film tournés en 70 mm                                                                            |
+|  438 | NULL | 2025-12-30 |       0 |       0 | Film tournés en 35 mm                                                                            |
+|  439 | NULL | 2025-12-30 |       0 |       0 | Film tournés en 16 mm                                                                            |
+|  440 | NULL | 2025-12-30 |       0 |       0 | List movies shot in digital                                                                      |
+|  441 | NULL | 2025-12-30 |       0 |       0 | List movies shot in 70 mm after 2000                                                             |
+|  442 | NULL | 2025-12-30 |       0 |       0 | List movies shot in 35 mm after 2000                                                             |
+|  443 | NULL | 2025-12-30 |       0 |       0 | Movies from the Flamenco trilogy                                                                 |
+|  445 | NULL | 2025-12-30 |       0 |       0 | Quels sont les 50 réalisateurs avec le plus de films dans la collection Criterion ?              |
+|  447 | NULL | 2025-12-30 |       0 |       0 | trilogie flamenco                                                                                |
+|  448 | NULL | 2025-12-30 |       0 |       0 | Pictures of Cary grant                                                                           |
+|  449 | NULL | 2025-12-30 |       0 |       0 | Liste les films estoniens                                                                        |
+|  450 |    2 | 2025-12-30 |       0 |       0 | Movie This is spinal tap                                                                         |
+|  451 | NULL | 2025-12-30 |       0 |       0 | Liste les principaux réalisateurs espagnols                                                      |
+|  452 | NULL | 2025-12-30 |       0 |       0 | Liste les principaux réalisateurs allemands                                                      |
+|  453 |    2 | 2025-12-30 |       0 |       0 | Movie Pedro paramo                                                                               |
+|  455 | NULL | 2025-12-30 |       0 |       0 | Quels sont les films sur le thème de Dracula                                                     |
+|  456 | NULL | 2025-12-30 |       0 |       0 | Films avec Bogart humphrey et Lauren Bacal                                                       |
+|  457 | NULL | 2025-12-30 |       0 |       0 | Quelles sont les photos de Sygourney wezver ?                                                    |
+|  458 | NULL | 2025-12-30 |       0 |       0 | Quelles sont les photos de Sigourney Weaver?                                                     |
+|  459 | NULL | 2025-12-30 |       0 |       0 | Quelle est la durée cumulée de tous les films de la collection Criterion ?                       |
+|  460 | NULL | 2025-12-30 |       0 |       0 | Quels sont les films sur le thème de Batman                                                      |
+|  461 | NULL | 2025-12-30 |       0 |       0 | What are all the movies in the Criterion Collection?                                             |
+|  462 | NULL | 2025-12-30 |       0 |       0 | Quelle durée ont tous les films de la collection Criterion ?                                     |
+|  463 | NULL | 2025-12-30 |       0 |       0 | Films muets avec Charlie Chaplin                                                                 |
+|  464 | NULL | 2025-12-30 |       0 |       0 | Sound movies with Charlie Chaplin                                                                |
+|  465 | NULL | 2025-12-30 |       0 |       0 | List all Criterion movies with duration for each movie                                           |
+|  466 | NULL | 2025-12-30 |       0 |       0 | List movies shot in 70 mm                                                                        |
+|  467 | NULL | 2025-12-30 |       0 |       0 | Who are the most popular English writers?                                                        |
+|  468 | NULL | 2025-12-30 |       0 |       0 | Film Dracula de Luc besson                                                                       |
+|  471 | NULL | 2025-12-30 |       0 |       0 | List movies about the vietnam war                                                                |
+|  472 | NULL | 2025-12-30 |       0 |       0 | Film japonais River                                                                              |
+|  481 | NULL | 2025-12-30 |       0 |       0 | Films de Martin Scorsese avec Leonard di caprio                                                  |
+|  482 | NULL | 2025-12-30 |       0 |       0 | Film avec lauren bacall et humphrey bogart                                                       |
+|  487 | NULL | 2025-12-30 |       0 |       0 | Film citizen kane                                                                                |
+|  488 | NULL | 2025-12-30 |       0 |       0 | Film the big lebowski                                                                            |
+|  489 | NULL | 2025-12-30 |       0 |       0 | Film de martin scorcese avec leonardo di caprio                                                  |
+|  491 | NULL | 2025-12-30 |       0 |       0 | Film réalisés par martin scorcese avec de niro                                                   |
+|  492 | NULL | 2025-12-30 |       0 |       0 | Film réalisés par martin scorcese avec robert de niro                                            |
+|  494 | NULL | 2025-12-30 |       0 |       0 | Show me color movies with humphrey bogart                                                        |
+|  497 |   16 | 2025-12-30 |       0 |       0 | person steve mcqueen                                                                             |
+|  500 | NULL | 2025-12-30 |       0 |       0 | Topic la guerre du vietnam                                                                       |
+|  504 | NULL | 2025-12-30 |       0 |       0 | List color movies with humphrey bogart                                                           |
+|  512 | NULL | 2025-12-30 |       0 |       0 | Films avec orelsan                                                                               |
+|  516 | NULL | 2025-12-30 |       0 |       0 | Film La chevauchée fantastique                                                                   |
+|  517 | NULL | 2025-12-30 |       0 |       0 | writer milan kundera                                                                             |
+|  518 | NULL | 2025-12-30 |       0 |       0 | Film le ciel est à vous                                                                          |
+|  520 | NULL | 2025-12-30 |       0 |       0 | Série la mesas                                                                                   |
+|  527 | NULL | 2025-12-30 |       0 |       0 | Show the pictures of bogart                                                                      |
+|  532 |    0 | 2025-12-30 |       0 |       0 | pictures of Dwayne johnson                                                                       |
+|  535 |    2 | 2025-12-30 |       0 |       0 | Movie devil's backbone                                                                           |
+|  540 |    0 | 2025-12-30 |       0 |       0 | Movies directed by christopher nolan starring christian bale                                     |
+|  546 | NULL | 2025-12-30 |       0 |       0 | films en couleurs avec edward g robinson                                                         |
+|  547 |    2 | 2025-12-30 |       0 |       0 | Movie star wars                                                                                  |
+|  549 |    2 | 2025-12-30 |       0 |       0 | Movie the appartment                                                                             |
+|  551 | NULL | 2025-12-30 |       0 |       0 | Movies by director Alfred hitchcock                                                              |
+|  552 | NULL | 2025-12-30 |       0 |       0 | Movies by director Stanley kubrick                                                               |
+|  554 | NULL | 2025-12-30 |       0 |       0 | Films réalisés par le réalisateur Stanley kubrick                                                |
+|  555 | NULL | 2025-12-30 |       0 |       0 | Quels sont les films réalisés par le réalisateur Stanley kubrick ?                               |
+|  556 | NULL | 2025-12-30 |       0 |       0 | Quels sont les films réalisés par Stanley kubrick ?                                              |
+|  557 | NULL | 2025-12-30 |       0 |       0 | Quels films réalisés par Stanley kubrick ?                                                       |
+|  558 | NULL | 2025-12-30 |       0 |       0 | Quels films réalisés par réalisateur Stanley kubrick ?                                           |
+|  559 | NULL | 2025-12-30 |       0 |       0 | Films réalisés par Stanley kubrick ?                                                             |
+|  560 | NULL | 2025-12-30 |       0 |       0 | Liste les Films réalisés par Stanley kubrick                                                     |
+|  561 | NULL | 2025-12-30 |       0 |       0 | Liste les Films réalisés par alfred hitchcock                                                    |
+|  566 | NULL | 2025-12-30 |       0 |       0 | Films réalisés par Alfred Hitchcock                                                              |
+|  567 | NULL | 2025-12-30 |       0 |       0 | Films en langue française                                                                        |
+|  569 | NULL | 2025-12-30 |       0 |       0 | Movies directed by jess franco                                                                   |
+|  570 | NULL | 2025-12-30 |       0 |       0 | Give me 10 color movies with Humphrey Bogart                                                     |
+|  571 | NULL | 2025-12-30 |       0 |       0 | Quels sont les 100 réalisateurs japonais les plus populaires ? \r\n                              |
+|  572 | NULL | 2025-12-30 |       0 |       0 | Quels sont les 100 réalisateurs japonais les plus populaires ?                                   |
+|  573 | NULL | 2025-12-30 |       0 |       0 | Les adaptations au cinéma du Roi Lear de William Shakespeare                                     |
+|  574 | NULL | 2025-12-30 |       0 |       0 | Les adaptations au cinéma du King Lear de William Shakespeare                                    |
+|  575 | NULL | 2025-12-30 |       0 |       0 | King Lear movies                                                                                 |
+|  576 | NULL | 2025-12-30 |       0 |       0 | Æon Flux movies                                                                                  |
+|  580 |   16 | 2025-12-30 |       0 |       0 | Person Vincent Perez                                                                             |
+|  581 | NULL | 2025-12-30 |       0 |       0 | Richard Lester petulia                                                                           |
+|  582 | NULL | 2025-12-30 |       0 |       0 | Film whose title is adaptation.                                                                  |
+|  583 |    2 | 2025-12-30 |       0 |       0 | Movie the artifice girl                                                                          |
+|  584 |    2 | 2025-12-30 |       0 |       0 | Movie An Intimate Evening with Adam Pally                                                        |
+|  586 |    2 | 2025-12-30 |       0 |       0 | Movie Wings                                                                                      |
+|  587 |   16 | 2025-12-30 |       0 |       0 | person Alfred machin                                                                             |
+|  588 |   16 | 2025-12-30 |       0 |       0 | Person Ania Szczepanska                                                                          |
+|  589 | NULL | 2025-12-30 |       0 |       0 | Film La Dame de Shanghaï                                                                         |
+|  590 |   16 | 2025-12-30 |       0 |       0 | Person Maxime Roy                                                                                |
+|  594 | NULL | 2025-12-30 |       0 |       0 | yasujiro ozu movies                                                                              |
+|  596 | NULL | 2025-12-30 |       0 |       0 | Films avec Lino ventura                                                                          |
+|  598 |   16 | 2025-12-30 |       0 |       0 | person jacques fiesci                                                                            |
+|  599 |    2 | 2025-12-30 |       0 |       0 | Movie Deranged                                                                                   |
+|  602 | NULL | 2025-12-30 |       0 |       0 | List all color movies with Humphrey Bogart                                                       |
+|  603 |    2 | 2025-12-30 |       0 |       0 | Movie the left handed woman                                                                      |
+|  604 |    2 | 2025-12-30 |       0 |       0 | movie deep red                                                                                   |
+|  605 | NULL | 2025-12-30 |       0 |       0 | Films réalisés par Yasujirō Ozu                                                                  |
+|  607 | NULL | 2025-12-30 |       0 |       0 | Film la vie de bohème                                                                            |
+|  608 |   16 | 2025-12-30 |       0 |       0 | person agnès varda                                                                               |
+|  609 |   20 | 2025-12-30 |       0 |       0 | Movie le bonheur                                                                                 |
+|  610 | NULL | 2025-12-30 |       0 |       0 | Quels sont les acteurs du film Le bonheur réalisé par Agnès Varda ?                              |
+|  611 |    0 | 2025-12-30 |       0 |       0 | Quels sont les acteurs du film le bonheur réalisé par Agnès varda ?                              |
+|  612 | NULL | 2025-12-30 |       0 |       0 | Quels sont les acteurs du film le bonheur ? \r\n                                                 |
+|  614 | NULL | 2025-12-30 |       0 |       0 | Film thunder rush                                                                                |
+|  615 | NULL | 2025-12-30 |       0 |       0 | List movies directed by Sergio Leone and Clint Eastwood as an actor                              |
+|  616 | NULL | 2025-12-30 |       0 |       0 | Which movies feature both Robert De Niro and Al Pacino?                                          |
+|  617 |    2 | 2025-12-30 |       0 |       0 | Movie Good boy                                                                                   |
+|  619 |    2 | 2025-12-30 |       0 |       0 | Movie Son of a Stranger                                                                          |
+|  620 |    2 | 2025-12-30 |       0 |       0 | Movie The House of Mirth                                                                         |
+|  621 |    2 | 2025-12-30 |       0 |       0 | Movie Hunger                                                                                     |
+|  622 |    2 | 2025-12-30 |       0 |       0 | Movie Kokuho                                                                                     |
+|  623 |   16 | 2025-12-30 |       0 |       0 | Person Dario Argento                                                                             |
+|  624 |    2 | 2025-12-30 |       0 |       0 | Movie whose title is Joe                                                                         |
+|  625 | NULL | 2025-12-30 |       0 |       0 | Film la plage                                                                                    |
+|  627 |    2 | 2025-12-30 |       0 |       0 | Movie 1917                                                                                       |
+|  629 |    2 | 2025-12-30 |       0 |       0 | Movie U2 Rattle and hum                                                                          |
+|  631 |    2 | 2025-12-30 |       0 |       0 | Movie The house next door                                                                        |
+|  633 |   16 | 2025-12-30 |       0 |       0 | Person Nine Antico                                                                               |
+|  635 | NULL | 2025-12-30 |       0 |       0 | Movies directed by Anne Fontaine                                                                 |
+|  638 |   28 | 2025-12-30 |       0 |       0 | List the TV series created or directed by Alfred Hitchcock                                       |
+|  639 | NULL | 2025-12-30 |       0 |       0 | Sergio Leone movies with Clint Eastwood                                                          |
+|  643 |    2 | 2025-12-30 |       0 |       0 | Movie Kung Fu Rascals                                                                            |
+|  645 |    2 | 2025-12-30 |       0 |       0 | Movie The Bravest Revenge                                                                        |
+|  646 |    2 | 2025-12-30 |       0 |       0 | Movie more sexy canterbury tales                                                                 |
+|  647 |    2 | 2025-12-30 |       0 |       0 | Movie the finishing touch                                                                        |
+|  650 |    2 | 2025-12-30 |       0 |       0 | Movie the organizer                                                                              |
+|  651 |    2 | 2025-12-30 |       0 |       0 | Movie IN THE CUT                                                                                 |
+|  652 |    2 | 2025-12-30 |       0 |       0 | Movie the severed arm                                                                            |
+|  654 |    2 | 2025-12-30 |       0 |       0 | Movie Out of the Blue \r\n                                                                       |
+|  655 |   21 | 2025-12-30 |       0 |       0 | Documentary William S. Burroughs: A Man Within                                                   |
+|  656 |   21 | 2025-12-30 |       0 |       0 | Documentary about William S. Burroughs: A Man Within                                             |
+|  657 |   21 | 2025-12-30 |       0 |       0 | Documentary whose title is &quot;William S. Burroughs: A Man Within&quot;                        |
+|  658 |    2 | 2025-12-30 |       0 |       0 | Movie The Time of Their Lives                                                                    |
+|  659 |    2 | 2025-12-30 |       0 |       0 | Movie Something Wild                                                                             |
+|  660 |    2 | 2025-12-30 |       0 |       0 | Movie Let’s Make Love                                                                            |
+|  661 |    2 | 2025-12-30 |       0 |       0 | Movie Sound and Fury                                                                             |
+|  662 |    2 | 2025-12-30 |       0 |       0 | Movie South Pacific                                                                              |
+|  665 |   16 | 2025-12-30 |       0 |       0 | person yann dedet                                                                                |
+|  666 |   16 | 2025-12-30 |       0 |       0 | Person Mila Zhluktenko                                                                           |
+|  667 |   16 | 2025-12-30 |       0 |       0 | Person Jacques rozier                                                                            |
+|  669 | NULL | 2025-12-30 |       0 |       0 | Production company Albatros                                                                      |
+|  670 | NULL | 2025-12-30 |       0 |       0 | List movies shot in Cinemascope                                                                  |
+|  671 |    0 | 2025-12-30 |       0 |       0 | Documentary Between Revolutions                                                                  |
+|  676 |    0 | 2025-12-30 |       0 |       0 | Movie La chatte                                                                                  |
+|  679 | NULL | 2025-12-30 |       0 |       0 | List the most popular German directors                                                           |
+|  680 | NULL | 2025-12-30 |       0 |       0 | List the most popular directors from Germany                                                     |
+|  681 |    2 | 2025-12-30 |       0 |       0 | Movie sorry wrong number                                                                         |
+|  682 |   22 | 2025-12-30 |       0 |       0 | Highest grossing French speaking movies                                                          |
+|  684 | NULL | 2025-12-30 |       0 |       0 | What is the revenue generated by the James Cameron’s movie Titanic                               |
+|  685 | NULL | 2025-12-30 |       0 |       0 | What is the revenue generated by the James Cameron's movie Titanic?                              |
+|  686 | NULL | 2025-12-30 |       0 |       0 | Display Japanese posters of movies starring Louis de Funès                                       |
+|  688 | NULL | 2025-12-30 |       0 |       0 | List movies adapted from Tolkien’s work                                                          |
+|  689 | NULL | 2025-12-30 |       0 |       0 | Western movies directed by Robert Wise                                                           |
+|  690 |    0 | 2025-12-30 |       0 |       0 | Movie la belle noiseuse                                                                          |
+|  692 | NULL | 2025-12-30 |       0 |       0 | Display Korean posters of movies starring Louis de Funès                                         |
+|  694 | NULL | 2025-12-30 |       0 |       0 | Movies who won the Palme d'Or                                                                    |
+|  695 |    2 | 2025-12-30 |       0 |       0 | Movie Kings go forth                                                                             |
+|  696 |    2 | 2025-12-30 |       0 |       0 | Movie The Great O'Malley                                                                         |
+|  699 | NULL | 2025-12-30 |       0 |       0 | Display Japanese posters of the Game of Throne serie                                             |
+|  700 | NULL | 2025-12-30 |       0 |       0 | Composer Igor Stravinsky                                                                         |
+|  701 | NULL | 2025-12-30 |       0 |       0 | What is the revenue generated by the movies directed by James Cameron?                           |
+|  704 | NULL | 2025-12-30 |       0 |       0 | List cinematographers born in France                                                             |
+|  705 | NULL | 2025-12-30 |       0 |       0 | Movies directed by Jacques rivette                                                               |
+|  706 |   16 | 2025-12-30 |       0 |       0 | person marie claude treilhou                                                                     |
+|  709 |    2 | 2025-12-30 |       0 |       0 | Movie big night                                                                                  |
+|  712 |    2 | 2025-12-30 |       0 |       0 | Movie time bandit                                                                                |
+|  713 |    2 | 2025-12-30 |       0 |       0 | Movie “time bandit”                                                                              |
+|  715 | NULL | 2025-12-30 |       0 |       0 | Show me Polish posters of US movies                                                              |
+|  716 |    2 | 2025-12-30 |       0 |       0 | Movie 12 monkeys                                                                                 |
+|  719 |    2 | 2025-12-30 |       0 |       0 | Movie vertigo                                                                                    |
+|  720 |    2 | 2025-12-30 |       0 |       0 | Movie peppermint frappe                                                                          |
+|  721 | NULL | 2025-12-30 |       0 |       0 | List spaghetti westerns movies                                                                   |
+|  722 |    2 | 2025-12-30 |       0 |       0 | Movie fly me to the moon                                                                         |
+|  726 | NULL | 2025-12-30 |       0 |       0 | Author William Shakespeare                                                                       |
+|  729 | NULL | 2025-12-30 |       0 |       0 | Actor marcello mastroiani                                                                        |
+|  733 |   21 | 2025-12-30 |       0 |       0 | Documentary “A testimony as an image”                                                            |
+|  734 |   21 | 2025-12-30 |       0 |       0 | Documentary “A testimony as an image Rashomon”                                                   |
+|  735 |   16 | 2025-12-30 |       0 |       0 | Person shinonu hashimoto                                                                         |
+|  739 |    2 | 2025-12-30 |       0 |       0 | Movie Freaked                                                                                    |
+|  741 |    2 | 2025-12-30 |       0 |       0 | Movie Saturday night fever                                                                       |
+|  746 |    0 | 2025-12-30 |       0 |       0 | Movie le marin masqué                                                                            |
+|  753 |    2 | 2025-12-30 |       0 |       0 | Movie jungle book                                                                                |
+|  756 |    0 | 2025-12-30 |       0 |       0 | TWELVE MONKEYS\r\n	    \r\n		          An original screenplay by\r\n\r\n				David Peoples\       |
+|  759 | NULL | 2025-12-30 |       0 |       0 | List movies                                                                                      |
+|  763 |   16 | 2025-12-30 |       0 |       0 | Person tarik saleh                                                                               |
+|  764 |    0 | 2025-12-30 |       0 |       0 | Liste-moi des films en turc                                                                      |
+|  765 |    2 | 2025-12-30 |       0 |       0 | Movie hedda                                                                                      |
+|  767 |    2 | 2025-12-30 |       0 |       0 | Movie the master                                                                                 |
+|  771 |   16 | 2025-12-30 |       0 |       0 | person albert pierru                                                                             |
+|  772 |    2 | 2025-12-30 |       0 |       0 | Movie automata                                                                                   |
+|  774 |    2 | 2025-12-30 |       0 |       0 | movie frankenstein                                                                               |
+|  777 |    2 | 2025-12-30 |       0 |       0 | Movie Freaky Tales                                                                               |
+|  778 |    2 | 2025-12-30 |       0 |       0 | Movie Him                                                                                        |
+|  779 |    2 | 2025-12-30 |       0 |       0 | Movie We Were Young                                                                              |
+|  783 |   16 | 2025-12-30 |       0 |       0 | person ROBIN ZIMMER                                                                              |
+|  784 |    2 | 2025-12-30 |       0 |       0 | Movie Working Girls                                                                              |
+|  786 |   16 | 2025-12-30 |       0 |       0 | person  John Cromwell                                                                            |
+|  787 |    2 | 2025-12-30 |       0 |       0 | Movie a question of rape                                                                         |
+|  789 |    2 | 2025-12-30 |       0 |       0 | Movie Colorado territory                                                                         |
+|  797 |   16 | 2025-12-30 |       0 |       0 | person archie mayo                                                                               |
+|  800 |   16 | 2025-12-30 |       0 |       0 | person edgar reitz                                                                               |
+|  801 |   16 | 2025-12-30 |       0 |       0 | person patric chiha                                                                              |
+|  802 |   16 | 2025-12-30 |       0 |       0 | Person Oliver laxe                                                                               |
+|  808 |    0 | 2025-12-30 |       0 |       0 | Montre-moi les photos de Olivier Rosenberg                                                       |
+|  810 | NULL | 2025-12-30 |       0 |       0 | Movies about Franz Kafka                                                                         |
+|  811 |    0 | 2025-12-30 |       0 |       0 | The most recent Movies about Franz Kafka                                                         |
+|  815 |    2 | 2025-12-30 |       0 |       0 | Movie a dog&#039;s will                                                                          |
+|  817 |    2 | 2025-12-30 |       0 |       0 | Movie never say never again                                                                      |
+|  818 |    2 | 2025-12-30 |       0 |       0 | Movie Mr bean’s holiday                                                                          |
+|  819 |    2 | 2025-12-30 |       0 |       0 | Movie no time to die                                                                             |
+|  820 |    2 | 2025-12-30 |       0 |       0 | Movie sharp corner                                                                               |
+|  821 |    2 | 2025-12-30 |       0 |       0 | Movie the others                                                                                 |
+|  823 |    2 | 2025-12-30 |       0 |       0 | Movie kinds of kindness                                                                          |
+|  824 |    2 | 2025-12-30 |       0 |       0 | Movie named kinds of kindness                                                                    |
+|  827 |    2 | 2025-12-30 |       0 |       0 | Movie Marlowe                                                                                    |
+|  834 |    2 | 2025-12-30 |       0 |       0 | Movie Hostile Territory                                                                          |
+|  839 |    2 | 2025-12-30 |       0 |       0 | Movie kiss kiss bang bang                                                                        |
+|  846 |   16 | 2025-12-30 |       0 |       0 | person koya makura                                                                               |
+|  847 |   16 | 2025-12-30 |       0 |       0 | person koya kamura                                                                               |
+|  848 |   16 | 2025-12-30 |       0 |       0 | person sonny ferrer                                                                              |
+|  857 |   16 | 2025-12-30 |       0 |       0 | person dudley more                                                                               |
+|  859 |    2 | 2025-12-30 |       0 |       0 | Movie greed                                                                                      |
+|  860 |    2 | 2025-12-30 |       0 |       0 | Movie whose title is greed                                                                       |
+|  865 | NULL | 2025-12-30 |       0 |       0 | Michael (1996) Movie                                                                             |
+|  868 | NULL | 2025-12-30 |       0 |       0 | List movies released this year                                                                   |
+|  869 |   22 | 2025-12-30 |       0 |       0 | List most grossing movies released this year                                                     |
+|  874 |    0 | 2025-12-30 |       0 |       0 | Je veux savoir tout ce que Alfred Hitchcock a réalisé                                            |
+|  875 | NULL | 2025-12-30 |       0 |       0 | I want to know all the movies and series that Alfred Hitchcock directed                          |
+|  885 | NULL | 2025-12-30 |       0 |       0 | Quels sont les films réalisés par Chris Carter ?                                                 |
+|  888 |    2 | 2025-12-30 |       0 |       0 | Movie blackenstein                                                                               |
+|  889 |   21 | 2025-12-30 |       0 |       0 | Documentary The Age of Disclosure                                                                |
+|  892 |    0 | 2025-12-30 |       0 |       0 | What are the best short films in French?                                                         |
+|  893 |    2 | 2025-12-30 |       0 |       0 | Movie TUT-ANK-AMEN                                                                               |
+|  894 |   16 | 2025-12-30 |       0 |       0 | Person RAYMOND FRAU                                                                              |
+|  895 |   16 | 2025-12-30 |       0 |       0 | Person Sharon Tate                                                                               |
+|  896 |    2 | 2025-12-30 |       0 |       0 | Movie house of Frankenstein                                                                      |
+|  897 |    2 | 2025-12-30 |       0 |       0 | Movie sorry baby                                                                                 |
+|  898 |    2 | 2025-12-30 |       0 |       0 | Movie sorry, baby                                                                                |
+|  902 |   16 | 2025-12-30 |       0 |       0 | person SUMITRA PERIES                                                                            |
+|  906 | NULL | 2025-12-30 |       0 |       0 | Movies with Loretta young                                                                        |
+|  908 | NULL | 2025-12-30 |       0 |       0 | Movies about Johny English                                                                       |
+|  910 |    2 | 2025-12-30 |       0 |       0 | Movie Love+War                                                                                   |
+|  911 |    2 | 2025-12-30 |       0 |       0 | Movie Pride &amp; Prejudice                                                                      |
+|  914 |    2 | 2025-12-30 |       0 |       0 | Movie despite the falling snow                                                                   |
+|  916 |    2 | 2025-12-30 |       0 |       0 | Movie the secret dreams of mona q                                                                |
+|  917 |   16 | 2025-12-30 |       0 |       0 | person Claudine Beccarie                                                                         |
+|  937 |   16 | 2025-12-30 |       0 |       0 | Person jack parlance                                                                             |
+|  941 |   16 | 2025-12-30 |       0 |       0 | Person Eliott Tuttle                                                                             |
+|  944 | NULL | 2025-12-30 |       0 |       0 | List movies and series directed by alfred hitchcock                                              |
+|  946 |   17 | 2025-12-30 |       0 |       0 | List content (movies and series) directed or created by alfred hitchcock                         |
+|  949 |   17 | 2025-12-30 |       0 |       0 | List movies and series created by David benioff                                                  |
+|  950 |   17 | 2025-12-30 |       0 |       0 | List movies and series created or directed by David benioff                                      |
+|  951 |   17 | 2025-12-30 |       0 |       0 | List movies and series created or written by David benioff                                       |
+|  953 |   20 | 2025-12-30 |       0 |       0 | Movie valeur sentimentale                                                                        |
+|  959 | NULL | 2025-12-30 |       0 |       0 | Movies who won the Palme d&amp;\#039;Or                                                          |
+|  969 |    0 | 2025-12-30 |       0 |       0 | BACHTIAR SIAGIAN                                                                                 |
+|  970 |   16 | 2025-12-30 |       0 |       0 | Person USMAR ISMAIL                                                                              |
+|  971 |   16 | 2025-12-30 |       0 |       0 | Person RIRI RIZA                                                                                 |
+|  972 |   16 | 2025-12-30 |       0 |       0 | Person SIMON CALLOW                                                                              |
+|  973 |   16 | 2025-12-30 |       0 |       0 | Person ÉMILE REYNAUD                                                                             |
+|  977 |   16 | 2025-12-30 |       0 |       0 | Person vittorio gasman                                                                           |
+|  979 | NULL | 2025-12-30 |       0 |       0 | Cinematographer person Darius Khondji                                                            |
+|  981 | NULL | 2025-12-30 |       0 |       0 | List directors born in Brazil                                                                    |
+|  987 | NULL | 2025-12-30 |       0 |       0 | Relay\r\n                                                                                        |
+|  994 |    0 | 2025-12-30 |       0 |       0 | Jose benazeraf                                                                                   |
+|  995 |   16 | 2025-12-30 |       0 |       0 | Person Jose benazeraf                                                                            |
+|  998 | NULL | 2025-12-30 |       0 |       0 | Gerard Ronaldi                                                                                   |
+| 1002 |    0 | 2025-12-30 |       0 |       0 | What movies are produced by Morocco?                                                             |
+| 1019 |   16 | 2025-12-30 |       0 |       0 | Person mattias nyberg                                                                            |
+| 1022 |    0 | 2025-12-30 |       0 |       0 | collection hausfrauen report                                                                     |
+| 1025 |    2 | 2025-12-30 |       0 |       0 | Movie Black Box Diaries                                                                          |
+| 1026 |    0 | 2025-12-30 |       0 |       0 | Black Box Diaries                                                                                |
+| 1027 |    0 | 2025-12-30 |       0 |       0 | Serie adolescence                                                                                |
+| 1036 |   16 | 2025-12-30 |       0 |       0 | Person Gérard Trembasiewicz                                                                      |
+| 1037 |    0 | 2025-12-30 |       0 |       0 | Movies released in 1967                                                                          |
+| 1043 | NULL | 2025-12-30 |       0 |       0 | One battle after another                                                                         |
+| 1055 | NULL | 2025-12-30 |       0 |       0 | Walter Salles                                                                                    |
+| 1056 |    2 | 2025-12-30 |       0 |       0 | Movie Marty Supreme                                                                              |
+| 1059 |    2 | 2025-12-30 |       0 |       0 | Movie Wake Up Dead Man: A Knives Out Mystery                                                     |
+| 1063 |    2 | 2025-12-30 |       0 |       0 | Movie the lady from Shanghai                                                                     |
+| 1072 |    0 | 2025-12-30 |       0 |       0 | Movies with Michel piccoli and Yves Montand                                                      |
+| 1083 |   21 | 2025-12-30 |       0 |       0 | Documentary Testimony as an image                                                                |
+| 1084 |   21 | 2025-12-30 |       0 |       0 | Documentary titled &quot;A Testimony as an image&quot;                                           |
+| 1086 |    2 | 2025-12-30 |       0 |       0 | Movie with title &quot;national theater doctor Strangelove&quot;                                 |
+| 1087 |    2 | 2025-12-30 |       0 |       0 | Movie with title national theater doctor Strangelove                                             |
+| 1098 | NULL | 2025-12-30 |       0 |       0 | Jean-loup d’Abadie                                                                               |
+| 1100 |    0 | 2025-12-30 |       0 |       0 | Actor playing in both movies: 
+- Un éléphant ça trompe énormément
+- Vincent, François, P       |
+| 1101 |    2 | 2025-12-30 |       0 |       0 | Movie titled after the hunt                                                                      |
+| 1115 |    2 | 2025-12-30 |       0 |       0 | Movie named national theater doctor Strangelove                                                  |
+| 2161 |   10 | 2026-02-09 |       0 |       0 | Which drama movies were released in 2026?                                                        |
+| 2971 |   73 | 2026-12-01 |       0 |       0 | Which roles did Tom Selleck turn down?                                                           |
+| 2972 |   73 | 2026-12-01 |       0 |       0 | How many roles did Will Smith turn down?                                                         |
+| 2973 |   73 | 2026-12-01 |       0 |       0 | Which actors were considered to voice Buzz Lightyear in Toy Story?                               |
+| 2974 |   73 | 2026-12-01 |       0 |       0 | Who was first cast as Marty McFly in Back to the Future?                                         |
+| 2975 |   73 | 2026-12-01 |       0 |       0 | Which actors auditioned for Star Wars without getting the part?                                  |
+| 2976 |   73 | 2026-12-01 |       0 |       0 | Which films did Sean Connery turn down?                                                          |
+| 2977 |   73 | 2026-12-01 |       0 |       0 | Which films had a death during production?                                                       |
+| 2978 |   73 | 2026-12-01 |       0 |       0 | Which films had their director replaced during production?                                       |
+| 2979 |   73 | 2026-12-01 |       0 |       0 | Which Ridley Scott films had reshoots?                                                           |
+| 2980 |   73 | 2026-12-01 |       0 |       0 | Which horror films had a troubled production?                                                    |
+| 2981 |   73 | 2026-12-01 |       0 |       0 | How many films were stuck in development hell?                                                   |
+| 2982 |   73 | 2026-12-01 |       0 |       0 | Which Christopher Nolan films used practical effects instead of CGI?                             |
+| 2983 |   73 | 2026-12-01 |       0 |       0 | Which films were shot in chronological order?                                                    |
+| 2984 |   73 | 2026-12-01 |       0 |       0 | Which 1970s films had largely improvised dialogue?                                               |
+| 2985 |   73 | 2026-12-01 |       0 |       0 | Which films did Tom Selleck star in?                                                             |
+| 2986 |   74 | 2026-12-01 |       0 |       0 | Which films influenced Star Wars?                                                                |
+| 2987 |   74 | 2026-12-01 |       0 |       0 | Which films were influenced by Psycho?                                                           |
+| 2988 |   74 | 2026-12-01 |       0 |       0 | Which films pay homage to Vertigo?                                                               |
+| 2989 |   74 | 2026-12-01 |       0 |       0 | Which films are parodies of other films?                                                         |
+| 2990 |   74 | 2026-12-01 |       0 |       0 | Which Quentin Tarantino films reference other films?                                             |
+| 2991 |   74 | 2026-12-01 |       0 |       0 | Which films have a director's cut?                                                               |
+| 2992 |   74 | 2026-12-01 |       0 |       0 | Which films have a director's cut longer than three hours?                                       |
+| 2993 |   74 | 2026-12-01 |       0 |       0 | Which black-and-white films were colorized?                                                      |
+| 2994 |   74 | 2026-12-01 |       0 |       0 | Which films have an alternate ending?                                                            |
+| 2995 |   74 | 2026-12-01 |       0 |       0 | Which 1980s films were restored in 4K?                                                           |
+| 2996 |   74 | 2026-12-01 |       0 |       0 | Which films use the song Space Oddity?                                                           |
+| 2997 |   74 | 2026-12-01 |       0 |       0 | Which films feature the song In the Air Tonight?                                                 |
+| 2998 |   74 | 2026-12-01 |       0 |       0 | Which songs are used in Guardians of the Galaxy?                                                 |
+| 2999 |   74 | 2026-12-01 |       0 |       0 | How many films use La Marseillaise?                                                              |
+| 3000 |   74 | 2026-12-01 |       0 |       0 | Which films did Hans Zimmer compose the music for?                                               |
+| 3001 |   75 | 2026-12-06 |       0 |       0 | Who has the most lines in Casino?                                                                |
+| 3002 |   75 | 2026-12-06 |       0 |       0 | Which characters speak the most in the screenplay of Pulp Fiction?                               |
+| 3003 |   75 | 2026-12-06 |       0 |       0 | How many scenes are in the screenplay of The Godfather?                                          |
+| 3004 |   75 | 2026-12-06 |       0 |       0 | How long is the screenplay of The Godfather?                                                     |
+| 3005 |   75 | 2026-12-06 |       0 |       0 | Which Quentin Tarantino screenplays have the most speaking characters?                           |
+| 3006 |   75 | 2026-12-06 |       0 |       0 | Which films have the most dialogue-heavy screenplays?                                            |
+| 3007 |   75 | 2026-12-06 |       0 |       0 | Which screenplays have the most night scenes?                                                    |
+| 3008 |   75 | 2026-12-06 |       0 |       0 | In which screenplays does Robert De Niro's character speak the most?                             |
+| 3009 |   75 | 2026-12-06 |       0 |       0 | Which films of the 1990s have a screenplay available?                                            |
+| 3010 |   75 | 2026-12-06 |       0 |       0 | Which films have the longest screenplays?                                                        |
+| 3011 |   75 | 2026-12-06 |       0 |       0 | Who wrote Casino?                                                                                |
++------+------+------------+---------+---------+--------------------------------------------------------------------------------------------------+
++------+-------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| LANG | EVALUATIONS | EVAL_IDS                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
++------+-------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| en   |         589 | 42,47,48,49,85,87,91,93,102,103,104,106,110,113,122,123,124,125,126,127,128,130,131,132,133,134,135,136,138,139,140,141,142,143,144,145,146,147,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,170,171,172,173,175,178,180,181,182,184,185,186,187,188,191,192,193,194,195,196,198,199,200,201,203,205,206,207,209,210,211,212,213,214,215,216,217,218,220,223,224,225,226,227,228,229,230,231,232,233,234,235,238,239,240,241,242,243,244,246,247,248,249,251,253,255,257,258,259,260,261,263,264,265,266,267,268,269,271,272,275,276,278,280,281,282,283,284,285,286,287,288,289,294,295,296,297,298,299,302,303,304,306,307,308,309,310,312,313,314,315,316,317,318,319,320,322,324,325,327,328,331,332,333,334,336,337,338,340,342,343,344,345,346,347,351,353,354,355,356,357,358,359,360,361,362,363,365,367,368,369,370,371,372,373,374,375,376,377,379,381,382,383,384,385,386,387,389,391,392,394,395,396,397,398,399,400,401,402,403,404,405,406,408,409,410,411,412,414,415,417,418,419,420,421,422,425,426,427,428,429,430,431,433,434,435,436,437,438,439,440,441,442,443,445,447,448,449,450,451,452,453,455,456,457,458,459,460,461,462,463,464,465,466,467,468,471,472,481,482,487,488,489,491,492,494,497,500,504,512,516,517,518,520,527,532,535,540,546,547,549,551,552,554,555,556,557,558,559,560,561,566,567,569,570,571,572,573,574,575,576,580,581,582,583,584,586,587,588,589,590,594,596,598,599,602,603,604,605,607,608,609,610,611,612,614,615,616,617,619,620,621,622,623,624,625,627,629,631,633,635,638,639,643,645,646,647,650,651,652,654,655,656,657,658,659,660,661,662,665,666,667,669,670,671,676,679,680,681,682,684,685,686,688,689,690,692,694,695,696,699,700,701,704,705,706,709,712,713,715,716,719,720,721,722,726,729,733,734,735,739,741,746,753,756,759,763,764,765,767,771,772,774,777,778,779,783,784,786,787,789,797,800,801,802,808,810,811,815,817,818,819,820,821,823,824,827,834,839,846,847,848,857,859,860,865,868,869,874,875,885,888,889,892,893,894,895,896,897,898,902,906,908,910,911,914,916,917,937,941,944,946,949,950,951,953,959,969,970,971,972,973,977,979,981,987,994,995,998,1002,1019,1022,1025,1026,1027,1036,1037,1043,1055,1056,1059,1063,1072,1083,1084,1086,1087,1098,1100,1101,1115,2161,2971,2972,2973,2974,2975,2976,2977,2978,2979,2980,2981,2982,2983,2984,2985,2986,2987,2988,2989,2990,2991,2992,2993,2994,2995,2996,2997,2998,2999,3000,3001,3002,3003,3004,3005,3006,3007,3008,3009,3010,3011 |
+| fr   |         589 | 42,47,48,49,85,87,91,93,102,103,104,106,110,113,122,123,124,125,126,127,128,130,131,132,133,134,135,136,138,139,140,141,142,143,144,145,146,147,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,170,171,172,173,175,178,180,181,182,184,185,186,187,188,191,192,193,194,195,196,198,199,200,201,203,205,206,207,209,210,211,212,213,214,215,216,217,218,220,223,224,225,226,227,228,229,230,231,232,233,234,235,238,239,240,241,242,243,244,246,247,248,249,251,253,255,257,258,259,260,261,263,264,265,266,267,268,269,271,272,275,276,278,280,281,282,283,284,285,286,287,288,289,294,295,296,297,298,299,302,303,304,306,307,308,309,310,312,313,314,315,316,317,318,319,320,322,324,325,327,328,331,332,333,334,336,337,338,340,342,343,344,345,346,347,351,353,354,355,356,357,358,359,360,361,362,363,365,367,368,369,370,371,372,373,374,375,376,377,379,381,382,383,384,385,386,387,389,391,392,394,395,396,397,398,399,400,401,402,403,404,405,406,408,409,410,411,412,414,415,417,418,419,420,421,422,425,426,427,428,429,430,431,433,434,435,436,437,438,439,440,441,442,443,445,447,448,449,450,451,452,453,455,456,457,458,459,460,461,462,463,464,465,466,467,468,471,472,481,482,487,488,489,491,492,494,497,500,504,512,516,517,518,520,527,532,535,540,546,547,549,551,552,554,555,556,557,558,559,560,561,566,567,569,570,571,572,573,574,575,576,580,581,582,583,584,586,587,588,589,590,594,596,598,599,602,603,604,605,607,608,609,610,611,612,614,615,616,617,619,620,621,622,623,624,625,627,629,631,633,635,638,639,643,645,646,647,650,651,652,654,655,656,657,658,659,660,661,662,665,666,667,669,670,671,676,679,680,681,682,684,685,686,688,689,690,692,694,695,696,699,700,701,704,705,706,709,712,713,715,716,719,720,721,722,726,729,733,734,735,739,741,746,753,756,759,763,764,765,767,771,772,774,777,778,779,783,784,786,787,789,797,800,801,802,808,810,811,815,817,818,819,820,821,823,824,827,834,839,846,847,848,857,859,860,865,868,869,874,875,885,888,889,892,893,894,895,896,897,898,902,906,908,910,911,914,916,917,937,941,944,946,949,950,951,953,959,969,970,971,972,973,977,979,981,987,994,995,998,1002,1019,1022,1025,1026,1027,1036,1037,1043,1055,1056,1059,1063,1072,1083,1084,1086,1087,1098,1100,1101,1115,2161,2971,2972,2973,2974,2975,2976,2977,2978,2979,2980,2981,2982,2983,2984,2985,2986,2987,2988,2989,2990,2991,2992,2993,2994,2995,2996,2997,2998,2999,3000,3001,3002,3003,3004,3005,3006,3007,3008,3009,3010,3011 |
++------+-------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
