@@ -1116,6 +1116,7 @@ Phase 11 only selects questions where at least one assertion column is non-empty
 
 | Version | Date | Changes |
 |---|---|---|
+| 2.24.37 | 2026-12-08 | `check-evals-not-run-1-1-21.sql`: the list counts an evaluation with no execution at all (a SUM over no row is NULL, which `= 0` did not catch). Result `-20261208.txt`: 589 evaluations per language without a 1.1.21 run, among them 2971 to 3011. No evaluator code change. |
 | 2.24.36 | 2026-12-08 | `check-evals-not-run-1-1-21.sql`: compares with the stored form of the version, `001.001.021` (with `1.1.21` every evaluation looked unrun). No evaluator code change. |
 | 2.24.35 | 2026-12-08 | **`check-evals-not-run-1-1-21.sql`** (voie 1, read-only): the live evaluations with no live execution on API 1.1.21 per language, and their ids ready for `EVAL_IDS`. No evaluator code change. |
 | 2.24.33 | 2026-12-07 | Bank export sync of `data/evaluation_category/`: categories 73 (Movies - Production history) and 74 (Movies - Influence, versions and songs), which hold evaluations 2971 to 3000. No evaluator code change. |
