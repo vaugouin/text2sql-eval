@@ -1,0 +1,10 @@
+-- new-evaluations-feedback-20261207.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-09 19:10:15 +0100
+--
++-------------------+------------------------------------------------+--------------------------------------------------+
+| ID_T2S_EVALUATION | QUESTION                                       | ASSERTIONS_QUERY_RESULT                          |
++-------------------+------------------------------------------------+--------------------------------------------------+
+|              3012 | Films directed by a woman in 1975?             | ID_MOVIE NOT IN (578, 9764) AND COUNT(*) > 0     |
+|              3013 | Which movies from 1975 have a female director? | ID_MOVIE NOT IN (578, 9764) AND COUNT(*) > 0     |
+|              3014 | Which women directed a film released in 1975?  | ID_PERSON NOT IN (8556, 143707) AND COUNT(*) > 0 |
++-------------------+------------------------------------------------+--------------------------------------------------+
