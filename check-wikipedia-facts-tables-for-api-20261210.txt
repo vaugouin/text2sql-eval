@@ -1,0 +1,97 @@
+-- check-wikipedia-facts-tables-for-api.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-10 12:06:34 +0100
+--
++-------------------------+--------+------------+-------------+
+| T                       | N      | WITH_MOVIE | WITH_PERSON |
++-------------------------+--------+------------+-------------+
+| MOVIE_CASTING_CANDIDATE |  22638 |      22590 |       20972 |
+| MOVIE_PRODUCTION_LABEL  |  13950 |      13909 |        NULL |
+| WORK_INFLUENCE          |   6733 |       6704 |        4906 |
+| MOVIE_VERSION           |   7903 |       7836 |        2166 |
+| SONG                    |   5907 |        983 |        4610 |
+| MOVIE_SONG              |   2113 |       2027 |        2109 |
+| SERIE_SONG              |    782 |        717 |         780 |
+| WIKIPEDIA_SONG          | 194859 |       NULL |        NULL |
+| MOVIE_SCRIPT            |   1224 |       1220 |        1089 |
+| MOVIE_SCRIPT_CHARACTER  |  60743 |      27932 |        NULL |
++-------------------------+--------+------------+-------------+
++-------------------+-------------+-------------------------+-----------------------------+-----------------+
+| ID_CASTING_STATUS | STATUS_CODE | STATUS_NAME             | STATUS_NAME_FR              | CANDIDATE_COUNT |
++-------------------+-------------+-------------------------+-----------------------------+-----------------+
+|                 1 | offered     | Offered the role        | Rôle proposé                |             615 |
+|                 2 | declined    | Turned the role down    | A refusé le rôle            |            4088 |
+|                 3 | auditioned  | Auditioned for the role | A auditionné pour le rôle   |            1530 |
+|                 4 | considered  | Considered for the role | Envisagé pour le rôle       |            9254 |
+|                 5 | replaced    | Cast, then replaced     | Choisi, puis remplacé       |            7103 |
++-------------------+-------------+-------------------------+-----------------------------+-----------------+
++---------------------+---------------------+-------------------------+-----------------------------------------+-------------+
+| ID_PRODUCTION_LABEL | LABEL_CODE          | LABEL_NAME              | LABEL_NAME_FR                           | MOVIE_COUNT |
++---------------------+---------------------+-------------------------+-----------------------------------------+-------------+
+|                   1 | reshoots            | Reshoots                | Scènes retournées                       |        2022 |
+|                   2 | director_replaced   | Director replaced       | Réalisateur remplacé                    |        2147 |
+|                   3 | uncredited_director | Uncredited director     | Réalisateur non crédité                 |         830 |
+|                   4 | troubled_production | Troubled production     | Tournage chaotique                      |        1405 |
+|                   5 | development_hell    | Development hell        | Développement interminable              |        1250 |
+|                   6 | production_halted   | Production halted       | Tournage interrompu                     |        1725 |
+|                   7 | accident_on_set     | Accident on set         | Accident de tournage                    |        1246 |
+|                   8 | death_on_set        | Death during production | Mort pendant le tournage                |         356 |
+|                   9 | over_budget         | Over budget or schedule | Dépassement de budget ou de délais      |         867 |
+|                  10 | improvised_dialogue | Improvised dialogue     | Dialogues improvisés                    |         753 |
+|                  11 | shot_in_sequence    | Shot in sequence        | Tourné dans l'ordre chronologique       |         185 |
+|                  12 | practical_effects   | Practical effects       | Effets réels, sans images de synthèse   |        1123 |
++---------------------+---------------------+-------------------------+-----------------------------------------+-------------+
++-----------------------+---------------+---------------+---------------------+-----------+
+| ID_INFLUENCE_RELATION | RELATION_CODE | RELATION_NAME | RELATION_NAME_FR    | ROW_COUNT |
++-----------------------+---------------+---------------+---------------------+-----------+
+|                     1 | influenced_by | Influenced by | Influencé par       |       942 |
+|                     2 | influenced    | Influenced    | A influencé         |      2262 |
+|                     3 | homage_to     | Homage to     | Hommage à           |       194 |
+|                     4 | parody_of     | Parody of     | Parodie de          |       534 |
+|                     5 | references    | References    | Fait référence à    |      2772 |
++-----------------------+---------------+---------------+---------------------+-----------+
++-----------------+------------------+--------------------+-------------------------+-------------+
+| ID_VERSION_TYPE | TYPE_CODE        | TYPE_NAME          | TYPE_NAME_FR            | MOVIE_COUNT |
++-----------------+------------------+--------------------+-------------------------+-------------+
+|               1 | theatrical       | Theatrical cut     | Version cinéma          |         996 |
+|               2 | directors_cut    | Director's cut     | Version du réalisateur  |         296 |
+|               3 | extended         | Extended cut       | Version longue          |         341 |
+|               4 | unrated          | Unrated cut        | Version non censurée    |         260 |
+|               5 | censored         | Censored cut       | Version censurée        |         662 |
+|               6 | restored         | Restoration        | Version restaurée       |        2259 |
+|               7 | alternate_ending | Alternate ending   | Fin alternative         |         156 |
+|               8 | television       | Television version | Version télévisée       |         265 |
+|               9 | colorized        | Colorized version  | Version colorisée       |          70 |
+|              10 | re_edited        | Re-edited version  | Version remontée        |        1365 |
++-----------------+------------------+--------------------+-------------------------+-------------+
++---------+-------------+--------------------+--------------------+-----------+--------------+-------------+-------------+
+| ID_SONG | ID_WIKIDATA | TITLE              | TITLE_FR           | SONG_KIND | RELEASE_YEAR | MOVIE_COUNT | SERIE_COUNT |
++---------+-------------+--------------------+--------------------+-----------+--------------+-------------+-------------+
+|    4377 | Q546425     | In the Air Tonight | In the Air Tonight | single    |         1981 |          11 |           4 |
+|    3769 | Q41180      | La Marseillaise    | La Marseillaise    | song      |         1792 |          23 |           4 |
+|    4557 | Q581952     | Space Oddity       | Space Oddity       | single    |         1969 |          13 |           2 |
++---------+-------------+--------------------+--------------------+-----------+--------------+-------------+-------------+
++----------------+------+
+| SOURCE         | N    |
++----------------+------+
+| wikidata       |  152 |
+| wikipedia_link | 1961 |
++----------------+------+
++----------+-------------------------+-------+
+| ID_MOVIE | MOVIE_TITLE             | SONGS |
++----------+-------------------------+-------+
+|   118340 | Guardians of the Galaxy |     0 |
++----------+-------------------------+-------+
++----------+------------------------+-------------+------------+------------------+
+| ID_MOVIE | SONG_TITLE             | PERFORMER   | USAGE_CODE | SONG_ID_WIKIDATA |
++----------+------------------------+-------------+------------+------------------+
+|   118340 | Hooked on a Feeling    | NULL        | featured   | NULL             |
+|   118340 | Come and Get Your Love | NULL        | featured   | NULL             |
+|   118340 | Moonage Daydream       | David Bowie | featured   | NULL             |
++----------+------------------------+-------------+------------+------------------+
++-----------------+----------+---------------+---------------+------------+-------------+-------------------+--------------------------+----------------+
+| ID_MOVIE_SCRIPT | ID_MOVIE | MOVIE_TITLE   | DISPLAY_ORDER | PAGE_COUNT | SCENE_COUNT | NIGHT_SCENE_COUNT | SPEAKING_CHARACTER_COUNT | DIALOGUE_SHARE |
++-----------------+----------+---------------+---------------+------------+-------------+-------------------+--------------------------+----------------+
+|             260 |      524 | Casino        |             1 |        276 |         437 |               169 |                      140 |          0.558 |
+|             938 |      680 | Pulp Fiction  |             1 |        138 |          94 |                40 |                       44 |           0.52 |
+|             511 |      238 | The Godfather |             1 |        142 |         225 |                 0 |                       49 |          0.387 |
++-----------------+----------+---------------+---------------+------------+-------------+-------------------+--------------------------+----------------+
