@@ -1,0 +1,21 @@
+-- new-evaluations-riddles-campaign-20261210.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-10 11:29:09 +0100
+--
++-------------------+----------------------------+------------------------------------------------------------------------------------+--------------------------------------------------------------------+
+| ID_T2S_EVALUATION | ID_T2S_EVALUATION_CATEGORY | QUESTION                                                                           | ASSERTIONS_QUERY_RESULT                                            |
++-------------------+----------------------------+------------------------------------------------------------------------------------+--------------------------------------------------------------------+
+|              3015 |                         60 | "Have you ever had a really big secret?" Name the film.                            | COUNT(*) == 1 AND ID_MOVIE IN (2280)                               |
+|              3016 |                         60 | "Die harder." Name the film.                                                       | ID_MOVIE IN (1573)                                                 |
+|              3017 |                         52 | the film I watched last night                                                      | COUNT(*) == 0                                                      |
+|              3018 |                         52 | the 1973 mafia film by Martin Scorsese set in Naples, about a Russian hitman       | COUNT(*) == 0                                                      |
+|              3019 |                         55 | movies about the war America fought in Southeast Asia in the sixties and seventies | ID_MOVIE IN (28, 600, 792) AND ID_MOVIE NOT IN (122, 289, 278)     |
+|              3020 |                         11 | films that won the top prize of the festival on the French Riviera                 | ID_MOVIE IN (680, 496243, 103) AND ID_MOVIE NOT IN (278, 238, 155) |
+|              3021 |                         35 | actors who died from the illness that killed the singer of Queen                   | COUNT(*) > 5 AND ID_PERSON IN (1194961, 10375)                     |
+|              3022 |                         29 | Movie 6:45 (2021)                                                                  | COUNT(*) == 1 AND ID_MOVIE IN (755135)                             |
+|              3023 |                         85 | that film where a guy relives the same day over and over                           | ID_MOVIE IN (137) AND ID_MOVIE NOT IN (821153)                     |
+|              3024 |                          2 | movies whose tagline contains 'really big secret'                                  | ID_MOVIE IN (2280) AND ID_MOVIE NOT IN (278, 238)                  |
+|              3025 |                          2 | movies whose tagline is 'Die Harder'                                               | ID_MOVIE IN (1573)                                                 |
+|              3026 |                         10 | List the most recent movies                                                        | COUNT(*) > 0 AND ID_MOVIE NOT IN (1711051, 393209, 216527)         |
+|              3027 |                         10 | What are the latest movies released?                                               | COUNT(*) > 0 AND ID_MOVIE NOT IN (1711051, 393209, 216527)         |
+|              3028 |                         35 | Which actors died of AIDS-related complications?                                   | COUNT(*) > 5 AND ID_PERSON NOT IN (590587)                         |
++-------------------+----------------------------+------------------------------------------------------------------------------------+--------------------------------------------------------------------+
