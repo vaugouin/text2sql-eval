@@ -1,0 +1,13 @@
+-- new-evaluations-declined-question-20261209.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-10 12:03:48 +0100
+--
++-------------------+----------------------------+----------------------------------------------------------------+-------------------------------------------------------------+
+| ID_T2S_EVALUATION | ID_T2S_EVALUATION_CATEGORY | QUESTION                                                       | ASSERTIONS_RESULT_SHAPE                                     |
++-------------------+----------------------------+----------------------------------------------------------------+-------------------------------------------------------------+
+|              3017 |                         52 | the film I watched last night                                  | NULL                                                        |
+|              3029 |                         85 | What is the Woody Allen movie with a bird and a snail?         | error_worded == true AND error !~ Complex entity resolution |
+|              3030 |                         35 | Who died while filming Harry Potter?                           | error_worded == true AND error !~ Complex entity resolution |
+|              3031 |                         27 | In which films did Louis de Funès act with his sons?           | error_worded == true AND error !~ Complex entity resolution |
+|              3032 |                         27 | Which actor and director have worked together the most?        | error_worded == true AND representation != verdict          |
+|              3033 |                         52 | Is there an actor who appeared in every movie by one director? | error_worded == true                                        |
++-------------------+----------------------------+----------------------------------------------------------------+-------------------------------------------------------------+
