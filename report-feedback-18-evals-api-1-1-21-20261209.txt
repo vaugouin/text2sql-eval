@@ -1,0 +1,57 @@
+-- report-feedback-18-evals-api-1-1-21.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-09 20:31:39 +0100
+--
++------+------+------+------+------+-------+-----------------------------------+------------+-------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| ID   | LANG | EE   | SQL  | RES  | TOTAL | FAILURE                           | CACHE_PASS | SECS  | DETAIL                                                                                                                                                                                                   |
++------+------+------+------+------+-------+-----------------------------------+------------+-------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 3012 | en   | NULL | NULL |    0 |     0 | NULL                              |       NULL |  10.6 | OVERALL: FAIL
+
+Assertion #1: FAIL
+Statement: ID_MOVIE NOT IN (578, 9764)
+Message: Found 2 value(s) in 'ID_MOVIE' that should NOT be in the list: (578, 9764)
+Expected: ID_MOVIE NOT IN (578, 9764)
+Actua |
+| 3012 | fr   | NULL | NULL |    0 |     0 | NULL                              |       NULL |   5.6 | OVERALL: FAIL
+
+Assertion #1: FAIL
+Statement: ID_MOVIE NOT IN (578, 9764)
+Message: Found 2 value(s) in 'ID_MOVIE' that should NOT be in the list: (578, 9764)
+Expected: ID_MOVIE NOT IN (578, 9764)
+Actua |
+| 3013 | en   | NULL | NULL |    0 |     0 | NULL                              |       NULL |   4.9 | OVERALL: FAIL
+
+Assertion #1: FAIL
+Statement: ID_MOVIE NOT IN (578, 9764)
+Message: Found 2 value(s) in 'ID_MOVIE' that should NOT be in the list: (578, 9764)
+Expected: ID_MOVIE NOT IN (578, 9764)
+Actua |
+| 3013 | fr   | NULL | NULL |    0 |     0 | no_results:unresolved_placeholder |       NULL | 130.7 | OVERALL: FAIL
+
+Assertion #1: FAIL
+Statement: ID_MOVIE NOT IN (578, 9764) AND COUNT(*) > 0
+Message: DataFrame is empty but assertions expect data
+Expected: Non-empty DataFrame
+Actual: 0 rows            |
+| 3014 | en   | NULL | NULL |    0 |     0 | no_results:unresolved_placeholder |       NULL | 130.6 | OVERALL: FAIL
+
+Assertion #1: FAIL
+Statement: ID_PERSON NOT IN (8556, 143707)
+Message: Found 2 value(s) in 'ID_PERSON' that should NOT be in the list: (143707, 8556)
+Expected: ID_PERSON NOT IN (8556, 1 |
+| 3014 | fr   | NULL | NULL |    0 |     0 | NULL                              |       NULL |   5.7 | OVERALL: FAIL
+
+Assertion #1: FAIL
+Statement: ID_PERSON NOT IN (8556, 143707)
+Message: Found 2 value(s) in 'ID_PERSON' that should NOT be in the list: (143707, 8556)
+Expected: ID_PERSON NOT IN (8556, 1 |
++------+------+------+------+------+-------+-----------------------------------+------------+-------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
++------+------+-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| ID   | LANG | RESULT_ROWS | SQL_WHERE                                                                                                                                                                                                                                                                                                       |
++------+------+-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 3012 | en   |         100 | WHERE T_WC_T2S_MOVIE.RELEASE_YEAR = 1975 AND T_WC_T2S_PERSON.GENDER = 1 AND T_WC_T2S_PERSON_MOVIE.CREDIT_TYPE = 'crew' AND T_WC_T2S_PERSON_MOVIE.CREW_DEPARTMENT = 'Directing' AND T_WC_T2S_PERSON_MOVIE.CREW_JOB NOT IN ('Thanks', 'In Memory Of') ORDER BY T_WC_T2S_MOVIE.IMDB_RATING_WEIGHTED DESC LIMIT 100 |
+| 3012 | fr   |         100 | WHERE T_WC_T2S_MOVIE.RELEASE_YEAR = 1975 AND T_WC_T2S_PERSON.GENDER = 1 AND T_WC_T2S_PERSON_MOVIE.CREDIT_TYPE = 'crew' AND T_WC_T2S_PERSON_MOVIE.CREW_DEPARTMENT = 'Directing' AND T_WC_T2S_PERSON_MOVIE.CREW_JOB NOT IN ('Thanks', 'In Memory Of') ORDER BY T_WC_T2S_MOVIE.IMDB_RATING_WEIGHTED DESC LIMIT 100 |
+| 3013 | en   |         100 | WHERE T_WC_T2S_MOVIE.RELEASE_YEAR = 1975 AND T_WC_T2S_PERSON.GENDER = 1 AND T_WC_T2S_PERSON_MOVIE.CREDIT_TYPE = 'crew' AND T_WC_T2S_PERSON_MOVIE.CREW_DEPARTMENT = 'Directing' AND T_WC_T2S_PERSON_MOVIE.CREW_JOB NOT IN ('Thanks', 'In Memory Of') ORDER BY T_WC_T2S_MOVIE.IMDB_RATING_WEIGHTED DESC LIMIT 100 |
+| 3013 | fr   |           0 | WHERE T_WC_T2S_MOVIE.RELEASE_YEAR = 1975 AND T_WC_T2S_PERSON_MOVIE.CREDIT_TYPE = 'crew' AND T_WC_T2S_PERSON_MOVIE.CREW_DEPARTMENT = '{{Department_name1}}' AND T_WC_T2S_PERSON_MOVIE.CREW_JOB NOT IN ('Thanks', 'In Memory Of') ORDER BY T_WC_T2S_MOVIE.IMDB_RATING_WEIGHTED DESC                               |
+| 3014 | en   |         100 | WHERE T_WC_T2S_PERSON.GENDER = 1 AND T_WC_T2S_PERSON_MOVIE.CREDIT_TYPE = 'crew' AND T_WC_T2S_PERSON_MOVIE.CREW_DEPARTMENT = 'Directing' AND T_WC_T2S_PERSON_MOVIE.CREW_JOB NOT IN ('Thanks', 'In Memory Of') AND T_WC_T2S_MOVIE.RELEASE_YEAR = 1975 ORDER BY T_WC_T2S_PERSON.POPULARITY DESC LIMIT 100          |
+| 3014 | fr   |         100 | WHERE T_WC_T2S_PERSON.GENDER = 1 AND T_WC_T2S_PERSON_MOVIE.CREDIT_TYPE = 'crew' AND T_WC_T2S_PERSON_MOVIE.CREW_DEPARTMENT = 'Directing' AND T_WC_T2S_PERSON_MOVIE.CREW_JOB NOT IN ('Thanks', 'In Memory Of') AND T_WC_T2S_MOVIE.RELEASE_YEAR = 1975 ORDER BY T_WC_T2S_PERSON.POPULARITY DESC LIMIT 100          |
++------+------+-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
