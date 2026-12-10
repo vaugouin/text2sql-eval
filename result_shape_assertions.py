@@ -65,6 +65,26 @@ written in the bank, so a new question is covered on arrival. A question that ty
 ("Who is nm0000151?", "Serie with TMDb ID 2473") may hear it back and is skipped. On the
 1.1.15 to 1.1.20 exports the invariant fails only on the -368 re-entries (2630 to 2641, 1.1.20).
 
+`error`, `error_code` and `error_worded` assert on how a question that returned no result says
+so (FASTAPI-TEXT2SQL-295). Until 2026-12-09 a question the API declined came back with
+`error` "Complex entity resolution is required before SQL generation" and no `error_code`, a
+sentence written for whoever maintains the pipeline, which the web front printed to visitors
+(3 of 100 questions of the public demo on 2026-12-07; 4 of 2,572 executions of the two 1.1.21
+campaigns). `error =~ / !~ <regex>` reads `error` exactly as `answer` clauses read `answer`
+(same operators, same regex rules). `error_code == / != <code>` reads the stable code a client
+switches on (`clarification_needed`, `unanswerable_question`, `sql_timeout`, ...); write
+`null` for "no code". `error_worded == true` is the compound a single field cannot express:
+it passes when `error` is empty, and otherwise only when the response carries an `error_code`
+and its `representation` is not `verdict` (with an error no query answered, so an empty result
+is not the answer "No": the demo drew a red No above a 60 s timeout). These clauses never
+assert that the question fails: a question that returns rows passes them, which is what makes
+them safe on a question the pipeline may one day answer.
+
+**Second bank-wide invariant.** `ERROR_INVARIANT_SPEC`, `error_worded == true`, holds for every
+execution, asserted or not, typed identifier or not: `check-result-shape.py` reports it on its
+own line. A row of the bank can also carry the clause, to say that this is the defect the
+question guards.
+
 The grammar is deliberately tiny and additive: a new facet is a new LHS keyword and one
 branch in `_check_clause`, with no change to the campaign scorer.
 """
@@ -72,7 +92,7 @@ import html
 import re
 
 _CLAUSE_RE = re.compile(
-    r"^\s*(result_kind|representation|unit|role|intent\.task|answer)\s*(?:\(\s*([A-Za-z_][A-Za-z0-9_]*|\*)\s*\))?\s*(==|!=|=~|!~)\s*(.+?)\s*$",
+    r"^\s*(result_kind|representation|unit|role|intent\.task|answer|error_code|error_worded|error)\s*(?:\(\s*([A-Za-z_][A-Za-z0-9_]*|\*)\s*\))?\s*(==|!=|=~|!~)\s*(.+?)\s*$",
     re.IGNORECASE,
 )
 _NULLS = {"null", "none", ""}
@@ -80,6 +100,8 @@ INTENT_TASKS = ("list", "value", "rank", "count", "compare", "sequence", "trend"
 
 # Bank-wide invariant: no database identifier in the answer to a question that typed none.
 ANSWER_INVARIANT_SPEC = "answer !~ (tt|nm)[0-9]{7}|matching identifier|identifiant"
+# Bank-wide invariant: an error is never bare (it has a code, and no verdict stands on it).
+ERROR_INVARIANT_SPEC = "error_worded == true"
 # A question "types an id" when it carries an IMDb/TMDb/Wikidata identifier or names one.
 _TYPED_ID_RE = re.compile(
     r"\b(?:tt|nm|co|ch|ev|ls)[0-9]{6,}\b"          # IMDb ids
@@ -101,6 +123,28 @@ def check_answer_invariant(response, *questions):
         return None, "skipped: the question types an identifier"
     ok, details = check_response(ANSWER_INVARIANT_SPEC, response)
     return ok, details[0]["message"]
+
+
+def check_error_invariant(response):
+    """Return (passed, message) for the bank-wide error invariant. Never skipped."""
+    ok, details = check_response(ERROR_INVARIANT_SPEC, response)
+    return ok, details[0]["message"]
+
+
+def error_is_worded(response):
+    """Return (worded, reason): is the response's `error`, if any, one a client can show?
+
+    Worded: no `error`, or an `error` with an `error_code` on a response whose representation
+    is not `verdict`."""
+    error = str(response.get("error") or "").strip()
+    if not error:
+        return True, "no error"
+    code = str(response.get("error_code") or "").strip()
+    if not code:
+        return False, f"error with no error_code: {error[:90]!r}"
+    if str(response.get("representation") or "").lower() == "verdict":
+        return False, f"a verdict stands on an error ({code}): {error[:70]!r}"
+    return True, f"error_code {code!r}"
 
 
 def parse(spec_text):
@@ -125,21 +169,23 @@ def parse(spec_text):
         key, col, op, rhs = m.group(1).lower(), m.group(2), m.group(3), m.group(4).strip().lower()
         if key in ("unit", "role") and not col:
             raise ValueError(f"{key} clause needs a column, e.g. {key}(RUNTIME) == …: {raw!r}")
-        if key == "answer":
+        if key in ("answer", "error"):
             if col:
-                raise ValueError(f"answer takes no column: {raw!r}")
+                raise ValueError(f"{key} takes no column: {raw!r}")
             if op not in ("=~", "!~"):
-                raise ValueError(f"answer takes =~ or !~ and a regex: {raw!r}")
+                raise ValueError(f"{key} takes =~ or !~ and a regex: {raw!r}")
             try:
                 re.compile(m.group(4).strip())
             except re.error as e:
-                raise ValueError(f"answer regex does not compile ({e}): {raw!r}")
+                raise ValueError(f"{key} regex does not compile ({e}): {raw!r}")
             clauses.append({"key": key, "col": None, "op": op, "value": m.group(4).strip()})
             continue
         if op in ("=~", "!~"):
-            raise ValueError(f"{key} takes == or !=, =~ / !~ are for answer: {raw!r}")
-        if key in ("result_kind", "representation", "intent.task") and col:
+            raise ValueError(f"{key} takes == or !=, =~ / !~ are for answer and error: {raw!r}")
+        if key in ("result_kind", "representation", "intent.task", "error_code", "error_worded") and col:
             raise ValueError(f"{key} takes no column: {raw!r}")
+        if key == "error_worded" and rhs not in ("true", "false"):
+            raise ValueError(f"error_worded must be true or false: {raw!r}")
         if key == "intent.task" and rhs not in INTENT_TASKS:
             raise ValueError(f"intent.task must be one of {', '.join(INTENT_TASKS)}: {raw!r}")
         clauses.append({"key": key, "col": (col.upper() if col else None), "op": op, "value": rhs})
@@ -178,12 +224,22 @@ def _check_clause(clause, response):
 
     `passed` is None for an intent clause on a response that carries no intent (not emitted)."""
     key, col, op, want = clause["key"], clause["col"], clause["op"], clause["value"]
-    if key == "answer":
-        text = response.get("answer") or ""
+    if key in ("answer", "error"):
+        text = response.get(key) or ""
         hit = re.search(want, str(text), re.IGNORECASE)
         passed = (hit is None) if op == "!~" else (hit is not None)
         seen = f"matched {hit.group(0)!r}" if hit else "no match"
-        return passed, f"answer {op} {want}  ({seen} in {str(text)[:120]!r})  {'PASS' if passed else 'FAIL'}"
+        return passed, f"{key} {op} {want}  ({seen} in {str(text)[:120]!r})  {'PASS' if passed else 'FAIL'}"
+    if key == "error_worded":
+        worded, reason = error_is_worded(response)
+        equal = (worded == (want == "true"))
+        passed = equal if op == "==" else (not equal)
+        return passed, f"error_worded {op} {want}  ({reason})  {'PASS' if passed else 'FAIL'}"
+    if key == "error_code":
+        got = str(response.get("error_code") or "null").strip().lower()
+        equal = (got == ("null" if want in _NULLS else want))
+        passed = equal if op == "==" else (not equal)
+        return passed, f"error_code {op} {want}  (got {got!r})  {'PASS' if passed else 'FAIL'}"
     if key == "intent.task":
         intent = response.get("intent")
         task = intent.get("task") if isinstance(intent, dict) else None

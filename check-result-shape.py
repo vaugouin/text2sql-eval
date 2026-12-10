@@ -32,6 +32,12 @@ The same clause also runs as a bank-wide invariant (Philippe, 2026-11-08), on EV
 the folder, asserted or not: no database identifier in the answer to a question that typed none
 (`rsa.ANSWER_INVARIANT_SPEC`, `rsa.question_types_id`). It is reported on its own line and needs
 nothing in the bank; a question that types an id is skipped.
+
+A second bank-wide invariant (FASTAPI-TEXT2SQL-295) also runs on every execution, and is never
+skipped: an `error` is never bare (`rsa.ERROR_INVARIANT_SPEC`). A response with a non-empty
+`error` must carry an `error_code`, and no `verdict` representation may stand on it. Until
+2026-12-09 a declined question returned "Complex entity resolution is required before SQL
+generation" with no code, which the web front printed to visitors.
 """
 import argparse
 import glob
@@ -165,6 +171,8 @@ def main():
     answer_failures = []
     n_inv = n_inv_pass = n_inv_skip = n_inv_unknown = 0
     inv_failures = []
+    n_err_inv = n_err_with_error = 0
+    err_inv_failures = []
     for eid in sorted(latest, key=lambda e: (e is None, e)):
         d = latest[eid][1]
         api = d.get("api_output") or {}
@@ -174,6 +182,14 @@ def main():
             except Exception:
                 api = {}
         lang = d.get("language") or d.get("lang") or "?"
+        # Bank-wide invariant (FASTAPI-TEXT2SQL-295): an error always has an error_code and never
+        # carries a verdict. Every execution, asserted or not, in the bank or not.
+        n_err_inv += 1
+        if str(api.get("error") or "").strip():
+            n_err_with_error += 1
+        ok, message = rsa.check_error_invariant(api)
+        if not ok:
+            err_inv_failures.append((eid, lang, message))
         # Bank-wide invariant (FASTAPI-TEXT2SQL-368, Philippe 2026-11-08): no database identifier
         # in the answer to a question that typed none. Every execution, asserted or not.
         if eid not in questions:
@@ -257,6 +273,9 @@ def main():
     print(f"Answer invariant (no database id in the answer, FASTAPI-TEXT2SQL-368): {n_inv} checked   "
           f"PASS {n_inv_pass}   FAIL {len(inv_failures)}   skipped (id typed in the question) {n_inv_skip}"
           + (f"   not in the bank {n_inv_unknown}" if n_inv_unknown else ""))
+    print(f"Error invariant (an error has an error_code and no verdict, FASTAPI-TEXT2SQL-295): "
+          f"{n_err_inv} checked, {n_err_with_error} with an error   "
+          f"PASS {n_err_inv - len(err_inv_failures)}   FAIL {len(err_inv_failures)}")
     if failures:
         print("\n=== FAIL ===")
         for eid, lang, recomputed, msgs in failures:
@@ -273,7 +292,11 @@ def main():
         print("\n=== ANSWER INVARIANT FAIL ===")
         for eid, lang, message in inv_failures:
             print(f"  {eid} [{lang}]  {message}")
-    return 1 if (args.strict and (n_fail or n_answer_fail or inv_failures)) else 0
+    if err_inv_failures:
+        print("\n=== ERROR INVARIANT FAIL ===")
+        for eid, lang, message in err_inv_failures:
+            print(f"  {eid} [{lang}]  {message}")
+    return 1 if (args.strict and (n_fail or n_answer_fail or inv_failures or err_inv_failures)) else 0
 
 
 if __name__ == "__main__":
