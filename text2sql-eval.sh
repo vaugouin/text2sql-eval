@@ -137,9 +137,15 @@ fi
 ENTITY_EXTRACTION_MODEL=${ENTITY_EXTRACTION_MODEL:-gpt-6-sol}
 # GPT-6-008 (2026-11-10): gpt-6.1-terra was the API default for a few hours, reverted for latency.
 TEXT2SQL_MODEL=${TEXT2SQL_MODEL:-gpt-6-sol}
-# GPT-6-007 (2026-10-17): the complex question follows the API default to gpt-6.1-sol. No full
-# run exists yet on that namespace; the escalated subset still reads its baseline from gpt-4o.
-COMPLEX_MODEL=${COMPLEX_MODEL:-gpt-6.1-sol}
+# Follows the API default (strcomplexquestionmodeldefault in fastapi-text2sql/text2sql.py), so a
+# campaign without COMPLEX_MODEL measures what the clients get: gpt-6.2-sol since 2026-12-10.
+# The API had moved on 2026-11-25 and this default stayed on gpt-6.1-sol for two weeks: the
+# full campaign of 1.1.21 (2026-11-30) and the baseline of the riddles lot (2026-12-10) ran on
+# a model production no longer used. gpt-6.1-sol from GPT-6-007 (2026-10-17), gpt-4o before.
+# The model is part of the namespace: runs made on gpt-6.1-sol keep their rows and their export
+# folder (..._gpt-6-1-sol_...); to resume or compare them, set COMPLEX_MODEL=gpt-6.1-sol. The
+# escalated subset still reads its baseline from SUBSET_BASELINE_COMPLEX_MODEL (gpt-4o).
+COMPLEX_MODEL=${COMPLEX_MODEL:-gpt-6.2-sol}
 # FASTAPI-TEXT2SQL-232: the answer-entity classifier and the single-value answerer. Read the
 # header before changing either on a version that already carries executions.
 # LLM-TASKS-003 (2026-10-03): follows the API default (gpt-6-luna, GPT-6-003). gpt-4o baseline:
@@ -198,7 +204,8 @@ SUBSET_BASELINE_COMPLEX_MODEL=${SUBSET_BASELINE_COMPLEX_MODEL:-gpt-4o}
 #   complex slot, escalated subset, against gpt-6.1-sol (needs that baseline on the same version):
 #     SUBSET_BASELINE_COMPLEX_MODEL=gpt-6.1-sol EVAL_SUBSET=escalated COMPLEX_MODEL=gpt-6.2-sol ./text2sql-eval.sh
 #     SUBSET_BASELINE_COMPLEX_MODEL=gpt-6.1-sol EVAL_SUBSET=escalated COMPLEX_MODEL=gpt-6.2-astra ./text2sql-eval.sh
-#   first pass, full bank (the complex model stays gpt-6.1-sol):
+#   first pass, full bank (the complex model stayed gpt-6.1-sol, the default of the time; to
+#   replay these two lines as they ran, add COMPLEX_MODEL=gpt-6.1-sol):
 #     ENTITY_EXTRACTION_MODEL=gpt-6.2-sol TEXT2SQL_MODEL=gpt-6.2-sol ./text2sql-eval.sh
 #     ENTITY_EXTRACTION_MODEL=gpt-6.2-astra TEXT2SQL_MODEL=gpt-6.2-astra ./text2sql-eval.sh
 #   vision, against gpt-6-astra and claude-fable-5-2, then check-vision-campaign.sql:

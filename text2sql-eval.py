@@ -557,8 +557,12 @@ _parser.add_argument("--entity-extraction-model", default="gpt-6-sol",
 # GPT-6-008 (2026-11-10): gpt-6.1-terra was the API default for a few hours, reverted for latency.
 _parser.add_argument("--text2sql-model", default="gpt-6-sol",
                      help="LLM model for text-to-SQL (default: gpt-6-sol, the API default)")
-_parser.add_argument("--complex-model", default="gpt-6.1-sol",
-                     help="LLM model for complex question processing (default: gpt-6.1-sol, the API default since GPT-6-007)")
+# Follows the API default (strcomplexquestionmodeldefault in fastapi-text2sql/text2sql.py):
+# gpt-6.2-sol since 2026-12-10, two weeks after the API moved (2026-11-25); gpt-6.1-sol from
+# GPT-6-007 (2026-10-17), gpt-4o before. The value is part of the execution tuple, so the runs
+# made on gpt-6.1-sol keep their own namespace and are reached with --complex-model gpt-6.1-sol.
+_parser.add_argument("--complex-model", default="gpt-6.2-sol",
+                     help="LLM model for complex question processing (default: gpt-6.2-sol, the API default since 2026-11-25; gpt-6.1-sol before)")
 # FASTAPI-TEXT2SQL-232 gave the answer-entity classifier and the single-value answerer their
 # own selectors. They are the third and fifth LLM tasks of the pipeline, and until then the
 # evaluator could not move either one, so a per-task model campaign was not expressible here.
