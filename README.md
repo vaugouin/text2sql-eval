@@ -1,6 +1,6 @@
 # Text2SQL Evaluator
 
-**Version:** 2.24.58 (source of truth: [VERSION](VERSION))
+**Version:** 2.24.59 (source of truth: [VERSION](VERSION))
 **Last Updated:** 2026-12-10
 **Status:** Production Ready
 **Main file:** [text2sql-eval.py](text2sql-eval.py)
@@ -1158,6 +1158,7 @@ Phase 11 only selects questions where at least one assertion column is non-empty
 | 2.24.56 | 2026-12-11 | Result `report-new-evals-2971-3011-api-1-1-21-features-20261211.txt`: with the features live on green, 70 of 82 runs pass fully (39 of 41 in English, 31 of 41 in French), against 6 at the 2026-12-08 baseline. No evaluator code change. |
 | 2.24.57 | 2026-12-11 | New `update-evaluations-2971-3011-assertions-20261211.sql`: result check of 2978 and 3009 from "> 100" to ">= 100" (list answers are capped at 100 rows), entity-extraction regex of 2974 and 2998 also accepts the French title. No evaluator code change. |
 | 2.24.58 | 2026-12-11 | Results: `update-evaluations-2971-3011-assertions-20261211-20261211.txt` (4 assertions fixed), and `clear-cache-evals-2971-3011-api-1-1-21-20261211.txt` rerun with `-f` after the API fixes went live on brown: 148 cache rows of the afternoon run deleted (78 raw, 70 anonymized, all from these evaluations), 0 left. The morning result (111 rows, 2.24.53) is replaced by this one. No evaluator code change. |
+| 2.24.59 | 2026-12-11 | Result `report-new-evals-2971-3011-api-1-1-21-features-20261211.txt` rerun: the second campaign re-ran nothing (phase 11 skips an existing execution of the same tuple) and only re-scored, so 2978 en and 3009 pass with the corrected assertions (75 of 82). New `retire-executions-2971-3011-fr-20261211.sql` (route 2): soft-deletes the 7 failing French executions (2978, 2981, 2982, 2984, 2990, 3003, 3004) so they run again on 1.1.21 with the API fixes. No evaluator code change. |
 | 2.23.1 | 2026-11-24 | `compare-terra-1-1-20.py` moved to `archive/` (GPT-6-008 closed, superseded by `compare-arms.py`); its `ROOT` now points to the repo root, so it still runs as `archive/compare-terra-1-1-20.py`. |
 | 2.23.0 | 2026-11-24 | **TEXT2SQL-EVAL-013, `compare-arms.py`**: paired comparison of any two campaigns, with an exact McNemar test, a 95 % interval and a verdict (gain, loss, within noise), per language and pooled by question; scorable rate, normalised gain, per-category flips, cost and latency per arm. Generalises `archive/compare-terra-1-1-20.py`, whose discordant counts it reproduces on Terra against Sol 1.1.20 (EN raw +10, adjusted +1; FR raw +6, adjusted −1): within noise in both languages and pooled (p = 0.85 adjusted). See §9. |
 | 2.22.12 | 2026-11-23 | **Default vision model `gpt-6.2-sol`** (`--vision-identification-model`, `VISION_IDENTIFICATION_MODEL`), following the API's own default. Vision campaign on 1.1.20, 83 images per language: `gpt-6.2-sol` 53/83 EN and 53/83 FR, `gpt-6.2-astra` 53 and 51, `gpt-6-astra` 50 and 51, `claude-fable-5-2` 36 and 38; vision cost for both languages $2.28 against $9.13 and $11.82. Older image runs keep their own `VISION_MODEL` namespace. |
