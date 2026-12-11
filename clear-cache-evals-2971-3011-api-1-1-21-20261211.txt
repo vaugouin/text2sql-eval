@@ -1,0 +1,126 @@
+-- clear-cache-evals-2971-3011-api-1-1-21.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-11 09:37:47 +0100
+--
++-------------------+-------------+----------+
+| ID_T2S_EVALUATION | UI_LANGUAGE | raw_rows |
++-------------------+-------------+----------+
+|              2971 | en          |        2 |
+|              2971 | fr          |        2 |
+|              2972 | en          |        1 |
+|              2972 | fr          |        2 |
+|              2974 | en          |        1 |
+|              2975 | en          |        2 |
+|              2975 | fr          |        2 |
+|              2976 | en          |        2 |
+|              2976 | fr          |        2 |
+|              2979 | fr          |        1 |
+|              2981 | en          |        1 |
+|              2981 | fr          |        1 |
+|              2982 | en          |        1 |
+|              2982 | fr          |        1 |
+|              2983 | en          |        1 |
+|              2983 | fr          |        1 |
+|              2985 | en          |        1 |
+|              2985 | fr          |        1 |
+|              2986 | en          |        2 |
+|              2986 | fr          |        2 |
+|              2987 | fr          |        1 |
+|              2988 | fr          |        1 |
+|              2991 | en          |        1 |
+|              2991 | fr          |        1 |
+|              2992 | en          |        1 |
+|              2992 | fr          |        1 |
+|              2993 | en          |        1 |
+|              2993 | fr          |        1 |
+|              2994 | en          |        1 |
+|              2995 | en          |        1 |
+|              2995 | fr          |        1 |
+|              2996 | en          |        2 |
+|              2996 | fr          |        1 |
+|              2997 | en          |        1 |
+|              2998 | fr          |        1 |
+|              2999 | en          |        1 |
+|              2999 | fr          |        1 |
+|              3000 | en          |        1 |
+|              3000 | fr          |        1 |
+|              3001 | en          |        1 |
+|              3002 | en          |        1 |
+|              3002 | fr          |        1 |
+|              3003 | en          |        2 |
+|              3003 | fr          |        1 |
+|              3004 | en          |        1 |
+|              3004 | fr          |        1 |
+|              3005 | en          |        1 |
+|              3005 | fr          |        1 |
+|              3006 | en          |        1 |
+|              3006 | fr          |        1 |
+|              3007 | en          |        2 |
+|              3007 | fr          |        1 |
+|              3008 | en          |        1 |
+|              3008 | fr          |        1 |
+|              3009 | en          |        1 |
+|              3009 | fr          |        1 |
+|              3010 | en          |        1 |
+|              3010 | fr          |        1 |
+|              3011 | en          |        1 |
+|              3011 | fr          |        1 |
++-------------------+-------------+----------+
++------------+----------------+
+| KIND       | rows_to_delete |
++------------+----------------+
+| anonymized |             39 |
+| raw        |             72 |
++------------+----------------+
++--------+-------------+---------------------+----------------------------------------------------------------------------------------------+
+| ID_ROW | UI_LANGUAGE | TIM_UPDATED         | question                                                                                     |
++--------+-------------+---------------------+----------------------------------------------------------------------------------------------+
+|  39399 | en          | 2026-12-08 16:39:03 | Which roles did {{Person_name1}} turn down?                                                  |
+|  39402 | fr          | 2026-12-08 16:39:22 | Quels rôles {{Person_name1}} a-t-il refusés ?                                                |
+|  39405 | en          | 2026-12-08 16:39:31 | How many roles did {{Person_name1}} turn down?                                               |
+|  39407 | fr          | 2026-12-08 16:39:52 | Combien de rôles {{Person_name1}} a-t-il refusés ?                                           |
+|  39410 | en          | 2026-12-08 16:40:42 | Who was first cast as {{Character_name1}} in {{Movie_title1}}?                               |
+|  39412 | en          | 2026-12-08 16:41:15 | Which actors auditioned for {{Collection_name1}} without getting the part?                   |
+|  39415 | fr          | 2026-12-08 16:41:37 | Quels acteurs ont auditionné pour {{Collection_name1}} sans obtenir le rôle ?                |
+|  39418 | en          | 2026-12-08 16:41:57 | Which films did {{Person_name1}} turn down?                                                  |
+|  39421 | fr          | 2026-12-08 16:42:17 | Quels films {{Person_name1}} a-t-il refusés ?                                                |
+|  39428 | fr          | 2026-12-08 16:44:00 | Quels films de {{Person_name1}} ont eu des scènes retournées ?                               |
+|  39432 | en          | 2026-12-08 16:44:29 | Which {{Person_name1}} films used practical effects instead of CGI?                          |
+|  39434 | fr          | 2026-12-08 16:44:35 | Quels films de {{Person_name1}} ont privilégié les effets réels aux images de synthèse ?     |
+|  39442 | en          | 2026-12-08 16:45:45 | Which films did {{Person_name1}} star in?                                                    |
+|  39444 | fr          | 2026-12-08 16:45:51 | Dans quels films {{Person_name1}} a-t-il joué ?                                              |
+|  39446 | en          | 2026-12-08 16:46:08 | Which films influenced {{Collection_name1}}?                                                 |
+|  39449 | fr          | 2026-12-08 16:46:23 | Quels films ont influencé {{Collection_name1}} ?                                             |
+|  39452 | fr          | 2026-12-08 16:46:35 | Quels films ont été influencés par {{Movie_title1}} ?                                        |
+|  39454 | fr          | 2026-12-08 16:46:59 | Quels films rendent hommage à {{Movie_title1}} ?                                             |
+|  39460 | en          | 2026-12-08 16:48:10 | Which {{Technical_format1}} films were colorized?                                            |
+|  39462 | fr          | 2026-12-08 16:48:17 | Quels films en {{Technical_format1}} ont été colorisés ?                                     |
+|  39469 | fr          | 2026-12-08 16:49:20 | Quels films utilisent la chanson « {{Topic_name1}} » ?                                       |
+|  39473 | fr          | 2026-12-08 16:49:55 | Quelles chansons sont utilisées dans {{Movie_title1}} ?                                      |
+|  39475 | en          | 2026-12-08 16:50:00 | How many films use {{Topic_name1}}?                                                          |
+|  39477 | fr          | 2026-12-08 16:50:04 | Combien de films utilisent {{Topic_name1}} ?                                                 |
+|  39479 | en          | 2026-12-08 16:50:09 | Which films did {{Person_name1}} compose the music for?                                      |
+|  39481 | fr          | 2026-12-08 16:50:15 | Pour quels films {{Person_name1}} a-t-il composé la musique ?                                |
+|  39483 | en          | 2026-12-08 16:50:21 | Who has the most lines in {{Movie_title1}}?                                                  |
+|  39487 | en          | 2026-12-08 16:50:43 | Which characters speak the most in the screenplay of {{Movie_title1}}?                       |
+|  39489 | fr          | 2026-12-08 16:50:49 | Quels personnages parlent le plus dans le scénario de {{Movie_title1}} ?                     |
+|  39491 | en          | 2026-12-08 16:51:03 | How many scenes are in the screenplay of {{Movie_title1}}?                                   |
+|  39494 | fr          | 2026-12-08 16:51:10 | Combien de scènes compte le scénario du {{Movie_title1}} ?                                   |
+|  39496 | en          | 2026-12-08 16:51:15 | How long is the screenplay of {{Movie_title1}}?                                              |
+|  39498 | fr          | 2026-12-08 16:51:26 | Quelle est la longueur du scénario du {{Movie_title1}} ?                                     |
+|  39500 | en          | 2026-12-08 16:51:32 | Which {{Person_name1}} screenplays have the most speaking characters?                        |
+|  39502 | fr          | 2026-12-08 16:51:40 | Quels scénarios de {{Person_name1}} ont le plus de personnages qui parlent ?                 |
+|  39509 | en          | 2026-12-08 16:52:18 | In which screenplays does {{Person_name1}}'s character speak the most?                       |
+|  39511 | fr          | 2026-12-08 16:52:25 | Dans quels scénarios le personnage de {{Person_name1}} parle-t-il le plus ?                  |
+|  39517 | en          | 2026-12-08 16:52:49 | Who wrote {{Movie_title1}}?                                                                  |
+|  39519 | fr          | 2026-12-08 16:52:53 | Qui a écrit {{Movie_title1}} ?                                                               |
++--------+-------------+---------------------+----------------------------------------------------------------------------------------------+
++--------------+
+| rows_deleted |
++--------------+
+|          111 |
++--------------+
++---------------+
+| raw_rows_left |
++---------------+
+|             0 |
++---------------+
