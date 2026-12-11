@@ -1,0 +1,253 @@
+-- report-new-evals-2971-3011-api-1-1-21-features.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-11 15:10:31 +0100
+--
++------+------+------+------------+------+------+------+-------+-----------------------------------+-------+---------------+------+------------------------------------------------------------------------+
+| ID   | CAT  | LANG | BASE_TOTAL | EE   | SQL  | RES  | TOTAL | FAILURE                           | CACHE | COMPLEX_MODEL | SECS | QUESTION                                                               |
++------+------+------+------------+------+------+------+-------+-----------------------------------+-------+---------------+------+------------------------------------------------------------------------+
+| 2971 |   73 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   | 12.9 | Which roles did Tom Selleck turn down?                                 |
+| 2971 |   73 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   | 13.8 | Which roles did Tom Selleck turn down?                                 |
+| 2972 |   73 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  8.2 | How many roles did Will Smith turn down?                               |
+| 2972 |   73 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  5.3 | How many roles did Will Smith turn down?                               |
+| 2973 |   73 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  7.5 | Which actors were considered to voice Buzz Lightyear in Toy Story?     |
+| 2973 |   73 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  4.5 | Which actors were considered to voice Buzz Lightyear in Toy Story?     |
+| 2974 |   73 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  4.5 | Who was first cast as Marty McFly in Back to the Future?               |
+| 2974 |   73 | fr   |       0.00 | 0.00 | 1.00 | 1.00 |  0.00 | NULL                              |  NULL | gpt-6.2-sol   |  4.9 | Who was first cast as Marty McFly in Back to the Future?               |
+| 2975 |   73 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  5.6 | Which actors auditioned for Star Wars without getting the part?        |
+| 2975 |   73 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  4.8 | Which actors auditioned for Star Wars without getting the part?        |
+| 2976 |   73 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  4.5 | Which films did Sean Connery turn down?                                |
+| 2976 |   73 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  5.2 | Which films did Sean Connery turn down?                                |
+| 2977 |   73 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  4.3 | Which films had a death during production?                             |
+| 2977 |   73 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  8.9 | Which films had a death during production?                             |
+| 2978 |   73 | en   |       0.00 | 1.00 | 1.00 | 0.00 |  0.00 | NULL                              |  NULL | gpt-6.2-sol   |  4.6 | Which films had their director replaced during production?             |
+| 2978 |   73 | fr   |       0.00 | 1.00 | 1.00 | 0.00 |  0.00 | NULL                              |  NULL | gpt-6.2-sol   |  4.6 | Which films had their director replaced during production?             |
+| 2979 |   73 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  4.7 | Which Ridley Scott films had reshoots?                                 |
+| 2979 |   73 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  5.1 | Which Ridley Scott films had reshoots?                                 |
+| 2980 |   73 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  6.4 | Which horror films had a troubled production?                          |
+| 2980 |   73 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  4.5 | Which horror films had a troubled production?                          |
+| 2981 |   73 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  4.4 | How many films were stuck in development hell?                         |
+| 2981 |   73 | fr   |       0.00 | 1.00 | 0.00 | 0.00 |  0.00 | no_results:unresolved_placeholder |  NULL | gpt-6.2-sol   | 12.8 | How many films were stuck in development hell?                         |
+| 2982 |   73 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  4.5 | Which Christopher Nolan films used practical effects instead of CGI?   |
+| 2982 |   73 | fr   |       0.00 | 1.00 | 0.00 | 1.00 |  0.00 | no_results:unresolved_placeholder |  NULL | gpt-6.2-sol   | 26.5 | Which Christopher Nolan films used practical effects instead of CGI?   |
+| 2983 |   73 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  5.0 | Which films were shot in chronological order?                          |
+| 2983 |   73 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  4.9 | Which films were shot in chronological order?                          |
+| 2984 |   73 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  6.0 | Which 1970s films had largely improvised dialogue?                     |
+| 2984 |   73 | fr   |       0.00 | 1.00 | 0.00 | 1.00 |  0.00 | no_results:unresolved_placeholder |  NULL | gpt-6.2-sol   | 64.5 | Which 1970s films had largely improvised dialogue?                     |
+| 2985 |   73 | en   |       1.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  5.9 | Which films did Tom Selleck star in?                                   |
+| 2985 |   73 | fr   |       1.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  5.2 | Which films did Tom Selleck star in?                                   |
+| 2986 |   74 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  6.9 | Which films influenced Star Wars?                                      |
+| 2986 |   74 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  6.0 | Which films influenced Star Wars?                                      |
+| 2987 |   74 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  5.7 | Which films were influenced by Psycho?                                 |
+| 2987 |   74 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  5.2 | Which films were influenced by Psycho?                                 |
+| 2988 |   74 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  5.8 | Which films pay homage to Vertigo?                                     |
+| 2988 |   74 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  5.1 | Which films pay homage to Vertigo?                                     |
+| 2989 |   74 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  5.2 | Which films are parodies of other films?                               |
+| 2989 |   74 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  4.1 | Which films are parodies of other films?                               |
+| 2990 |   74 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  6.1 | Which Quentin Tarantino films reference other films?                   |
+| 2990 |   74 | fr   |       0.00 | 1.00 | 1.00 | 0.00 |  0.00 | NULL                              |  NULL | gpt-6.2-sol   |  6.5 | Which Quentin Tarantino films reference other films?                   |
+| 2991 |   74 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  4.2 | Which films have a director's cut?                                     |
+| 2991 |   74 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  5.7 | Which films have a director's cut?                                     |
+| 2992 |   74 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  5.6 | Which films have a director's cut longer than three hours?             |
+| 2992 |   74 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  5.3 | Which films have a director's cut longer than three hours?             |
+| 2993 |   74 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  5.8 | Which black-and-white films were colorized?                            |
+| 2993 |   74 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  5.3 | Which black-and-white films were colorized?                            |
+| 2994 |   74 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  4.1 | Which films have an alternate ending?                                  |
+| 2994 |   74 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  4.4 | Which films have an alternate ending?                                  |
+| 2995 |   74 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  5.8 | Which 1980s films were restored in 4K?                                 |
+| 2995 |   74 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  4.8 | Which 1980s films were restored in 4K?                                 |
+| 2996 |   74 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  8.5 | Which films use the song Space Oddity?                                 |
+| 2996 |   74 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  7.9 | Which films use the song Space Oddity?                                 |
+| 2997 |   74 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  9.2 | Which films feature the song In the Air Tonight?                       |
+| 2997 |   74 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   | 10.7 | Which films feature the song In the Air Tonight?                       |
+| 2998 |   74 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   | 12.6 | Which songs are used in Guardians of the Galaxy?                       |
+| 2998 |   74 | fr   |       0.00 | 0.00 | 1.00 | 1.00 |  0.00 | NULL                              |  NULL | gpt-6.2-sol   | 14.7 | Which songs are used in Guardians of the Galaxy?                       |
+| 2999 |   74 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   | 13.2 | How many films use La Marseillaise?                                    |
+| 2999 |   74 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   | 14.3 | How many films use La Marseillaise?                                    |
+| 3000 |   74 | en   |       1.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   | 11.2 | Which films did Hans Zimmer compose the music for?                     |
+| 3000 |   74 | fr   |       1.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   | 10.3 | Which films did Hans Zimmer compose the music for?                     |
+| 3001 |   75 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  9.3 | Who has the most lines in Casino?                                      |
+| 3001 |   75 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  8.0 | Who has the most lines in Casino?                                      |
+| 3002 |   75 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   | 10.9 | Which characters speak the most in the screenplay of Pulp Fiction?     |
+| 3002 |   75 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  9.2 | Which characters speak the most in the screenplay of Pulp Fiction?     |
+| 3003 |   75 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  8.1 | How many scenes are in the screenplay of The Godfather?                |
+| 3003 |   75 | fr   |       0.00 | 0.00 | 1.00 | 1.00 |  0.00 | NULL                              |  NULL | gpt-6.2-sol   | 15.2 | How many scenes are in the screenplay of The Godfather?                |
+| 3004 |   75 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   | 16.0 | How long is the screenplay of The Godfather?                           |
+| 3004 |   75 | fr   |       0.00 | 0.00 | 1.00 | 1.00 |  0.00 | NULL                              |  NULL | gpt-6.2-sol   | 36.1 | How long is the screenplay of The Godfather?                           |
+| 3005 |   75 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   | 11.5 | Which Quentin Tarantino screenplays have the most speaking characters? |
+| 3005 |   75 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   | 11.3 | Which Quentin Tarantino screenplays have the most speaking characters? |
+| 3006 |   75 | en   |       0.00 | NULL | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  8.7 | Which films have the most dialogue-heavy screenplays?                  |
+| 3006 |   75 | fr   |       0.00 | NULL | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  8.4 | Which films have the most dialogue-heavy screenplays?                  |
+| 3007 |   75 | en   |       0.00 | NULL | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  8.1 | Which screenplays have the most night scenes?                          |
+| 3007 |   75 | fr   |       0.00 | NULL | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  7.6 | Which screenplays have the most night scenes?                          |
+| 3008 |   75 | en   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  7.5 | In which screenplays does Robert De Niro's character speak the most?   |
+| 3008 |   75 | fr   |       0.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  6.9 | In which screenplays does Robert De Niro's character speak the most?   |
+| 3009 |   75 | en   |       0.00 | NULL | 1.00 | 0.00 |  0.00 | NULL                              |  NULL | gpt-6.2-sol   |  6.4 | Which films of the 1990s have a screenplay available?                  |
+| 3009 |   75 | fr   |       0.00 | NULL | 1.00 | 0.00 |  0.00 | NULL                              |  NULL | gpt-6.2-sol   |  6.6 | Which films of the 1990s have a screenplay available?                  |
+| 3010 |   75 | en   |       0.00 | NULL | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  9.1 | Which films have the longest screenplays?                              |
+| 3010 |   75 | fr   |       0.00 | NULL | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  6.1 | Which films have the longest screenplays?                              |
+| 3011 |   75 | en   |       1.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   |  5.0 | Who wrote Casino?                                                      |
+| 3011 |   75 | fr   |       1.00 | 1.00 | 1.00 | 1.00 |  1.00 | NULL                              |  NULL | gpt-6.2-sol   | 17.7 | Who wrote Casino?                                                      |
++------+------+------+------------+------+------+------+-------+-----------------------------------+-------+---------------+------+------------------------------------------------------------------------+
++------+------+------+------+-----------+--------+---------+---------+-----------+------+
+| CAT  | LANG | RUN  | RUNS | FULL_PASS | EE_AVG | SQL_AVG | RES_AVG | TOTAL_AVG | COST |
++------+------+------+------+-----------+--------+---------+---------+-----------+------+
+|   73 | en   | base |   15 |         1 |   0.07 |    0.07 |    0.53 |      0.07 | NULL |
+|   73 | en   | new  |   15 |        14 |   1.00 |    1.00 |    0.93 |      0.93 | NULL |
+|   73 | fr   | base |   15 |         1 |   0.07 |    0.07 |    0.60 |      0.07 | NULL |
+|   73 | fr   | new  |   15 |        10 |   0.93 |    0.80 |    0.87 |      0.67 | NULL |
+|   74 | en   | base |   15 |         1 |   0.20 |    0.07 |    0.53 |      0.07 | NULL |
+|   74 | en   | new  |   15 |        15 |   1.00 |    1.00 |    1.00 |      1.00 | NULL |
+|   74 | fr   | base |   15 |         1 |   0.13 |    0.07 |    0.53 |      0.07 | NULL |
+|   74 | fr   | new  |   15 |        13 |   0.93 |    1.00 |    0.93 |      0.87 | NULL |
+|   75 | en   | base |   11 |         1 |   1.00 |    0.09 |    0.82 |      0.09 | NULL |
+|   75 | en   | new  |   11 |        10 |   1.00 |    1.00 |    0.91 |      0.91 | NULL |
+|   75 | fr   | base |   11 |         1 |   0.71 |    0.09 |    0.91 |      0.09 | NULL |
+|   75 | fr   | new  |   11 |         8 |   0.71 |    1.00 |    0.91 |      0.73 | NULL |
++------+------+------+------+-----------+--------+---------+---------+-----------+------+
++------+------+-------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| ID   | LANG | TOTAL | DETAIL                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
++------+------+-------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 2974 | fr   |  0.00 | OVERALL: PASS
+
+Assertion #1: PASS
+Statement: COUNT(*) >= 1
+Message: Row count check passed
+
+ASSERTIONS_SQL_QUERY: PASS
+Regex: (?is)(?=.*\bT_WC_T2S_MOVIE_CASTING_CANDIDATE\b)(?=.*\bID_CASTING_STATUS\s*=\s*5\b)
+SQL query: SELECT DISTINCT p.ID_PERSON, p.PERSON_NAME, p.POPULARITY, p.KNOWN_FOR_DEPARTMENT, p.BIRTH_YEAR, p.DEATH_YEAR, p.PROFILE_PATH, cc.CHARACTER_NAME, cc.TAKEN_BY_NAME FROM T_WC_T2S_MOVIE_CASTING_CANDIDATE cc JOIN T_WC_T2S_MOVIE m ON m.ID_MOVIE = cc.ID_MOVIE JOIN T_WC_T2S_PERSON p ON p.ID_PERSON = cc.ID_PERSON WHERE (m.MOVIE_TITLE = 'Retour vers le futur' OR m.MOVIE_TITLE_FR = 'Retour vers le futur' OR m.ORIGINAL_TITLE = 'Retour vers le futur') AND cc.ID_CASTING_STATUS = 5 AND cc.CHARACTER_NAME = LEFT('Marty McFly', CHAR_LENGTH(cc.CHARACTER_NAME)) AND COALESCE(cc.DELETED, 0) = 0 ORDER BY p.POPULARITY DESC LIMIT 100
+
+ASSERTIONS_ENTITY_EXTRACTION: FAIL                                                                                                                                                         |
+| 2978 | en   |  0.00 | OVERALL: FAIL
+
+Assertion #1: FAIL
+Statement: COUNT(*) > 100
+Message: Row count mismatch: Expected > 100, but got 100
+Expected: COUNT(*) > 100
+Actual: COUNT(*) = 100
+
+ASSERTIONS_SQL_QUERY: PASS
+Regex: (?is)(?=.*\bID_PRODUCTION_LABEL\s*=\s*2\b)
+SQL query: SELECT DISTINCT T_WC_T2S_MOVIE.ID_MOVIE, T_WC_T2S_MOVIE.MOVIE_TITLE, T_WC_T2S_MOVIE.DAT_RELEASE, T_WC_T2S_MOVIE.ID_IMDB, T_WC_T2S_MOVIE.IMDB_RATING, T_WC_T2S_MOVIE.IMDB_RATING_WEIGHTED, T_WC_T2S_MOVIE.IMDB_VOTES, T_WC_T2S_MOVIE.POSTER_PATH, T_WC_T2S_MOVIE.RUNTIME, T_WC_T2S_MOVIE.TAGLINE, T_WC_T2S_MOVIE.ID_CRITERION_SPINE, mpl.DETAIL FROM T_WC_T2S_MOVIE JOIN T_WC_T2S_MOVIE_PRODUCTION_LABEL mpl ON mpl.ID_MOVIE = T_WC_T2S_MOVIE.ID_MOVIE WHERE mpl.ID_PRODUCTION_LABEL = 2 AND COALESCE(mpl.DELETED, 0) = 0 ORDER BY T_WC_T2S_MOVIE.IMDB_RATING_WEIGHTED DESC LIMIT 100
+
+ASSERTIONS_ENTITY_EXTRACTION: PASS                                                                                                                                                                           |
+| 2978 | fr   |  0.00 | OVERALL: FAIL
+
+Assertion #1: FAIL
+Statement: COUNT(*) > 100
+Message: Row count mismatch: Expected > 100, but got 7
+Expected: COUNT(*) > 100
+Actual: COUNT(*) = 7
+
+ASSERTIONS_SQL_QUERY: PASS
+Regex: (?is)(?=.*\bID_PRODUCTION_LABEL\s*=\s*2\b)
+SQL query: SELECT DISTINCT m.ID_MOVIE, m.MOVIE_TITLE, m.DAT_RELEASE, m.ID_IMDB, m.IMDB_RATING, m.IMDB_RATING_WEIGHTED, m.IMDB_VOTES, m.POSTER_PATH, m.RUNTIME, m.TAGLINE, m.ID_CRITERION_SPINE, mpl.DETAIL FROM T_WC_T2S_MOVIE m JOIN T_WC_T2S_MOVIE_PRODUCTION_LABEL mpl ON mpl.ID_MOVIE = m.ID_MOVIE WHERE mpl.ID_PRODUCTION_LABEL = 2 AND COALESCE(mpl.DELETED, 0) = 0 AND m.STATUS = 'In Production' ORDER BY m.IMDB_RATING_WEIGHTED DESC LIMIT 100
+
+ASSERTIONS_ENTITY_EXTRACTION: PASS                                                                                                                                                                                                                                                                                                                       |
+| 2981 | fr   |  0.00 | OVERALL: FAIL
+
+Assertion #1: FAIL
+Statement: COUNT(*) == 1 AND CELL(0, 0) > 100
+Message: DataFrame is empty but assertions expect data
+Expected: Non-empty DataFrame
+Actual: 0 rows
+
+ASSERTIONS_SQL_QUERY: FAIL
+Regex: (?is)(?=.*\bID_PRODUCTION_LABEL\s*=\s*5\b)
+SQL query: SELECT DISTINCT COUNT(DISTINCT mpl.ID_MOVIE) AS MOVIE_COUNT FROM T_WC_T2S_MOVIE_PRODUCTION_LABEL mpl WHERE mpl.ID_PRODUCTION_LABEL = '{{Production_label1}}' AND COALESCE(mpl.DELETED, 0) = 0 AND mpl.ID_MOVIE IS NOT NULL
+
+ASSERTIONS_ENTITY_EXTRACTION: PASS                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| 2982 | fr   |  0.00 | OVERALL: PASS
+
+Assertion #1: PASS
+Statement: COUNT(*) >= 2
+Message: Row count check passed
+
+ASSERTIONS_SQL_QUERY: FAIL
+Regex: (?is)(?=.*\bID_PRODUCTION_LABEL\s*=\s*12\b)
+SQL query: SELECT DISTINCT m.ID_MOVIE, m.MOVIE_TITLE, m.DAT_RELEASE, m.ID_IMDB, m.IMDB_RATING, m.IMDB_RATING_WEIGHTED, m.IMDB_VOTES, m.POSTER_PATH, m.RUNTIME, m.TAGLINE, m.ID_CRITERION_SPINE FROM T_WC_T2S_MOVIE m WHERE ((m.MOVIE_TITLE = 'Dunkirk' OR m.MOVIE_TITLE_FR = 'Dunkirk' OR m.ORIGINAL_TITLE = 'Dunkirk') AND m.RELEASE_YEAR BETWEEN 2017 - 1 AND 2017 + 1) OR ((m.MOVIE_TITLE = 'Oppenheimer' OR m.MOVIE_TITLE_FR = 'Oppenheimer' OR m.ORIGINAL_TITLE = 'Oppenheimer') AND m.RELEASE_YEAR BETWEEN 2023 - 1 AND 2023 + 1) OR ((m.MOVIE_TITLE = 'Tenet' OR m.MOVIE_TITLE_FR = 'Tenet' OR m.ORIGINAL_TITLE = 'Tenet') AND m.RELEASE_YEAR BETWEEN 2020 - 1 AND 2020 + 1) OR ((m.MOVIE_TITLE = 'Inception' OR m.MOVIE_TITLE_FR = 'Inception' OR m.ORIGINAL_TITLE = 'Inception') AND m.RELEASE_YEAR BETWEEN 2010 - 1 AND 2010 + 1) OR ((m.MOVIE_TITLE = 'The Dark Knight' OR m.MOVIE_TITLE_FR = 'The Dark Knight' OR m.ORIGINAL_TITLE = 'The Dark Knight') AND m.RELEASE_YEAR BETWEEN 2008 - 1 AND 2008 + 1) OR ((m.MOVIE_TITLE = 'The Dark Knight Rises' OR m.MOVIE_TITLE_FR = 'The Dark Knight Rises' OR m.ORIGINAL_TITLE = 'The Dark Knight Rises') AND m.RELEASE_YEAR BETWEEN 2012 - 1 AND 2012 + 1) OR ((m.MOVIE_TITLE = 'Interstellar' OR m.MOVIE_TITLE_FR = 'Interstellar' OR m.ORIGINAL_TITLE = 'Interstellar') AND m.RELEASE_YEAR BETWEEN 2014 - 1 AND 2014 + 1) OR ((m.MOVIE_TITLE = 'Batman Begins' OR m.MOVIE_TITLE_FR = 'Batman Begins' OR m.ORIGINAL_TITLE = 'Batman Begins') AND m.RELEASE_YEAR BETWEEN 2005 - 1 AND 2005 + 1) OR ((m.MOVIE_TITLE = 'The Prestige' OR m.MOVIE_TITLE_FR = 'The Prestige' OR m.ORIGINAL_TITLE = 'The Prestige') AND m.RELEASE_YEAR BETWEEN 2006 - 1 AND 2006 + 1) ORDER BY m.IMDB_RATING_WEIGHTED DESC LIMIT 100
+
+ASSERTIONS_ENTITY_EXTRACTION: PASS |
+| 2984 | fr   |  0.00 | OVERALL: PASS
+
+Assertion #1: PASS
+Statement: COUNT(*) >= 3
+Message: Row count check passed
+
+ASSERTIONS_SQL_QUERY: FAIL
+Regex: (?is)(?=.*\bID_PRODUCTION_LABEL\s*=\s*10\b)
+SQL query: SELECT DISTINCT T_WC_T2S_MOVIE.ID_MOVIE, T_WC_T2S_MOVIE.MOVIE_TITLE, T_WC_T2S_MOVIE.DAT_RELEASE, T_WC_T2S_MOVIE.ID_IMDB, T_WC_T2S_MOVIE.IMDB_RATING, T_WC_T2S_MOVIE.IMDB_RATING_WEIGHTED, T_WC_T2S_MOVIE.IMDB_VOTES, T_WC_T2S_MOVIE.POSTER_PATH, T_WC_T2S_MOVIE.RUNTIME, T_WC_T2S_MOVIE.TAGLINE, T_WC_T2S_MOVIE.ID_CRITERION_SPINE FROM T_WC_T2S_MOVIE WHERE ((T_WC_T2S_MOVIE.MOVIE_TITLE = 'Punishment Park' OR T_WC_T2S_MOVIE.MOVIE_TITLE_FR = 'Punishment Park' OR T_WC_T2S_MOVIE.ORIGINAL_TITLE = 'Punishment Park') AND T_WC_T2S_MOVIE.RELEASE_YEAR BETWEEN 1971 - 1 AND 1971 + 1) OR ((T_WC_T2S_MOVIE.MOVIE_TITLE = 'Maidstone' OR T_WC_T2S_MOVIE.MOVIE_TITLE_FR = 'Maidstone' OR T_WC_T2S_MOVIE.ORIGINAL_TITLE = 'Maidstone') AND T_WC_T2S_MOVIE.RELEASE_YEAR BETWEEN 1970 - 1 AND 1970 + 1) OR ((T_WC_T2S_MOVIE.MOVIE_TITLE = '3 Women' OR T_WC_T2S_MOVIE.MOVIE_TITLE_FR = '3 Women' OR T_WC_T2S_MOVIE.ORIGINAL_TITLE = '3 Women') AND T_WC_T2S_MOVIE.RELEASE_YEAR BETWEEN 1977 - 1 AND 1977 + 1) OR ((T_WC_T2S_MOVIE.MOVIE_TITLE = 'Milestones' OR T_WC_T2S_MOVIE.MOVIE_TITLE_FR = 'Milestones' OR T_WC_T2S_MOVIE.ORIGINAL_TITLE = 'Milestones') AND T_WC_T2S_MOVIE.RELEASE_YEAR BETWEEN 1975 - 1 AND 1975 + 1) OR ((T_WC_T2S_MOVIE.MOVIE_TITLE = 'Rome ''78' OR T_WC_T2S_MOVIE.MOVIE_TITLE_FR = 'Rome ''78' OR T_WC_T2S_MOVIE.ORIGINAL_TITLE = 'Rome ''78') AND T_WC_T2S_MOVIE.RELEASE_YEAR BETWEEN 1978 - 1 AND 1978 + 1) OR ((T_WC_T2S_MOVIE.MOVIE_TITLE = 'Wanda' OR T_WC_T2S_MOVIE.MOVIE_TITLE_FR = 'Wanda' OR T_WC_T2S_MOVIE.ORIGINAL_TITLE = 'Wanda') AND T_WC_T2S_MOVIE.RELEASE_YEAR BETWEEN 1970 - 1 AND 1970 + 1) ORDER BY T_WC_T2S_MOVIE.IMDB_RATING_WEIGHTED DESC LIMIT 100
+
+ASSERTIONS_ENTITY_EXTRACTION: PASS |
+| 2990 | fr   |  0.00 | OVERALL: FAIL
+
+Assertion #1: FAIL
+Statement: COUNT(*) >= 1
+Message: DataFrame is empty but assertions expect data
+Expected: Non-empty DataFrame
+Actual: 0 rows
+
+ASSERTIONS_SQL_QUERY: PASS
+Regex: (?is)(?=.*\bT_WC_T2S_WORK_INFLUENCE\b)(?=.*\bID_INFLUENCE_RELATION\s*=\s*5\b)
+SQL query: SELECT DISTINCT m.ID_MOVIE, m.MOVIE_TITLE, m.DAT_RELEASE, m.ID_IMDB, m.IMDB_RATING, m.IMDB_RATING_WEIGHTED, m.IMDB_VOTES, m.POSTER_PATH, m.RUNTIME, m.TAGLINE, m.ID_CRITERION_SPINE, wi.TARGET_TITLE FROM T_WC_T2S_MOVIE m JOIN T_WC_T2S_PERSON_MOVIE pm ON pm.ID_MOVIE = m.ID_MOVIE JOIN T_WC_T2S_PERSON p ON p.ID_PERSON = pm.ID_PERSON JOIN T_WC_T2S_WORK_INFLUENCE wi ON wi.ID_MOVIE = m.ID_MOVIE WHERE p.PERSON_NAME = 'Quentin Tarantino' AND pm.CREDIT_TYPE = 'crew' AND pm.CREW_JOB NOT IN ('Thanks', 'In Memory Of') AND wi.ID_INFLUENCE_RELATION = 5 AND wi.TARGET_KIND = 'movie' AND COALESCE(wi.DELETED, 0) = 0 ORDER BY m.IMDB_RATING_WEIGHTED DESC LIMIT 100 OFFSET 0
+
+ASSERTIONS_ENTITY_EXTRACTION: PASS                                               |
+| 2998 | fr   |  0.00 | OVERALL: PASS
+
+Assertion #1: PASS
+Statement: COUNT(*) >= 3
+Message: Row count check passed
+
+ASSERTIONS_SQL_QUERY: PASS
+Regex: (?is)(?=.*\bT_WC_T2S_MOVIE_SONG\b)
+SQL query: SELECT DISTINCT s.TITLE AS SONG_TITLE, NULL AS PERFORMER, NULL AS USAGE_CODE FROM T_WC_T2S_MOVIE_SONG ms JOIN T_WC_T2S_SONG s ON s.ID_SONG = ms.ID_SONG JOIN T_WC_T2S_MOVIE m ON m.ID_MOVIE = ms.ID_MOVIE WHERE (m.MOVIE_TITLE = 'Les Gardiens de la Galaxie' OR m.MOVIE_TITLE_FR = 'Les Gardiens de la Galaxie' OR m.ORIGINAL_TITLE = 'Les Gardiens de la Galaxie') AND COALESCE(ms.DELETED, 0) = 0 UNION SELECT DISTINCT ws.SONG_TITLE, ws.PERFORMER, ws.USAGE_CODE FROM T_WC_T2S_WIKIPEDIA_SONG ws JOIN T_WC_T2S_MOVIE m ON m.ID_MOVIE = ws.ID_MOVIE WHERE (m.MOVIE_TITLE = 'Les Gardiens de la Galaxie' OR m.MOVIE_TITLE_FR = 'Les Gardiens de la Galaxie' OR m.ORIGINAL_TITLE = 'Les Gardiens de la Galaxie') LIMIT 100
+
+ASSERTIONS_ENTITY_EXTRACTION: FAIL                                                                                                                     |
+| 3003 | fr   |  0.00 | OVERALL: PASS
+
+Assertion #1: PASS
+Statement: COUNT(*) == 1
+Message: Row count check passed
+
+Assertion #2: PASS
+Statement: CELL(0, 0) > 100
+Message: Cell(0, 0) value check passed (column 'ID_MOVIE')
+
+ASSERTIONS_SQL_QUERY: PASS
+Regex: (?is)(?=.*\bT_WC_T2S_MOVIE_SCRIPT\b)(?=.*\bSCENE_COUNT\b)
+SQL query: SELECT DISTINCT T_WC_T2S_MOVIE.ID_MOVIE, T_WC_T2S_MOVIE.MOVIE_TITLE, T_WC_T2S_MOVIE.DAT_RELEASE, T_WC_T2S_MOVIE.ID_IMDB, T_WC_T2S_MOVIE.IMDB_RATING, T_WC_T2S_MOVIE.IMDB_RATING_WEIGHTED, T_WC_T2S_MOVIE.IMDB_VOTES, T_WC_T2S_MOVIE.POSTER_PATH, T_WC_T2S_MOVIE.RUNTIME, T_WC_T2S_MOVIE.TAGLINE, T_WC_T2S_MOVIE.ID_CRITERION_SPINE, T_WC_T2S_MOVIE_SCRIPT.SCENE_COUNT FROM T_WC_T2S_MOVIE JOIN T_WC_T2S_MOVIE_SCRIPT ON T_WC_T2S_MOVIE_SCRIPT.ID_MOVIE = T_WC_T2S_MOVIE.ID_MOVIE AND T_WC_T2S_MOVIE_SCRIPT.DISPLAY_ORDER = 1 AND T_WC_T2S_MOVIE_SCRIPT.DELETED = 0 WHERE (T_WC_T2S_MOVIE.MOVIE_TITLE = 'Le Parrain' OR T_WC_T2S_MOVIE.MOVIE_TITLE_FR = 'Le Parrain' OR T_WC_T2S_MOVIE.ORIGINAL_TITLE = 'Le Parrain') ORDER BY T_WC_T2S_MOVIE.IMDB_VOTES DESC LIMIT 100
+
+ASSERTIONS_ENTITY_EXTRACTION: FAIL |
+| 3004 | fr   |  0.00 | OVERALL: PASS
+
+Assertion #1: PASS
+Statement: COUNT(*) >= 1
+Message: Row count check passed
+
+ASSERTIONS_SQL_QUERY: PASS
+Regex: (?is)(?=.*\bT_WC_T2S_MOVIE_SCRIPT\b)(?=.*\bPAGE_COUNT\b)
+SQL query: SELECT DISTINCT T_WC_T2S_TECHNICAL.ID_TECHNICAL, T_WC_T2S_TECHNICAL.DESCRIPTION, T_WC_T2S_TECHNICAL.DESCRIPTION_FR, T_WC_T2S_TECHNICAL.TECHNICAL_TYPE, T_WC_T2S_TECHNICAL.OVERVIEW, T_WC_T2S_TECHNICAL.WIKIPEDIA_IMAGE_PATH, T_WC_T2S_TECHNICAL.MOVIE_COUNT, T_WC_T2S_TECHNICAL.IMDB_RATING_WEIGHTED, T_WC_T2S_TECHNICAL.POPULARITY, T_WC_T2S_MOVIE_SCRIPT.PAGE_COUNT FROM T_WC_T2S_TECHNICAL JOIN T_WC_T2S_MOVIE_TECHNICAL ON T_WC_T2S_MOVIE_TECHNICAL.ID_TECHNICAL = T_WC_T2S_TECHNICAL.ID_TECHNICAL JOIN T_WC_T2S_MOVIE ON T_WC_T2S_MOVIE.ID_MOVIE = T_WC_T2S_MOVIE_TECHNICAL.ID_MOVIE JOIN T_WC_T2S_MOVIE_SCRIPT ON T_WC_T2S_MOVIE_SCRIPT.ID_MOVIE = T_WC_T2S_MOVIE.ID_MOVIE WHERE (T_WC_T2S_MOVIE.MOVIE_TITLE = 'Le Parrain' OR T_WC_T2S_MOVIE.MOVIE_TITLE_FR = 'Le Parrain' OR T_WC_T2S_MOVIE.ORIGINAL_TITLE = 'Le Parrain') AND T_WC_T2S_MOVIE_SCRIPT.DISPLAY_ORDER = 1 AND T_WC_T2S_MOVIE_SCRIPT.DELETED = 0 ORDER BY T_WC_T2S_TECHNICAL.MOVIE_COUNT DESC LIMIT 100
+
+ASSERTIONS_ENTITY_EXTRACTION: FAIL |
+| 3009 | en   |  0.00 | OVERALL: FAIL
+
+Assertion #1: FAIL
+Statement: COUNT(*) > 100
+Message: Row count mismatch: Expected > 100, but got 100
+Expected: COUNT(*) > 100
+Actual: COUNT(*) = 100
+
+ASSERTIONS_SQL_QUERY: PASS
+Regex: (?is)(?=.*\bT_WC_T2S_MOVIE_SCRIPT\b)
+SQL query: SELECT DISTINCT T_WC_T2S_MOVIE.ID_MOVIE, T_WC_T2S_MOVIE.MOVIE_TITLE, T_WC_T2S_MOVIE.DAT_RELEASE, T_WC_T2S_MOVIE.ID_IMDB, T_WC_T2S_MOVIE.IMDB_RATING, T_WC_T2S_MOVIE.IMDB_RATING_WEIGHTED, T_WC_T2S_MOVIE.IMDB_VOTES, T_WC_T2S_MOVIE.POSTER_PATH, T_WC_T2S_MOVIE.RUNTIME, T_WC_T2S_MOVIE.TAGLINE, T_WC_T2S_MOVIE.ID_CRITERION_SPINE FROM T_WC_T2S_MOVIE JOIN T_WC_T2S_MOVIE_SCRIPT ON T_WC_T2S_MOVIE_SCRIPT.ID_MOVIE = T_WC_T2S_MOVIE.ID_MOVIE WHERE T_WC_T2S_MOVIE.RELEASE_YEAR BETWEEN 1990 AND 1999 AND T_WC_T2S_MOVIE_SCRIPT.DELETED = 0 ORDER BY T_WC_T2S_MOVIE.IMDB_RATING_WEIGHTED DESC LIMIT 100                                                                                                                                                                                                  |
+| 3009 | fr   |  0.00 | OVERALL: FAIL
+
+Assertion #1: FAIL
+Statement: COUNT(*) > 100
+Message: Row count mismatch: Expected > 100, but got 100
+Expected: COUNT(*) > 100
+Actual: COUNT(*) = 100
+
+ASSERTIONS_SQL_QUERY: PASS
+Regex: (?is)(?=.*\bT_WC_T2S_MOVIE_SCRIPT\b)
+SQL query: SELECT DISTINCT T_WC_T2S_MOVIE.ID_MOVIE, T_WC_T2S_MOVIE.MOVIE_TITLE, T_WC_T2S_MOVIE.DAT_RELEASE, T_WC_T2S_MOVIE.ID_IMDB, T_WC_T2S_MOVIE.IMDB_RATING, T_WC_T2S_MOVIE.IMDB_RATING_WEIGHTED, T_WC_T2S_MOVIE.IMDB_VOTES, T_WC_T2S_MOVIE.POSTER_PATH, T_WC_T2S_MOVIE.RUNTIME, T_WC_T2S_MOVIE.TAGLINE, T_WC_T2S_MOVIE.ID_CRITERION_SPINE FROM T_WC_T2S_MOVIE JOIN T_WC_T2S_MOVIE_SCRIPT ON T_WC_T2S_MOVIE_SCRIPT.ID_MOVIE = T_WC_T2S_MOVIE.ID_MOVIE WHERE T_WC_T2S_MOVIE.RELEASE_YEAR BETWEEN 1990 AND 1999 AND T_WC_T2S_MOVIE_SCRIPT.DELETED = 0 AND T_WC_T2S_MOVIE_SCRIPT.DISPLAY_ORDER = 1 ORDER BY T_WC_T2S_MOVIE.IMDB_RATING_WEIGHTED DESC LIMIT 100 OFFSET 0                                                                                                                                             |
++------+------+-------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
