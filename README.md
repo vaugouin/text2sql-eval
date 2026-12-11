@@ -1,6 +1,6 @@
 # Text2SQL Evaluator
 
-**Version:** 2.24.53 (source of truth: [VERSION](VERSION))
+**Version:** 2.24.54 (source of truth: [VERSION](VERSION))
 **Last Updated:** 2026-12-10
 **Status:** Production Ready
 **Main file:** [text2sql-eval.py](text2sql-eval.py)
@@ -1153,6 +1153,7 @@ Phase 11 only selects questions where at least one assertion column is non-empty
 | 2.24.51 | 2026-12-11 | `clear-cache-evals-2971-3011-api-1-1-21.sql`: explicit `COLLATE utf8mb4_unicode_ci` on the question match and the API version written as a literal instead of a session variable, whose collation clashed with the column (error 1267 on the first two runs, nothing deleted). No evaluator code change. |
 | 2.24.52 | 2026-12-11 | `clear-cache-evals-2971-3011-api-1-1-21.sql`: API version as a literal (see 2.24.51). No evaluator code change. |
 | 2.24.53 | 2026-12-11 | Result `clear-cache-evals-2971-3011-api-1-1-21-20261211.txt`: 111 cache rows of API 1.1.21 deleted (72 raw, 39 anonymized, all from the 2026-12-08 run of evaluations 2971 to 3011), 0 left. No evaluator code change. |
+| 2.24.54 | 2026-12-11 | New `update-evaluations-declined-question-20261211.sql` (voie 1): `ASSERTIONS_ENTITY_EXTRACTION = nonempty($.question)` on evaluations 3029 to 3033 (FASTAPI-TEXT2SQL-295). Phase 11 only runs a question with at least one scored assertion, and the lot of 2026-12-09 had its checks in `ASSERTIONS_RESULT_SHAPE` alone, so the pre-flight counted 0 eligible. The new clause passes whenever entity extraction ran and settles nothing about the answer; the real checks stay out of score. No evaluator code change. |
 | 2.23.1 | 2026-11-24 | `compare-terra-1-1-20.py` moved to `archive/` (GPT-6-008 closed, superseded by `compare-arms.py`); its `ROOT` now points to the repo root, so it still runs as `archive/compare-terra-1-1-20.py`. |
 | 2.23.0 | 2026-11-24 | **TEXT2SQL-EVAL-013, `compare-arms.py`**: paired comparison of any two campaigns, with an exact McNemar test, a 95 % interval and a verdict (gain, loss, within noise), per language and pooled by question; scorable rate, normalised gain, per-category flips, cost and latency per arm. Generalises `archive/compare-terra-1-1-20.py`, whose discordant counts it reproduces on Terra against Sol 1.1.20 (EN raw +10, adjusted +1; FR raw +6, adjusted −1): within noise in both languages and pooled (p = 0.85 adjusted). See §9. |
 | 2.22.12 | 2026-11-23 | **Default vision model `gpt-6.2-sol`** (`--vision-identification-model`, `VISION_IDENTIFICATION_MODEL`), following the API's own default. Vision campaign on 1.1.20, 83 images per language: `gpt-6.2-sol` 53/83 EN and 53/83 FR, `gpt-6.2-astra` 53 and 51, `gpt-6-astra` 50 and 51, `claude-fable-5-2` 36 and 38; vision cost for both languages $2.28 against $9.13 and $11.82. Older image runs keep their own `VISION_MODEL` namespace. |
