@@ -1,0 +1,17 @@
+-- update-evaluations-declined-question-20261211.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-11 15:03:04 +0100
+--
++--------------+
+| ROWS_CHANGED |
++--------------+
+|            5 |
++--------------+
++-------------------+---------+------------------------------+-------------------------------------------------------------+
+| ID_T2S_EVALUATION | IS_EVAL | ASSERTIONS_ENTITY_EXTRACTION | ASSERTIONS_RESULT_SHAPE                                     |
++-------------------+---------+------------------------------+-------------------------------------------------------------+
+|              3029 |       1 | nonempty($.question)         | error_worded == true AND error !~ Complex entity resolution |
+|              3030 |       1 | nonempty($.question)         | error_worded == true AND error !~ Complex entity resolution |
+|              3031 |       1 | nonempty($.question)         | error_worded == true AND error !~ Complex entity resolution |
+|              3032 |       1 | nonempty($.question)         | error_worded == true AND representation != verdict          |
+|              3033 |       1 | nonempty($.question)         | error_worded == true                                        |
++-------------------+---------+------------------------------+-------------------------------------------------------------+
