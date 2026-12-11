@@ -1,0 +1,18 @@
+-- new-evaluations-screenplay-facts-20261211.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-11 23:18:30 +0100
+--
++-------------------+--------------------------------------+-----------------------------------------------------------------------+-----------+----------------------------------------------------------------------------+
+| ID_T2S_EVALUATION | CATEGORY                             | QUESTION                                                              | IS_SAMPLE | ASSERTIONS_QUERY_RESULT                                                    |
++-------------------+--------------------------------------+-----------------------------------------------------------------------+-----------+----------------------------------------------------------------------------+
+|              3035 | Movies - Screenplay Queries          | Which films have a screenplay set mostly at night?                    |         1 | COUNT(*) &gt;= 10 AND NIGHT_SCENE_SHARE &gt; 0.5                           |
+|              3036 | Movies - Screenplay Queries          | Is the screenplay of Collateral set mostly at night?                  |         0 | COUNT(*) == 1 AND NIGHT_SCENE_SHARE &gt; 0.8                               |
+|              3037 | Movies - Screenplay Queries          | Which screenplays have the most different locations?                  |         1 | COUNT(*) &gt;= 10 AND LOCATION_COUNT &gt;= 100 AND ID_MOVIE IN (949, 524)  |
+|              3038 | Movies - Screenplay Queries          | How many locations does the screenplay of The Godfather have?         |         0 | COUNT(*) == 1 AND LOCATION_COUNT &gt; 100                                  |
+|              3039 | Movies - Screenplay Queries          | Which screenplays take place in the fewest locations?                 |         1 | COUNT(*) &gt;= 10 AND LOCATION_COUNT &lt; 50 AND ID_MOVIE IN (32166, 1412) |
+|              3040 | Movies - Screenplay Queries          | Which screenplays take place almost entirely indoors?                 |         1 | COUNT(*) &gt;= 5 AND ID_MOVIE IN (32166, 4547)                             |
+|              3041 | Movies - Screenplay Queries          | What share of the dialogue does each character speak in Pulp Fiction? |         0 | COUNT(*) &gt;= 5 AND ID_PERSON IN (2231, 8891)                             |
+|              3042 | Movies - Topics Queries              | Which films show gladiator fights?                                    |         1 | COUNT(*) &gt;= 5 AND ID_MOVIE IN (98)                                      |
+|              3043 | Movies - Topics Queries              | Which films are about a political assassination?                      |         1 | COUNT(*) &gt;= 10 AND ID_MOVIE IN (820)                                    |
+|              3044 | Movies - Where the story takes place | Where is the story of Flora and Son set?                              |         0 | COUNT(*) &gt;= 1 AND ID_LOCATION IN (234)                                  |
+|              3045 | Movies - Where the story takes place | Where is the story of The Fault in Our Stars set?                     |         0 | COUNT(*) &gt;= 1 AND ID_LOCATION IN (3650)                                 |
++-------------------+--------------------------------------+-----------------------------------------------------------------------+-----------+----------------------------------------------------------------------------+
