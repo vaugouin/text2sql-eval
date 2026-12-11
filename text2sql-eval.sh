@@ -123,7 +123,7 @@ f_runlogged() {
 
 set -u
 
-API_VERSION=${API_VERSION:-1.1.20}
+API_VERSION=${API_VERSION:-1.1.21}
 # See the header: LANGUAGE is only trusted when it holds one of our three values.
 if [ -n "${EVAL_LANGUAGE:-}" ]; then
     :
