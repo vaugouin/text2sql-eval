@@ -1,31 +1,45 @@
 -- clear-cache-evals-2971-3011-api-1-1-21.sql
--- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-11 09:37:47 +0100
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-11 15:34:48 +0100
 --
 +-------------------+-------------+----------+
 | ID_T2S_EVALUATION | UI_LANGUAGE | raw_rows |
 +-------------------+-------------+----------+
-|              2971 | en          |        2 |
-|              2971 | fr          |        2 |
+|              2971 | en          |        1 |
+|              2971 | fr          |        1 |
 |              2972 | en          |        1 |
-|              2972 | fr          |        2 |
+|              2972 | fr          |        1 |
+|              2973 | en          |        1 |
+|              2973 | fr          |        1 |
 |              2974 | en          |        1 |
-|              2975 | en          |        2 |
-|              2975 | fr          |        2 |
-|              2976 | en          |        2 |
-|              2976 | fr          |        2 |
+|              2974 | fr          |        1 |
+|              2975 | en          |        1 |
+|              2975 | fr          |        1 |
+|              2976 | en          |        1 |
+|              2976 | fr          |        1 |
+|              2977 | en          |        1 |
+|              2977 | fr          |        1 |
+|              2978 | en          |        1 |
+|              2978 | fr          |        1 |
+|              2979 | en          |        1 |
 |              2979 | fr          |        1 |
+|              2980 | en          |        1 |
+|              2980 | fr          |        1 |
 |              2981 | en          |        1 |
-|              2981 | fr          |        1 |
 |              2982 | en          |        1 |
-|              2982 | fr          |        1 |
 |              2983 | en          |        1 |
 |              2983 | fr          |        1 |
+|              2984 | en          |        1 |
 |              2985 | en          |        1 |
 |              2985 | fr          |        1 |
-|              2986 | en          |        2 |
-|              2986 | fr          |        2 |
+|              2986 | en          |        1 |
+|              2986 | fr          |        1 |
+|              2987 | en          |        1 |
 |              2987 | fr          |        1 |
+|              2988 | en          |        1 |
 |              2988 | fr          |        1 |
+|              2989 | en          |        1 |
+|              2989 | fr          |        1 |
+|              2990 | en          |        1 |
 |              2991 | en          |        1 |
 |              2991 | fr          |        1 |
 |              2992 | en          |        1 |
@@ -33,20 +47,24 @@
 |              2993 | en          |        1 |
 |              2993 | fr          |        1 |
 |              2994 | en          |        1 |
+|              2994 | fr          |        1 |
 |              2995 | en          |        1 |
 |              2995 | fr          |        1 |
-|              2996 | en          |        2 |
+|              2996 | en          |        1 |
 |              2996 | fr          |        1 |
 |              2997 | en          |        1 |
+|              2997 | fr          |        1 |
+|              2998 | en          |        1 |
 |              2998 | fr          |        1 |
 |              2999 | en          |        1 |
 |              2999 | fr          |        1 |
 |              3000 | en          |        1 |
 |              3000 | fr          |        1 |
 |              3001 | en          |        1 |
+|              3001 | fr          |        1 |
 |              3002 | en          |        1 |
 |              3002 | fr          |        1 |
-|              3003 | en          |        2 |
+|              3003 | en          |        1 |
 |              3003 | fr          |        1 |
 |              3004 | en          |        1 |
 |              3004 | fr          |        1 |
@@ -54,7 +72,7 @@
 |              3005 | fr          |        1 |
 |              3006 | en          |        1 |
 |              3006 | fr          |        1 |
-|              3007 | en          |        2 |
+|              3007 | en          |        1 |
 |              3007 | fr          |        1 |
 |              3008 | en          |        1 |
 |              3008 | fr          |        1 |
@@ -68,56 +86,87 @@
 +------------+----------------+
 | KIND       | rows_to_delete |
 +------------+----------------+
-| anonymized |             39 |
-| raw        |             72 |
+| anonymized |             70 |
+| raw        |             78 |
 +------------+----------------+
-+--------+-------------+---------------------+----------------------------------------------------------------------------------------------+
-| ID_ROW | UI_LANGUAGE | TIM_UPDATED         | question                                                                                     |
-+--------+-------------+---------------------+----------------------------------------------------------------------------------------------+
-|  39399 | en          | 2026-12-08 16:39:03 | Which roles did {{Person_name1}} turn down?                                                  |
-|  39402 | fr          | 2026-12-08 16:39:22 | Quels rôles {{Person_name1}} a-t-il refusés ?                                                |
-|  39405 | en          | 2026-12-08 16:39:31 | How many roles did {{Person_name1}} turn down?                                               |
-|  39407 | fr          | 2026-12-08 16:39:52 | Combien de rôles {{Person_name1}} a-t-il refusés ?                                           |
-|  39410 | en          | 2026-12-08 16:40:42 | Who was first cast as {{Character_name1}} in {{Movie_title1}}?                               |
-|  39412 | en          | 2026-12-08 16:41:15 | Which actors auditioned for {{Collection_name1}} without getting the part?                   |
-|  39415 | fr          | 2026-12-08 16:41:37 | Quels acteurs ont auditionné pour {{Collection_name1}} sans obtenir le rôle ?                |
-|  39418 | en          | 2026-12-08 16:41:57 | Which films did {{Person_name1}} turn down?                                                  |
-|  39421 | fr          | 2026-12-08 16:42:17 | Quels films {{Person_name1}} a-t-il refusés ?                                                |
-|  39428 | fr          | 2026-12-08 16:44:00 | Quels films de {{Person_name1}} ont eu des scènes retournées ?                               |
-|  39432 | en          | 2026-12-08 16:44:29 | Which {{Person_name1}} films used practical effects instead of CGI?                          |
-|  39434 | fr          | 2026-12-08 16:44:35 | Quels films de {{Person_name1}} ont privilégié les effets réels aux images de synthèse ?     |
-|  39442 | en          | 2026-12-08 16:45:45 | Which films did {{Person_name1}} star in?                                                    |
-|  39444 | fr          | 2026-12-08 16:45:51 | Dans quels films {{Person_name1}} a-t-il joué ?                                              |
-|  39446 | en          | 2026-12-08 16:46:08 | Which films influenced {{Collection_name1}}?                                                 |
-|  39449 | fr          | 2026-12-08 16:46:23 | Quels films ont influencé {{Collection_name1}} ?                                             |
-|  39452 | fr          | 2026-12-08 16:46:35 | Quels films ont été influencés par {{Movie_title1}} ?                                        |
-|  39454 | fr          | 2026-12-08 16:46:59 | Quels films rendent hommage à {{Movie_title1}} ?                                             |
-|  39460 | en          | 2026-12-08 16:48:10 | Which {{Technical_format1}} films were colorized?                                            |
-|  39462 | fr          | 2026-12-08 16:48:17 | Quels films en {{Technical_format1}} ont été colorisés ?                                     |
-|  39469 | fr          | 2026-12-08 16:49:20 | Quels films utilisent la chanson « {{Topic_name1}} » ?                                       |
-|  39473 | fr          | 2026-12-08 16:49:55 | Quelles chansons sont utilisées dans {{Movie_title1}} ?                                      |
-|  39475 | en          | 2026-12-08 16:50:00 | How many films use {{Topic_name1}}?                                                          |
-|  39477 | fr          | 2026-12-08 16:50:04 | Combien de films utilisent {{Topic_name1}} ?                                                 |
-|  39479 | en          | 2026-12-08 16:50:09 | Which films did {{Person_name1}} compose the music for?                                      |
-|  39481 | fr          | 2026-12-08 16:50:15 | Pour quels films {{Person_name1}} a-t-il composé la musique ?                                |
-|  39483 | en          | 2026-12-08 16:50:21 | Who has the most lines in {{Movie_title1}}?                                                  |
-|  39487 | en          | 2026-12-08 16:50:43 | Which characters speak the most in the screenplay of {{Movie_title1}}?                       |
-|  39489 | fr          | 2026-12-08 16:50:49 | Quels personnages parlent le plus dans le scénario de {{Movie_title1}} ?                     |
-|  39491 | en          | 2026-12-08 16:51:03 | How many scenes are in the screenplay of {{Movie_title1}}?                                   |
-|  39494 | fr          | 2026-12-08 16:51:10 | Combien de scènes compte le scénario du {{Movie_title1}} ?                                   |
-|  39496 | en          | 2026-12-08 16:51:15 | How long is the screenplay of {{Movie_title1}}?                                              |
-|  39498 | fr          | 2026-12-08 16:51:26 | Quelle est la longueur du scénario du {{Movie_title1}} ?                                     |
-|  39500 | en          | 2026-12-08 16:51:32 | Which {{Person_name1}} screenplays have the most speaking characters?                        |
-|  39502 | fr          | 2026-12-08 16:51:40 | Quels scénarios de {{Person_name1}} ont le plus de personnages qui parlent ?                 |
-|  39509 | en          | 2026-12-08 16:52:18 | In which screenplays does {{Person_name1}}'s character speak the most?                       |
-|  39511 | fr          | 2026-12-08 16:52:25 | Dans quels scénarios le personnage de {{Person_name1}} parle-t-il le plus ?                  |
-|  39517 | en          | 2026-12-08 16:52:49 | Who wrote {{Movie_title1}}?                                                                  |
-|  39519 | fr          | 2026-12-08 16:52:53 | Qui a écrit {{Movie_title1}} ?                                                               |
-+--------+-------------+---------------------+----------------------------------------------------------------------------------------------+
++--------+-------------+---------------------+---------------------------------------------------------------------------------------------------------+
+| ID_ROW | UI_LANGUAGE | TIM_UPDATED         | question                                                                                                |
++--------+-------------+---------------------+---------------------------------------------------------------------------------------------------------+
+|  39559 | en          | 2026-12-11 14:36:45 | Which roles did {{Person_name1}} {{Casting_status1}}?                                                   |
+|  39561 | fr          | 2026-12-11 14:36:59 | Quels rôles {{Person_name1}} a-t-il {{Casting_status1}} ?                                               |
+|  39563 | en          | 2026-12-11 14:37:07 | How many roles did {{Person_name1}} {{Casting_status1}}?                                                |
+|  39565 | fr          | 2026-12-11 14:37:12 | Combien de rôles {{Person_name1}} a-t-il {{Casting_status1}} ?                                          |
+|  39567 | en          | 2026-12-11 14:37:20 | Which actors were {{Casting_status1}} to voice {{Character_name1}} in {{Movie_title1}}?                 |
+|  39569 | fr          | 2026-12-11 14:37:24 | Quels acteurs ont été {{Casting_status1}} pour la voix de {{Character_name1}} dans {{Movie_title1}} ?   |
+|  39571 | en          | 2026-12-11 14:37:29 | Who was {{Casting_status1}} as {{Character_name1}} in {{Movie_title1}}?                                 |
+|  39573 | fr          | 2026-12-11 14:37:34 | Qui a {{Casting_status1}} pour jouer {{Character_name1}} dans {{Movie_title1}} ?                        |
+|  39575 | en          | 2026-12-11 14:37:40 | Which actors {{Casting_status1}} for {{Movie_title1}} without getting the part?                         |
+|  39577 | fr          | 2026-12-11 14:37:44 | Quels acteurs ont {{Casting_status1}} pour {{Movie_title1}} sans obtenir le rôle ?                      |
+|  39579 | en          | 2026-12-11 14:37:49 | Which films did {{Person_name1}} {{Casting_status1}}?                                                   |
+|  39581 | fr          | 2026-12-11 14:37:54 | Quels films {{Person_name1}} a-t-il {{Casting_status1}} ?                                               |
+|  39583 | en          | 2026-12-11 14:37:58 | Which films had a {{Production_label1}}?                                                                |
+|  39585 | fr          | 2026-12-11 14:38:07 | Quels films ont connu un {{Production_label1}} ?                                                        |
+|  39587 | en          | 2026-12-11 14:38:12 | Which films had their {{Production_label1}} during production?                                          |
+|  39589 | fr          | 2026-12-11 14:38:16 | Quels films ont {{Production_label1}} en cours de production ?                                          |
+|  39591 | en          | 2026-12-11 14:38:21 | Which {{Person_name1}} films had {{Production_label1}}?                                                 |
+|  39593 | fr          | 2026-12-11 14:38:26 | Quels films de {{Person_name1}} ont eu des {{Production_label1}} ?                                      |
+|  39595 | en          | 2026-12-11 14:38:33 | Which {{Movie_genre1}} films had a {{Production_label1}}?                                               |
+|  39597 | fr          | 2026-12-11 14:38:37 | Quels films d'{{Movie_genre1}} ont eu un {{Production_label1}} ?                                        |
+|  39599 | en          | 2026-12-11 14:38:42 | How many films were {{Production_label1}}?                                                              |
+|  39601 | en          | 2026-12-11 14:38:59 | Which {{Person_name1}} films used {{Production_label1}}?                                                |
+|  39605 | en          | 2026-12-11 14:39:31 | Which films were {{Production_label1}}?                                                                 |
+|  39607 | fr          | 2026-12-11 14:39:35 | Quels films ont été {{Production_label1}} ?                                                             |
+|  39609 | en          | 2026-12-11 14:39:42 | Which 1970s films had {{Production_label1}}?                                                            |
+|  39613 | en          | 2026-12-11 14:40:52 | Which films did {{Person_name1}} star in?                                                               |
+|  39615 | fr          | 2026-12-11 14:40:57 | Dans quels films {{Person_name1}} a-t-il joué ?                                                         |
+|  39617 | en          | 2026-12-11 14:41:04 | Which films influenced {{Movie_title1}}?                                                                |
+|  39619 | fr          | 2026-12-11 14:41:10 | Quels films ont influencé {{Movie_title1}} ?                                                            |
+|  39621 | en          | 2026-12-11 14:41:16 | Which films were influenced by {{Movie_title1}}?                                                        |
+|  39623 | fr          | 2026-12-11 14:41:21 | Quels films ont été influencés par {{Movie_title1}} ?                                                   |
+|  39626 | en          | 2026-12-11 14:41:27 | Which films {{Influence_relation1}} to {{Movie_title1}}?                                                |
+|  39628 | fr          | 2026-12-11 14:41:32 | Quels films {{Influence_relation1}} à {{Movie_title1}} ?                                                |
+|  39630 | en          | 2026-12-11 14:41:37 | Which films are {{Influence_relation1}} of other films?                                                 |
+|  39632 | fr          | 2026-12-11 14:41:41 | Quels films sont des {{Influence_relation1}} d'autres films ?                                           |
+|  39634 | en          | 2026-12-11 14:41:48 | Which {{Person_name1}} films {{Influence_relation1}} other films?                                       |
+|  39636 | en          | 2026-12-11 14:41:58 | Which films have a {{Version_type1}}?                                                                   |
+|  39638 | fr          | 2026-12-11 14:42:04 | Quels films ont une {{Version_type1}} ?                                                                 |
+|  39640 | en          | 2026-12-11 14:42:10 | Which films have a {{Version_type1}} longer than three hours?                                           |
+|  39642 | fr          | 2026-12-11 14:42:15 | Quels films ont une {{Version_type1}} de plus de trois heures ?                                         |
+|  39644 | en          | 2026-12-11 14:42:21 | Which black-and-white films were {{Version_type1}}?                                                     |
+|  39646 | fr          | 2026-12-11 14:42:26 | Quels films en noir et blanc ont été {{Version_type1}} ?                                                |
+|  39648 | en          | 2026-12-11 14:42:30 | Which films have an {{Version_type1}}?                                                                  |
+|  39650 | fr          | 2026-12-11 14:42:35 | Quels films ont une {{Version_type1}} ?                                                                 |
+|  39652 | en          | 2026-12-11 14:42:41 | Which 1980s films were {{Version_type1}}?                                                               |
+|  39654 | fr          | 2026-12-11 14:42:45 | Quels films des années 1980 ont été {{Version_type1}} ?                                                 |
+|  39656 | en          | 2026-12-11 14:42:54 | Which films use the song {{Song_name1}}?                                                                |
+|  39658 | fr          | 2026-12-11 14:43:02 | Quels films utilisent la chanson {{Song_name1}} ?                                                       |
+|  39660 | en          | 2026-12-11 14:43:11 | Which films feature the song {{Song_name1}}?                                                            |
+|  39662 | fr          | 2026-12-11 14:43:22 | Quels films utilisent la chanson {{Song_name1}} ?                                                       |
+|  39664 | en          | 2026-12-11 14:43:34 | Which songs are used in {{Movie_title1}}?                                                               |
+|  39666 | fr          | 2026-12-11 14:43:49 | Quelles chansons sont utilisées dans {{Movie_title1}} ?                                                 |
+|  39668 | en          | 2026-12-11 14:44:02 | How many films use {{Song_name1}}?                                                                      |
+|  39670 | fr          | 2026-12-11 14:44:17 | Combien de films utilisent {{Song_name1}} ?                                                             |
+|  39672 | en          | 2026-12-11 14:44:28 | Which films did {{Person_name1}} compose the music for?                                                 |
+|  39674 | fr          | 2026-12-11 14:44:38 | Pour quels films {{Person_name1}} a-t-il composé la musique ?                                           |
+|  39676 | en          | 2026-12-11 14:44:48 | Who has the most lines in {{Movie_title1}}?                                                             |
+|  39678 | fr          | 2026-12-11 14:44:56 | Qui a le plus de répliques dans {{Movie_title1}} ?                                                      |
+|  39680 | en          | 2026-12-11 14:45:07 | Which characters speak the most in the screenplay of {{Movie_title1}}?                                  |
+|  39682 | fr          | 2026-12-11 14:45:16 | Quels personnages parlent le plus dans le scénario de {{Movie_title1}} ?                                |
+|  39684 | en          | 2026-12-11 14:45:24 | How many scenes are in the screenplay of {{Movie_title1}}?                                              |
+|  39686 | fr          | 2026-12-11 14:45:39 | Combien de scènes compte le scénario du {{Movie_title1}} ?                                              |
+|  39688 | en          | 2026-12-11 14:45:55 | How long is the screenplay of {{Movie_title1}}?                                                         |
+|  39690 | fr          | 2026-12-11 14:46:31 | Quelle est la longueur du scénario du {{Movie_title1}} ?                                                |
+|  39692 | en          | 2026-12-11 14:46:43 | Which {{Person_name1}} screenplays have the most speaking characters?                                   |
+|  39694 | fr          | 2026-12-11 14:46:54 | Quels scénarios de {{Person_name1}} ont le plus de personnages qui parlent ?                            |
+|  39700 | en          | 2026-12-11 14:47:35 | In which screenplays does {{Person_name1}}'s character speak the most?                                  |
+|  39702 | fr          | 2026-12-11 14:47:42 | Dans quels scénarios le personnage de {{Person_name1}} parle-t-il le plus ?                             |
+|  39708 | en          | 2026-12-11 14:48:15 | Who wrote {{Movie_title1}}?                                                                             |
+|  39710 | fr          | 2026-12-11 14:49:33 | Qui a écrit {{Movie_title1}} ?                                                                          |
++--------+-------------+---------------------+---------------------------------------------------------------------------------------------------------+
 +--------------+
 | rows_deleted |
 +--------------+
-|          111 |
+|          148 |
 +--------------+
 +---------------+
 | raw_rows_left |

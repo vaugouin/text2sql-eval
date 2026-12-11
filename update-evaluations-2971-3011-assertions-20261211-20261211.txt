@@ -1,0 +1,19 @@
+-- update-evaluations-2971-3011-assertions-20261211.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-11 15:34:37 +0100
+--
++-------------------+-------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| ID_T2S_EVALUATION | ASSERTIONS_QUERY_RESULT | ASSERTIONS_ENTITY_EXTRACTION                                                                                                                                     |
++-------------------+-------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|              2974 | COUNT(*) &gt;= 1        | seteq(entity_keys($), [&quot;Movie_title1&quot;, &quot;Character_name1&quot;, &quot;Casting_status1&quot;]) AND matches($.Movie_title1, /^Back to the Future$/i) |
+|              2978 | COUNT(*) &gt; 100       | seteq(entity_keys($), [&quot;Production_label1&quot;])                                                                                                           |
+|              2998 | COUNT(*) &gt;= 3        | seteq(entity_keys($), [&quot;Movie_title1&quot;]) AND matches($.Movie_title1, /Guardians of the Galaxy/i)                                                        |
+|              3009 | COUNT(*) &gt; 100       | NULL                                                                                                                                                             |
++-------------------+-------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+
++-------------------+-------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| ID_T2S_EVALUATION | ASSERTIONS_QUERY_RESULT | ASSERTIONS_ENTITY_EXTRACTION                                                                                                                                                            |
++-------------------+-------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|              2974 | COUNT(*) &gt;= 1        | seteq(entity_keys($), [&quot;Movie_title1&quot;, &quot;Character_name1&quot;, &quot;Casting_status1&quot;]) AND matches($.Movie_title1, /^(Back to the Future|Retour vers le futur)$/i) |
+|              2978 | COUNT(*) &gt;= 100      | seteq(entity_keys($), [&quot;Production_label1&quot;])                                                                                                                                  |
+|              2998 | COUNT(*) &gt;= 3        | seteq(entity_keys($), [&quot;Movie_title1&quot;]) AND matches($.Movie_title1, /(Guardians of the Galaxy|Gardiens de la Galaxie)/i)                                                      |
+|              3009 | COUNT(*) &gt;= 100      | NULL                                                                                                                                                                                    |
++-------------------+-------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
