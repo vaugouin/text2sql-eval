@@ -6,7 +6,7 @@ standard tier (median 4.14 s against 2.88 s, 62 against 87 output tokens/s, Sol 
 20 questions). Rerun it before switching again: a model weeks old may gain capacity.
 
 How it measures: N questions drawn (fixed seed) from one campaign export, keeping only rows that
-produced SQL without escalating to the complex model, so the timing is the text2sql step alone.
+produced SQL without escalating to the entity identification model, so the timing is the text2sql step alone.
 Each question goes to the API once per model, the order alternating from one question to the next,
 with retrieve_from_cache and store_to_cache off and no flex_processing (standard tier, as in
 production). Only llm_model_text2sql changes; the other tasks keep the API defaults. About

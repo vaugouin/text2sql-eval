@@ -26,7 +26,7 @@ What the script reports, per language and pooled:
    - Several JSON files can exist for one evaluation id (retired executions stay in the additive
      local mirror): the highest `execution_row_id` wins.
    - Cost and text2sql latency of each arm, from `llm_usage`, `llm_cost` and `timings`.
-7. Compute per arm (TEXT2SQL-EVAL-014): escalations to the complex model, LLM calls and tokens over
+7. Compute per arm (TEXT2SQL-EVAL-014): escalations to the entity identification model, LLM calls and tokens over
    all tasks, cost per 1,000 passed questions; a flag when the adjusted winner spent more than 10 %
    extra, and the real flips that coincide with an escalation on one side only.
 8. Failure triage (TEXT2SQL-EVAL-014): every failure sorted by its first failing stage (process,
@@ -194,7 +194,7 @@ def compute(R: dict, ids: list[int]) -> dict:
 
     A gain bought with more compute is not the same gain (Ding et al. 2026, "Harness-Delta
     Attribution": over 21 significant harness gains, 14 % came from extra test-time compute).
-    On this pipeline the extra compute is escalation to the complex model and reasoning tokens.
+    On this pipeline the extra compute is escalation to the entity identification model and reasoning tokens.
     """
     agg = collections.Counter()
     per_task = collections.Counter()

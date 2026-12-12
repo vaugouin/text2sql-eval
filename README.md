@@ -121,30 +121,30 @@ The `/shared` mount is now **read-write**. Phases 30/31/32 write JSON exports th
 |---|---|---|
 | `--entity-extraction-model` | `gpt-6-sol` (`gpt-4o` until LLM-TASKS-010, 2026-10-03; follows the API default) | LLM model for entity extraction (matches API `llm_model_entity_extraction`) |
 | `--text2sql-model` | `gpt-6-sol` (`gpt-4o` until LLM-TASKS-010, 2026-10-03; follows the API default) | LLM model for text-to-SQL generation |
-| `--complex-model` | `gpt-6.2-sol` (`gpt-6.1-sol` from GPT-6-007, 2026-10-17, until 2.24.49, 2026-12-10; `gpt-4o` before; follows the API default) | LLM model for complex-question processing / stronger-model retry (matches API `llm_model_complex`, default `strcomplexquestionmodeldefault` in `fastapi-text2sql/text2sql.py`). Part of the execution tuple: runs made on `gpt-6.1-sol` keep their namespace, reached with `--complex-model gpt-6.1-sol` |
+| `--complex-model` | `gpt-6.2-sol` (`gpt-6.1-sol` from GPT-6-007, 2026-10-17, until 2.24.49, 2026-12-10; `gpt-4o` before; follows the API default) | LLM model for entity identification, the stronger-model retry (matches API `llm_model_complex`, default `strcomplexquestionmodeldefault` in `fastapi-text2sql/text2sql.py`). Part of the execution tuple: runs made on `gpt-6.1-sol` keep their namespace, reached with `--complex-model gpt-6.1-sol` |
 | `--result-entity-model` | `gpt-6-luna` (`gpt-4o` until 2026-10-03, LLM-TASKS-003; follows the API default) | LLM model for the answer-entity classifier (matches API `llm_model_result_entity`). Third LLM task of the pipeline, fires on 99.9 % of requests |
 | `--answer-single-value-model` | `gpt-4o` | **Namespace label only since 2026-10-15** (FASTAPI-TEXT2SQL-331 removed the direct scalar answer from the API). Not sent to the API; it still fills `ANSWER_SINGLE_VALUE_MODEL` and the `_asv-` folder suffix so older rows stay addressable. Leave it at `gpt-4o` |
 | `--api-version` | `1.1.14` | API version expected in the response; execution aborts on mismatch |
 | `--language` | `*` | Language filter: `en`, `fr`, or `*` for both |
 | `--store-to-cache` | `true` | Store evaluation API results in the FastAPI cache |
 | `--no-store-to-cache` | `false` | Disable cache writes for the evaluation run |
-| `--complex-question-processing` (alias `--complex-model-used`) | `true` | Send `complex_question_processing=true`: the API may escalate to the complex model (FASTAPI-TEXT2SQL-256) |
+| `--complex-question-processing` (alias `--complex-model-used`) | `true` | Send `complex_question_processing=true`: the API may escalate to the entity identification model (FASTAPI-TEXT2SQL-256) |
 | `--no-complex-question-processing` (alias `--no-complex-model-used`) | | Send `complex_question_processing=false`: no escalation, the API returns the raw error or empty result |
 | `--flex-processing` / `--no-flex-processing` | on when a model of the run is GPT-5.x or GPT-6, else off | **OpenAI Flex processing** (TEXT2SQL-EVAL-002, 2026-10-18; default since 2.13.0). Sends `flex_processing=true`: the API asks OpenAI for `service_tier="flex"` on its GPT-5.x and GPT-6 calls, billed at Batch API rates (half the standard price) but slower. The API retries a Flex call refused for lack of capacity (429) or timed out, up to 5 attempts, then sends it once at the standard tier, so the run always ends. The evaluator waits up to `TEXT2SQL_EVAL_API_FLEX_TIMEOUT_SECONDS` per question and resends a question that timed out. **Not part of the namespace**: a Flex run skips questions already run at the standard tier with the same models, and the export folder names do not change. The run aborts on the first answer if the API does not echo `flex_processing: true`. Needs `archive/migrate-evaluation-execution-flex-processing.sql`. From the wrapper: unset = automatic, `FLEX_PROCESSING=--no-flex-processing` forces the standard tier, `FLEX_PROCESSING=--flex-processing` forces Flex |
 | `--cache-pass` | off | **Cache pass** (TEXT2SQL-EVAL-007, FASTAPI-TEXT2SQL-389). Asks each question twice: a warm call (cache read off, write on, as a normal campaign) then the same text with the cache read on; stores and scores the **second** answer. Its own namespace (`CACHE_PASS = 1`, export folder suffix `_cache`), so normal campaigns never see these rows. `JSON_RESULT.cache_pass` keeps a summary of both calls (rows, representation, chain anchor) and `served_from_cache`: an open 👎 in `T_WC_T2S_FEEDBACK` makes the API skip the cache for that question, and the row says so. Compare with the normal run by `cache-pass-report.sql` (voie 1). Text runs only; needs `migrate-evaluation-execution-cache-pass.sql`. Wrapper: `CACHE_PASS=1` |
 | `--eval-ids` | none | Comma-separated evaluation ids: phases 11 (run), 20 (score) and 32 (export) cover only them (FASTAPI-TEXT2SQL-301). Phases 4-6, 10, 30 and 31 work on the bank and stay whole |
 | `--eval-ids-file` | none | Same, from a file of ids, one per line, `#` comments allowed |
-| `--subset` | none | `escalated`: the questions the baseline run escalated (`COMPLEX_MODEL_USED = 1`) united with those the bank declares `RESOLUTION_MODE = 'complex'`. The baseline is this run's configuration with `--complex-model` replaced by `--subset-baseline-complex-model`, so only the complex model differs and the first pass that decides who escalates is the same. Combined with `--eval-ids`, the intersection. Phase 20 then ends on a head-to-head |
-| `--subset-baseline-complex-model` | `gpt-4o` | Complex model of the baseline the `escalated` subset is read from and compared against |
+| `--subset` | none | `escalated`: the questions the baseline run escalated (`COMPLEX_MODEL_USED = 1`) united with those the bank declares `RESOLUTION_MODE = 'complex'`. The baseline is this run's configuration with `--complex-model` replaced by `--subset-baseline-complex-model`, so only the entity identification model differs and the first pass that decides who escalates is the same. Combined with `--eval-ids`, the intersection. Phase 20 then ends on a head-to-head |
+| `--subset-baseline-complex-model` | `gpt-4o` | Entity identification model of the baseline the `escalated` subset is read from and compared against |
 | `--cache-guard-min-hit` | `0.7` | Prompt-cache guard (PROMPT-CACHING-010): stop the run when fewer than this share of the last calls of a cacheable task read their prompt from the provider cache; `0` disables it |
 | `--cache-guard-window` | `20` | Calls per task the cache guard looks back over |
 | `--cache-guard-warmup` | `3` | First calls of each task the cache guard ignores |
 
-**Measuring the complex model on the escalated questions only (FASTAPI-TEXT2SQL-301, GPT-6-007).** A full campaign replays the whole bank (869 questions per language) to exercise the complex model on the one in ten that escalates. The subset runs only those. Three runs, in this order:
+**Measuring the entity identification model on the escalated questions only (FASTAPI-TEXT2SQL-301, GPT-6-007).** A full campaign replays the whole bank (869 questions per language) to exercise the entity identification model on the one in ten that escalates. The subset runs only those. Three runs, in this order:
 
-1. **The baseline, in full**, on the configuration production serves, complex model included: `COMPLEX_MODEL=gpt-4o ./text2sql-eval.sh`. The subset is read from its rows, so it must exist on the same version, models and language.
+1. **The baseline, in full**, on the configuration production serves, entity identification model included: `COMPLEX_MODEL=gpt-4o ./text2sql-eval.sh`. The subset is read from its rows, so it must exist on the same version, models and language.
 2. **The baseline subset**, `COMPLEX_MODEL=gpt-4o EVAL_SUBSET=escalated ./text2sql-eval.sh`: nothing to call, it rescores the baseline rows of the subset on today's assertions. Skip it if the baseline was scored the same day.
-3. **The challenger**, `COMPLEX_MODEL=gpt-6-sol EVAL_SUBSET=escalated ./text2sql-eval.sh`. Phase 20 prints the head-to-head: pass rate of both on the pairs both runs escalated, the questions won and lost, the median total and complex-step times, and, counted apart, the pairs one side did not escalate. The escalation is never forced: a question escalates or not by the first pass, as in production, and a large "not escalated" count means the first pass moved, not the complex model.
+3. **The challenger**, `COMPLEX_MODEL=gpt-6-sol EVAL_SUBSET=escalated ./text2sql-eval.sh`. Phase 20 prints the head-to-head: pass rate of both on the pairs both runs escalated, the questions won and lost, the median total and entity identification step times, and, counted apart, the pairs one side did not escalate. The escalation is never forced: a question escalates or not by the first pass, as in production, and a large "not escalated" count means the first pass moved, not the entity identification model.
 
 The challenger's rows are ordinary rows of its configuration: a full campaign launched later with the same models skips them. Its global score covers only the subset and says so; read the head-to-head instead.
 
@@ -648,7 +648,7 @@ One row per execution. Key columns:
 - `JSON_RESULT` — full API response (mediumtext)
 - Timings: `ENTITY_EXTRACTION_PROCESSING_TIME`, `TEXT2SQL_PROCESSING_TIME`, `RESULT_ENTITY_PROCESSING_TIME`, `EMBEDDINGS_PROCESSING_TIME`, `EMBEDDINGS_CACHE_SEARCH_TIME`, `ENTITY_RESOLUTION_PLANNING_TIME`, `COMPLEX_QUESTION_PROCESSING_TIME`, `QUERY_EXECUTION_TIME`, `TOTAL_PROCESSING_TIME`
 
-**On a request the complex model retried, every timing covers BOTH passes** (FASTAPI-TEXT2SQL-204). The endpoint runs twice and the durations are summed, `TOTAL_PROCESSING_TIME` being the real end-to-end elapsed rather than the sum of the steps. `COMPLEX_QUESTION_PROCESSING_TIME` is the simplification call itself and is non-zero only there, which makes it the cleanest filter for retried rows. The two counts are NOT summed: they describe the resolution that produced the returned result.
+**On a request the entity identification model retried, every timing covers BOTH passes** (FASTAPI-TEXT2SQL-204). The endpoint runs twice and the durations are summed, `TOTAL_PROCESSING_TIME` being the real end-to-end elapsed rather than the sum of the steps. `COMPLEX_QUESTION_PROCESSING_TIME` is the simplification call itself and is non-zero only there, which makes it the cleanest filter for retried rows. The two counts are NOT summed: they describe the resolution that produced the returned result.
 - Resolution signals: `ENTITY_RAW_FALLBACK_COUNT`, `NO_ENTITY_EXTRACTED`
 
 **These columns are a deliberate duplicate.** `JSON_RESULT` already holds the entire API response, so every field is in the database whether or not it has a column, and the Phase 32 export copies that JSON verbatim into `api_output`. A column exists only so a campaign can be sliced in SQL without `JSON_EXTRACT` on every row, which is what the PHP graphs under [lib/](lib/) do. Adding a field to `Text2SQLResponse` therefore reaches the database and the export **on its own**; adding a column is the separate, optional step, and it needs both the DDL in fastapi-text2sql, [doc/sql/T2S_EVALUATION-tables.sql](https://github.com/vaugouin/fastapi-text2sql/blob/main/doc/sql/T2S_EVALUATION-tables.sql), and a migration `.sql` in this repo (`migrate-evaluation-execution-*.sql`, at the root or in [archive/](archive/) once applied).
@@ -790,7 +790,7 @@ At the end of Phase 20 the evaluator prints the run summary:
 FastAPI Text2SQL API version: 1.1.15
 Entity extraction model: gpt-4o
 Text2SQL model: gpt-4o
-Complex model: gpt-4o
+Entity identification model: gpt-4o
 Language: *
 Global score: 87/120 = 72.50%
 
@@ -1028,7 +1028,7 @@ mirror of those columns. `no_entity_extracted` is stored as `1`/`0` and exports 
 real boolean being in `api_output`. And `entity_resolution_planning_time` is already counted
 inside `embeddings_processing_time`, so the two must never be added together.
 
-The full `api_output` is the parsed `JSON_RESULT` from the DB — it echoes every API input plus the `messages` collection, so an LLM analysing the file can spot **when the complex-question retry path was taken** (typically a sign of trouble in the regular workflow). The `scoring` block tells the LLM whether the run passed or failed and gives the human-readable trace produced by Phase 20.
+The full `api_output` is the parsed `JSON_RESULT` from the DB — it echoes every API input plus the `messages` collection, so an LLM analysing the file can spot **when the entity identification retry path was taken** (typically a sign of trouble in the regular workflow). The `scoring` block tells the LLM whether the run passed or failed and gives the human-readable trace produced by Phase 20.
 
 ### Idempotence
 

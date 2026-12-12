@@ -562,7 +562,7 @@ _parser.add_argument("--text2sql-model", default="gpt-6-sol",
 # GPT-6-007 (2026-10-17), gpt-4o before. The value is part of the execution tuple, so the runs
 # made on gpt-6.1-sol keep their own namespace and are reached with --complex-model gpt-6.1-sol.
 _parser.add_argument("--complex-model", default="gpt-6.2-sol",
-                     help="LLM model for complex question processing (default: gpt-6.2-sol, the API default since 2026-11-25; gpt-6.1-sol before)")
+                     help="LLM model for entity identification (default: gpt-6.2-sol, the API default since 2026-11-25; gpt-6.1-sol before)")
 # FASTAPI-TEXT2SQL-232 gave the answer-entity classifier and the single-value answerer their
 # own selectors. They are the third and fifth LLM tasks of the pipeline, and until then the
 # evaluator could not move either one, so a per-task model campaign was not expressible here.
@@ -632,7 +632,7 @@ _parser.add_argument("--subset", default="", choices=["", "escalated"],
                           "run's configuration with --complex-model replaced by "
                           "--subset-baseline-complex-model. Combined with --eval-ids, the intersection.")
 _parser.add_argument("--subset-baseline-complex-model", default="gpt-4o",
-                     help="Complex model of the baseline run the 'escalated' subset is read from and "
+                     help="Entity identification model of the baseline run the 'escalated' subset is read from and "
                           "compared against (default: gpt-4o)")
 # FASTAPI-TEXT2SQL-277. Image-input evaluations: the bank rows with INPUT_KIND = 'image'. Their
 # picture (INPUT_IMAGE_PATH, relative to EVAL_FIXTURES_DIR) is deposited on POST /uploads/vision
@@ -769,7 +769,7 @@ try:
                           f"complex={strsubsetbaselinecomplexmodel}, language {strlanguage}). The subset holds only the "
                           "declared-complex questions. Run the baseline in full first.")
                 if strcomplexmodeleval == strsubsetbaselinecomplexmodel:
-                    print("NOTE (-301): --complex-model equals the baseline complex model: this is the baseline "
+                    print("NOTE (-301): --complex-model equals the baseline entity identification model: this is the baseline "
                           "itself, the head-to-head will compare the run with itself.")
             if arrsubsetids is not None:
                 print(f"Subset (FASTAPI-TEXT2SQL-301): {strsubsetdesc}. Phases 11, 20 and 32 are limited to it.")
@@ -2044,7 +2044,7 @@ try:
                 print(f"  Won by the challenger ({len(h2h['won'])}): {_fmt_keys(h2h['won'])}")
                 print(f"  Lost by the challenger ({len(h2h['lost'])}): {_fmt_keys(h2h['lost'])}")
                 print(f"  Median total time: baseline {_fmt_time(h2h['baseline_total_time'])}, challenger {_fmt_time(h2h['challenger_total_time'])}")
-                print(f"  Median complex-step time: baseline {_fmt_time(h2h['baseline_complex_time'])}, challenger {_fmt_time(h2h['challenger_complex_time'])}")
+                print(f"  Median entity identification step time: baseline {_fmt_time(h2h['baseline_complex_time'])}, challenger {_fmt_time(h2h['challenger_complex_time'])}")
                 print("  Out of the comparison, counted apart:")
                 print(f"    not escalated in the baseline ({len(h2h['not_escalated_baseline'])}): {_fmt_keys(h2h['not_escalated_baseline'])}")
                 print(f"    not escalated in the challenger ({len(h2h['not_escalated_challenger'])}): {_fmt_keys(h2h['not_escalated_challenger'])}")
@@ -2065,12 +2065,12 @@ try:
                 print(f"FastAPI Text2SQL API version: {strapiversioneval}")
                 print(f"Entity extraction model: {strentityextractionmodeleval}")
                 print(f"Text2SQL model: {strtext2sqlmodeleval}")
-                print(f"Complex model: {strcomplexmodeleval}")
+                print(f"Entity identification model: {strcomplexmodeleval}")
                 print(f"Language: {strlanguage}")
                 if arrsubsetids is not None:
                     print(f"Subset (-301): {strsubsetdesc}. The global score below covers ONLY this subset.")
                 print(f"Store to cache: {blnstoretocache}")
-                print(f"Complex question processing (escalation allowed): {blncomplexquestionprocessing}")
+                print(f"Entity identification (escalation allowed): {blncomplexquestionprocessing}")
                 print(f"OpenAI Flex processing (TEXT2SQL-EVAL-002): {blnflexprocessing}"
                       + (" (timings below are Flex timings)" if blnflexprocessing else ""))
                 if arrresolutionmodestats:

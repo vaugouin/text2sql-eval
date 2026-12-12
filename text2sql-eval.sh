@@ -188,7 +188,7 @@ CACHE_GUARD_MIN_HIT=${CACHE_GUARD_MIN_HIT:-0.7}
 #                           The baseline is THIS configuration with COMPLEX_MODEL replaced by
 #                           SUBSET_BASELINE_COMPLEX_MODEL (default gpt-4o); it must exist in full.
 #   EVAL_IDS=12,57,301      explicit ids;  EVAL_IDS_FILE=path  one id per line on the host (# comments).
-# Example, GPT-6-007 (complex question on Sol, everything else as production):
+# Example, GPT-6-007 (entity identification on Sol, everything else as production):
 #   COMPLEX_MODEL=gpt-6-sol EVAL_SUBSET=escalated EVAL_LANGUAGE=en ./text2sql-eval.sh
 EVAL_SUBSET=${EVAL_SUBSET:-}
 EVAL_IDS=${EVAL_IDS:-}
@@ -201,10 +201,10 @@ SUBSET_BASELINE_COMPLEX_MODEL=${SUBSET_BASELINE_COMPLEX_MODEL:-gpt-4o}
 #   INPUT_KIND=image VISION_IDENTIFICATION_MODEL=claude-fable-5-2 ./text2sql-eval.sh
 #
 # GPT-6.2 against the 6.1 line (2026-11-17), three arms, each run with EVAL_LANGUAGE=en then fr:
-#   complex slot, escalated subset, against gpt-6.1-sol (needs that baseline on the same version):
+#   entity identification slot, escalated subset, against gpt-6.1-sol (needs that baseline on the same version):
 #     SUBSET_BASELINE_COMPLEX_MODEL=gpt-6.1-sol EVAL_SUBSET=escalated COMPLEX_MODEL=gpt-6.2-sol ./text2sql-eval.sh
 #     SUBSET_BASELINE_COMPLEX_MODEL=gpt-6.1-sol EVAL_SUBSET=escalated COMPLEX_MODEL=gpt-6.2-astra ./text2sql-eval.sh
-#   first pass, full bank (the complex model stayed gpt-6.1-sol, the default of the time; to
+#   first pass, full bank (the entity identification model stayed gpt-6.1-sol, the default of the time; to
 #   replay these two lines as they ran, add COMPLEX_MODEL=gpt-6.1-sol):
 #     ENTITY_EXTRACTION_MODEL=gpt-6.2-sol TEXT2SQL_MODEL=gpt-6.2-sol ./text2sql-eval.sh
 #     ENTITY_EXTRACTION_MODEL=gpt-6.2-astra TEXT2SQL_MODEL=gpt-6.2-astra ./text2sql-eval.sh
@@ -565,7 +565,7 @@ if [ "$(pf PF_SUBSET_NOBASE)" = "1" ]; then
     more "Run the baseline in full first: COMPLEX_MODEL=$SUBSET_BASELINE_COMPLEX_MODEL, no EVAL_SUBSET."
 fi
 if [ -n "$EVAL_SUBSET" ] && [ "$COMPLEX_MODEL" = "$SUBSET_BASELINE_COMPLEX_MODEL" ]; then
-    echo "  - COMPLEX_MODEL equals the baseline complex model: this run IS the baseline subset (a rescore,"
+    echo "  - COMPLEX_MODEL equals the baseline entity identification model: this run IS the baseline subset (a rescore,"
     more "or the refresh of its scores before a challenger), and the head-to-head compares it with itself."
 fi
 if [ "$PF_REMAINING" = "0" ]; then

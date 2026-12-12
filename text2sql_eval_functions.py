@@ -915,7 +915,7 @@ def escalated_subset(cursor, api_version_formatted: str, ee_model: str, t2s_mode
     The questions the baseline run escalated (COMPLEX_MODEL_USED = 1), united with the
     ones the bank declares RESOLUTION_MODE = 'complex': a declared-complex question that
     did not escalate in the baseline is exactly a case to watch. The baseline is the
-    challenger's own configuration with only the complex model swapped, so the subset is
+    challenger's own configuration with only the entity identification model swapped, so the subset is
     the set production escalates with the same first pass (text2sql decides who
     escalates, and the retry goes back through it). `late_clause` is the caller's
     late-models predicate on alias `x`, starting with AND, as late_models_clause() returns

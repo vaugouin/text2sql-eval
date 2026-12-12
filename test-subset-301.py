@@ -54,7 +54,7 @@ ds = t2s_eval.escalated_subset(cur, "001.001.019", "gpt-6-sol", "gpt-6-sol", "gp
 check("subset: union of escalated and declared", ds["ids"], [10, 11, 99])
 check("subset: halves", (ds["escalated"], ds["declared"], ds["declared_not_escalated"]), (2, 2, 1))
 sql, params = cur.calls[0]
-check("subset: baseline read with the swapped complex model and the challenger's other models",
+check("subset: baseline read with the swapped entity identification model and the challenger's other models",
       params, ("001.001.019", "gpt-6-sol", "gpt-6-sol", "gpt-4o", "en"))
 check("subset: only escalated baseline rows", "x.COMPLEX_MODEL_USED = 1" in sql, True)
 check("subset: late clause inserted once, no doubled AND", ("AND AND" in sql, sql.count("x.RESULT_ENTITY_MODEL = 'gpt-4o'")), (False, 1))
