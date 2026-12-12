@@ -1,0 +1,13 @@
+-- update-evaluations-song-performers-ids-20261212.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-12 11:51:55 +0100
+--
++-------------------+-------------------------------------------------+------------------------------------------------------------------------------+-------------------------+
+| ID_T2S_EVALUATION | QUESTION                                        | ASSERTIONS_QUERY_RESULT                                                      | ASSERTIONS_RESULT_SHAPE |
++-------------------+-------------------------------------------------+------------------------------------------------------------------------------+-------------------------+
+|              3046 | Which films use a Queen song?                   | COUNT(*) &gt;= 20 AND ID_MOVIE IN (8872, 747)                                | NULL                    |
+|              3047 | Which films use a David Bowie song?             | COUNT(*) &gt;= 60 AND ID_MOVIE IN (13597, 9476, 16869)                       | NULL                    |
+|              3048 | Which Beatles songs are used in films?          | COUNT(*) &gt;= 10 AND SONG_ID_WIKIDATA IN ('Q931491', 'Q609104', 'Q1764806') | NULL                    |
+|              3049 | Which films play Le Freak over the end credits? | ID_MOVIE IN (382511, 31359, 665387)                                          | NULL                    |
+|              3050 | Who performs the songs used in Wayne's World?   | COUNT(*) &gt;= 5 AND SONG_ID_WIKIDATA IN ('Q5306477')                        | NULL                    |
+|              3051 | Which films did David Bowie act in?             | ID_MOVIE IN (13597, 1124)                                                    | NULL                    |
++-------------------+-------------------------------------------------+------------------------------------------------------------------------------+-------------------------+
