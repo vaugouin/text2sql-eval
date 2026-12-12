@@ -1,6 +1,6 @@
 # Text2SQL Evaluator
 
-**Version:** 2.24.71 (source of truth: [VERSION](VERSION))
+**Version:** 2.24.72 (source of truth: [VERSION](VERSION))
 **Last Updated:** 2026-12-10
 **Status:** Production Ready
 **Main file:** [text2sql-eval.py](text2sql-eval.py)
@@ -1169,6 +1169,7 @@ Phase 11 only selects questions where at least one assertion column is non-empty
 | 2.24.69 | 2026-12-12 | New `check-song-performer-evals-ground-truth.sql` (route 1): ground truth for the evaluations of the song performers and usages (TMDB-MOVIE-PREPROCESS-077, process 77), read from Wikidata P175 and the Wikipedia song rows before the process runs. No evaluator code change. |
 | 2.24.70 | 2026-12-12 | README repaired: 2.24.69 inserted its history row after every line of the file; restored from 2.24.68 with the row in its place. Result `check-song-performer-evals-ground-truth-20261212.txt`. |
 | 2.24.71 | 2026-12-12 | New `new-evaluations-song-performers-20261212.sql` (route 1): 6 questions EN and FR on song performers and usages (Queen, David Bowie, The Beatles, Le Freak over the end credits, the performers of Wayne's World, and a guard on Bowie's acting credits), written before the API learns process 77 of tmdb-movie-preprocess (TMDB-MOVIE-PREPROCESS-077). No evaluator code change. |
+| 2.24.72 | 2026-12-12 | `new-evaluations-song-performers-20261212.sql`: the category is taken from evaluation 2996 (its description was renamed after the batch of 2026-12-01, so the first run inserted nothing). |
 | 2.23.1 | 2026-11-24 | `compare-terra-1-1-20.py` moved to `archive/` (GPT-6-008 closed, superseded by `compare-arms.py`); its `ROOT` now points to the repo root, so it still runs as `archive/compare-terra-1-1-20.py`. |
 | 2.23.0 | 2026-11-24 | **TEXT2SQL-EVAL-013, `compare-arms.py`**: paired comparison of any two campaigns, with an exact McNemar test, a 95 % interval and a verdict (gain, loss, within noise), per language and pooled by question; scorable rate, normalised gain, per-category flips, cost and latency per arm. Generalises `archive/compare-terra-1-1-20.py`, whose discordant counts it reproduces on Terra against Sol 1.1.20 (EN raw +10, adjusted +1; FR raw +6, adjusted −1): within noise in both languages and pooled (p = 0.85 adjusted). See §9. |
 | 2.22.12 | 2026-11-23 | **Default vision model `gpt-6.2-sol`** (`--vision-identification-model`, `VISION_IDENTIFICATION_MODEL`), following the API's own default. Vision campaign on 1.1.20, 83 images per language: `gpt-6.2-sol` 53/83 EN and 53/83 FR, `gpt-6.2-astra` 53 and 51, `gpt-6-astra` 50 and 51, `claude-fable-5-2` 36 and 38; vision cost for both languages $2.28 against $9.13 and $11.82. Older image runs keep their own `VISION_MODEL` namespace. |
