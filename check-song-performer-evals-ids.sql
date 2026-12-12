@@ -1,0 +1,44 @@
+-- check-song-performer-evals-ids.sql, read only, route 1. 2026-12-12.
+-- Ids for the query-result assertions of evaluations 3046-3051 (song performers and usages):
+-- an assertion names TMDb movie ids or Wikidata song ids, never a text value.
+
+-- 1. Films that use a Beatles song (page text, performer written The Beatles), best rated first.
+SELECT m.ID_MOVIE, m.MOVIE_TITLE, m.RELEASE_YEAR, COUNT(*) AS SONGS, GROUP_CONCAT(DISTINCT ws.SONG_TITLE SEPARATOR ' | ') AS TITLES
+FROM T_WC_T2S_WIKIPEDIA_SONG ws JOIN T_WC_T2S_MOVIE m ON m.ID_MOVIE = ws.ID_MOVIE
+WHERE ws.PERFORMER IN ('The Beatles', 'Beatles')
+GROUP BY m.ID_MOVIE, m.MOVIE_TITLE, m.RELEASE_YEAR ORDER BY MAX(m.IMDB_RATING_WEIGHTED) DESC LIMIT 15;
+
+-- 2. Beatles song items (P175 = Q1299) whose title a page names with The Beatles as performer:
+--    the songs process 77 will match, so their Q-ids can be asserted.
+SELECT st.ID_WIKIDATA AS SONG_ID_WIKIDATA, i.LABEL_EN, COUNT(DISTINCT ws.ID_MOVIE) AS MOVIES
+FROM T_WC_WIKIDATA_STATEMENT st
+JOIN T_WC_WIKIDATA_ITEM_VALUE v ON v.ID_STATEMENT = st.ID_STATEMENT AND v.ID_ITEM = 'Q1299'
+JOIN T_WC_WIKIDATA_ITEM i ON i.ID_WIKIDATA = st.ID_WIKIDATA
+JOIN T_WC_T2S_WIKIPEDIA_SONG ws ON ws.SONG_TITLE = i.LABEL_EN AND ws.PERFORMER IN ('The Beatles', 'Beatles') AND ws.ID_MOVIE IS NOT NULL
+WHERE st.ID_PROPERTY = 'P175'
+GROUP BY st.ID_WIKIDATA, i.LABEL_EN ORDER BY MOVIES DESC LIMIT 20;
+
+-- 3. Films that play Le Freak over the end credits.
+SELECT m.ID_MOVIE, m.MOVIE_TITLE, m.RELEASE_YEAR, ws.PERFORMER, ws.LANG
+FROM T_WC_T2S_WIKIPEDIA_SONG ws JOIN T_WC_T2S_MOVIE m ON m.ID_MOVIE = ws.ID_MOVIE
+WHERE ws.SONG_TITLE = 'Le Freak' AND ws.USAGE_CODE = 'end_credits';
+
+-- 4. The songs of Wayne's World (8872) that have a song item, with the item's performer.
+SELECT ws.SONG_TITLE, ws.PERFORMER, i.ID_WIKIDATA AS SONG_ID_WIKIDATA, i.LABEL_EN,
+       (SELECT GROUP_CONCAT(COALESCE(p.LABEL_EN, pi.LABEL_EN) SEPARATOR ' & ')
+        FROM T_WC_WIKIDATA_STATEMENT st2 JOIN T_WC_WIKIDATA_ITEM_VALUE v2 ON v2.ID_STATEMENT = st2.ID_STATEMENT
+        LEFT JOIN T_WC_WIKIDATA_PERSON p ON p.ID_WIKIDATA = v2.ID_ITEM LEFT JOIN T_WC_WIKIDATA_ITEM pi ON pi.ID_WIKIDATA = v2.ID_ITEM
+        WHERE st2.ID_WIKIDATA = i.ID_WIKIDATA AND st2.ID_PROPERTY = 'P175') AS ITEM_PERFORMERS
+FROM T_WC_T2S_WIKIPEDIA_SONG ws
+LEFT JOIN T_WC_WIKIDATA_ITEM i ON i.LABEL_EN = ws.SONG_TITLE
+  AND EXISTS (SELECT 1 FROM T_WC_WIKIDATA_STATEMENT st JOIN T_WC_WIKIDATA_ITEM_VALUE v ON v.ID_STATEMENT = st.ID_STATEMENT
+              WHERE st.ID_WIKIDATA = i.ID_WIKIDATA AND st.ID_PROPERTY = 'P175')
+WHERE ws.ID_MOVIE = 8872;
+
+-- 5. Films that use a Queen song and a David Bowie song (items or page text), ids for 3046 and 3047.
+SELECT 'Queen' AS PERFORMER, m.ID_MOVIE, m.MOVIE_TITLE FROM T_WC_T2S_WIKIPEDIA_SONG ws JOIN T_WC_T2S_MOVIE m ON m.ID_MOVIE = ws.ID_MOVIE
+WHERE ws.PERFORMER = 'Queen' AND m.ID_MOVIE IN (8872, 747, 9476, 8009, 1371)
+UNION ALL
+SELECT 'David Bowie', m.ID_MOVIE, m.MOVIE_TITLE FROM T_WC_T2S_WIKIPEDIA_SONG ws JOIN T_WC_T2S_MOVIE m ON m.ID_MOVIE = ws.ID_MOVIE
+WHERE ws.PERFORMER = 'David Bowie'
+GROUP BY m.ID_MOVIE, m.MOVIE_TITLE ORDER BY 1, 2 LIMIT 40;
