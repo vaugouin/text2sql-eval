@@ -1,7 +1,7 @@
 # Text2SQL Evaluator
 
-**Version:** 2.24.78 (source of truth: [VERSION](VERSION))
-**Last Updated:** 2026-12-10
+**Version:** 2.24.82 (source of truth: [VERSION](VERSION))
+**Last Updated:** 2026-12-12
 **Status:** Production Ready
 **Main file:** [text2sql-eval.py](text2sql-eval.py)
 
@@ -1179,6 +1179,7 @@ Phase 11 only selects questions where at least one assertion column is non-empty
 | 2.24.79 | 2026-12-12 | New `check-character-evals-ground-truth-20261212.sql` (route 1, read only): the T2S movies, series and persons Wikidata ties to the characters the next lot will name (the Joker, Q, Sherlock Holmes, Batman, Dracula, Maigret, Darth Vader, Napoleon, Moneypenny), with the TMDb spelling of each credit and the homonym films a bare-name comparison returns today. TMDB-MOVIE-PREPROCESS-079. No evaluator code change. |
 | 2.24.80 | 2026-12-12 | Result `check-character-evals-ground-truth-20261212-20261212.txt`. New `new-evaluations-characters-20261212.sql` (route 1): 11 questions EN and FR on characters as an entity (the Joker and its homonyms, Q in the Bond films under "Major Boothroyd", every Sherlock Holmes in films and series, Batman credited "Bruce Wayne / Batman", Count Dracula, Maigret, Darth Vader and "Dark Vador", Napoleon, Miss Moneypenny), categories 15 and 32, written before the character entity exists (TMDB-MOVIE-PREPROCESS-079). No evaluator code change. |
 | 2.24.81 | 2026-12-12 | Result `new-evaluations-characters-20261212-20261212.txt`: evaluations 3052 to 3062, every asserted id present with an image. Baseline on the live API 1.1.21 (22 questions through `verify_api.py`, 100 rows per page, cache write off): 0 pass of 22, each for the expected reason (homonyms of the Joker returned, "Major Boothroyd" and "Bruce Wayne / Batman" credits missed, "Dark Vador" and "comte Dracula" return nothing). |
+| 2.24.82 | 2026-12-12 | New `check-screenplay-campaign-20261212.sql` (route 1, read only): before the campaign on the screenplay questions on API 1.1.21 (evaluations 3035 to 3045, and 3001 to 3011 as regression), the eligibility of each evaluation, the live executions per namespace (the evaluator skips a question that already holds one), the soft-deleted rows and the cache rows of these questions. No evaluator code change. |
 | 2.23.1 | 2026-11-24 | `compare-terra-1-1-20.py` moved to `archive/` (GPT-6-008 closed, superseded by `compare-arms.py`); its `ROOT` now points to the repo root, so it still runs as `archive/compare-terra-1-1-20.py`. |
 | 2.23.0 | 2026-11-24 | **TEXT2SQL-EVAL-013, `compare-arms.py`**: paired comparison of any two campaigns, with an exact McNemar test, a 95 % interval and a verdict (gain, loss, within noise), per language and pooled by question; scorable rate, normalised gain, per-category flips, cost and latency per arm. Generalises `archive/compare-terra-1-1-20.py`, whose discordant counts it reproduces on Terra against Sol 1.1.20 (EN raw +10, adjusted +1; FR raw +6, adjusted −1): within noise in both languages and pooled (p = 0.85 adjusted). See §9. |
 | 2.22.12 | 2026-11-23 | **Default vision model `gpt-6.2-sol`** (`--vision-identification-model`, `VISION_IDENTIFICATION_MODEL`), following the API's own default. Vision campaign on 1.1.20, 83 images per language: `gpt-6.2-sol` 53/83 EN and 53/83 FR, `gpt-6.2-astra` 53 and 51, `gpt-6-astra` 50 and 51, `claude-fable-5-2` 36 and 38; vision cost for both languages $2.28 against $9.13 and $11.82. Older image runs keep their own `VISION_MODEL` namespace. |
