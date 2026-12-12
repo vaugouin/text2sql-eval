@@ -1,6 +1,6 @@
 # Text2SQL Evaluator
 
-**Version:** 2.24.74 (source of truth: [VERSION](VERSION))
+**Version:** 2.24.75 (source of truth: [VERSION](VERSION))
 **Last Updated:** 2026-12-10
 **Status:** Production Ready
 **Main file:** [text2sql-eval.py](text2sql-eval.py)
@@ -1172,6 +1172,7 @@ Phase 11 only selects questions where at least one assertion column is non-empty
 | 2.24.72 | 2026-12-12 | `new-evaluations-song-performers-20261212.sql`: the category is taken from evaluation 2996 (its description was renamed after the batch of 2026-12-01, so the first run inserted nothing). |
 | 2.24.73 | 2026-12-12 | Result `new-evaluations-song-performers-20261212-20261212.txt`: evaluations 3046 to 3051 in category 74. The API change is fastapi-text2sql PR #53, to serve once process 77 of tmdb-movie-preprocess has run. |
 | 2.24.74 | 2026-12-12 | New `check-song-performer-evals-ids.sql` (route 1): the TMDb movie ids and Wikidata song ids for the query-result assertions of 3046-3051 (an assertion names ids, never a text value). |
+| 2.24.75 | 2026-12-12 | Result `check-song-performer-evals-ids-20261212.txt`. New `update-evaluations-song-performers-ids-20261212.sql` (route 1): the query-result assertions of 3047-3050 name TMDb movie ids or Wikidata song ids instead of counts (rule of Philippe: an assertion tests an id, never a text value); 3047 becomes a list question. |
 | 2.23.1 | 2026-11-24 | `compare-terra-1-1-20.py` moved to `archive/` (GPT-6-008 closed, superseded by `compare-arms.py`); its `ROOT` now points to the repo root, so it still runs as `archive/compare-terra-1-1-20.py`. |
 | 2.23.0 | 2026-11-24 | **TEXT2SQL-EVAL-013, `compare-arms.py`**: paired comparison of any two campaigns, with an exact McNemar test, a 95 % interval and a verdict (gain, loss, within noise), per language and pooled by question; scorable rate, normalised gain, per-category flips, cost and latency per arm. Generalises `archive/compare-terra-1-1-20.py`, whose discordant counts it reproduces on Terra against Sol 1.1.20 (EN raw +10, adjusted +1; FR raw +6, adjusted −1): within noise in both languages and pooled (p = 0.85 adjusted). See §9. |
 | 2.22.12 | 2026-11-23 | **Default vision model `gpt-6.2-sol`** (`--vision-identification-model`, `VISION_IDENTIFICATION_MODEL`), following the API's own default. Vision campaign on 1.1.20, 83 images per language: `gpt-6.2-sol` 53/83 EN and 53/83 FR, `gpt-6.2-astra` 53 and 51, `gpt-6-astra` 50 and 51, `claude-fable-5-2` 36 and 38; vision cost for both languages $2.28 against $9.13 and $11.82. Older image runs keep their own `VISION_MODEL` namespace. |

@@ -1,0 +1,108 @@
+-- check-song-performer-evals-ids.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-12 11:51:12 +0100
+--
++----------+-----------------------------------+--------------+-------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| ID_MOVIE | MOVIE_TITLE                       | RELEASE_YEAR | SONGS | TITLES                                                                                                                                                                                                                                                                                                                                                                                                                                |
++----------+-----------------------------------+--------------+-------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|   687163 | Project Hail Mary                 |         2026 |     1 | Two of Us                                                                                                                                                                                                                                                                                                                                                                                                                             |
+|   515001 | Jojo Rabbit                       |         2019 |     1 | Komm, gib mir deine Hand                                                                                                                                                                                                                                                                                                                                                                                                              |
+|    37799 | The Social Network                |         2010 |     1 | Baby, You're a Rich Man                                                                                                                                                                                                                                                                                                                                                                                                               |
+|     9377 | Ferris Bueller's Day Off          |         1986 |     1 | Twist and Shout                                                                                                                                                                                                                                                                                                                                                                                                                       |
+|      824 | Moulin Rouge!                     |         2001 |     1 | All You Need Is Love                                                                                                                                                                                                                                                                                                                                                                                                                  |
+|    13446 | Withnail & I                      |         1987 |     1 | While My Guitar Gently Weeps                                                                                                                                                                                                                                                                                                                                                                                                          |
+|      704 | A Hard Day's Night                |         1964 |    12 | A Hard Day's Night | All My Loving | And I Love Her | Can't Buy Me Love | Don't Bother Me | I Should Have Known Better | I Wanna Be Your Man | I'll Cry Instead | I'm Happy Just to Dance with You | If I Fell | She Loves You | Tell Me Why                                                                                                                                                                                          |
+|    12105 | Yellow Submarine                  |         1968 |    15 | A Day in the Life | All Together Now | All You Need Is Love | Baby, You're a Rich Man | Eleanor Rigby | Hey Bulldog | It's All Too Much | Love You To | Lucy in the Sky with Diamonds | Nowhere Man | Only a Northern Song | Sgt. Pepper's Lonely Hearts Club Band | Think for Yourself | When I'm Sixty-Four | Yellow Submarine                                                                                                      |
+|    20556 | Let It Be                         |         1970 |    25 | Across the Universe | Bésame Mucho | Dig a Pony | Dig It | Don't Let Me Down | For You Blue | Get Back | I Me Mine | I've Got a Feeling | Jazz Piano Song | Just Fun | Kansas City | Lawdy Miss Clawdy | Let It Be | Maxwell's Silver Hammer | Miss Ann | Octopus's Garden | Oh! Darling | One After 909 | Rip It Up | Shake, Rattle and Roll | Suzy Parker | The Long and Winding Road | Two of Us | You've Really Got a Hold on Me  |
+|   972545 | Good Night Oppy                   |         2022 |     1 | Here Comes the Sun                                                                                                                                                                                                                                                                                                                                                                                                                    |
+|    31657 | Coming Home                       |         1978 |     2 | Hey Jude | Strawberry Fields Forever                                                                                                                                                                                                                                                                                                                                                                                                  |
+|   661374 | Glass Onion: A Knives Out Mystery |         2022 |     1 | Glass Onion                                                                                                                                                                                                                                                                                                                                                                                                                           |
+|   554779 | Swing Kids                        |         2018 |     1 | Free as a Bird                                                                                                                                                                                                                                                                                                                                                                                                                        |
+|    14831 | Help!                             |         1965 |    14 | A Hard Day's Night | Another Girl | Can't Buy Me Love | From Me to You | Help! | I Need You | I Should Have Known Better | Please Please Me | She's a Woman | The Night Before | Ticket to Ride | You Can't Do That | You're Going to Lose That Girl | You've Got to Hide Your Love Away                                                                                                                                              |
+|  1371146 | Beatles '64                       |         2024 |    11 | Baby It's You | From Me to You | I Saw Her Standing There | I Want to Hold Your Hand | It Won't Be Long | Please Please Me | She Loves You | This Boy | Till There Was You | Twist and Shout | You Really Got a Hold on Me                                                                                                                                                                                                            |
++----------+-----------------------------------+--------------+-------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
++------------------+---------------------------------------+--------+
+| SONG_ID_WIKIDATA | LABEL_EN                              | MOVIES |
++------------------+---------------------------------------+--------+
+| Q931491          | She Loves You                         |      4 |
+| Q181826          | Please Please Me                      |      3 |
+| Q786778          | Twist and Shout                       |      3 |
+| Q736799          | Please Please Me                      |      3 |
+| Q1764806         | From Me to You                        |      3 |
+| Q609104          | I Want to Hold Your Hand              |      3 |
+| Q937141          | Two of Us                             |      2 |
+| Q864783          | Can't Buy Me Love                     |      2 |
+| Q1786521         | A Hard Day's Night                    |      2 |
+| Q1754375         | All My Loving                         |      2 |
+| Q169226          | Sgt. Pepper's Lonely Hearts Club Band |      2 |
+| Q1326986         | Sgt. Pepper's Lonely Hearts Club Band |      2 |
+| Q60674542        | Lucy in the Sky with Diamonds         |      2 |
+| Q2445861         | I'm Looking Through You               |      2 |
+| Q241554          | Baby, You're a Rich Man               |      2 |
+| Q610889          | I Should Have Known Better            |      2 |
+| Q1623037         | I Saw Her Standing There              |      2 |
+| Q60675492        | Sgt. Pepper's Lonely Hearts Club Band |      2 |
+| Q60674411        | Sgt. Pepper's Lonely Hearts Club Band |      2 |
+| Q60559783        | A Hard Day's Night                    |      2 |
++------------------+---------------------------------------+--------+
++----------+-----------------------+--------------+-----------+------+
+| ID_MOVIE | MOVIE_TITLE           | RELEASE_YEAR | PERFORMER | LANG |
++----------+-----------------------+--------------+-----------+------+
+|   382511 | Penny Pincher!        |         2016 | Chic      | fr   |
+|    31359 | Would I Lie to You? 2 |         2001 | Chic      | fr   |
+|   665387 | French Tech           |         2021 | Chic      | fr   |
++----------+-----------------------+--------------+-----------+------+
++----------------------+--------------+------------------+--------------------+-----------------------------------------------------------------------------+
+| SONG_TITLE           | PERFORMER    | SONG_ID_WIKIDATA | LABEL_EN           | ITEM_PERFORMERS                                                             |
++----------------------+--------------+------------------+--------------------+-----------------------------------------------------------------------------+
+| Bohemian Rhapsody    | Queen        | Q187745          | Bohemian Rhapsody  | Queen & Queen                                                               |
+| Bohemian Rhapsody    | Queen        | Q64431898        | Bohemian Rhapsody  | Queen                                                                       |
+| Dream Weaver         | Gary Wright  | Q5306477         | Dream Weaver       | Gary Wright                                                                 |
+| The Ballroom Blitz   | Tia Carrere  | Q4346021         | The Ballroom Blitz | The Sweet                                                                   |
+| Feed My Frankenstein | Alice Cooper | NULL             | NULL               | NULL                                                                        |
+| Stairway to Heaven   | NULL         | Q192023          | Stairway to Heaven | Dolly Parton & Led Zeppelin & Pat Boone & Dolly Parton & Rodrigo y Gabriela |
+| Stairway to Heaven   | NULL         | Q107430343       | Stairway to Heaven | Dolly Parton                                                                |
++----------------------+--------------+------------------+--------------------+-----------------------------------------------------------------------------+
++-------------+----------+----------------------------------------+
+| PERFORMER   | ID_MOVIE | MOVIE_TITLE                            |
++-------------+----------+----------------------------------------+
+| David Bowie |       77 | Memento                                |
+| David Bowie |      145 | Breaking the Waves                     |
+| David Bowie |      549 | Basquiat                               |
+| David Bowie |      786 | Almost Famous                          |
+| David Bowie |      807 | Se7en                                  |
+| David Bowie |      824 | Moulin Rouge!                          |
+| David Bowie |     1282 | Dogtown and Z-Boys                     |
+| David Bowie |     1584 | The School of Rock                     |
+| David Bowie |     1830 | Lord of War                            |
+| David Bowie |     1951 | Manderlay                              |
+| David Bowie |     2767 | The Lovers on the Bridge               |
+| David Bowie |     5145 | The Business                           |
+| David Bowie |     5708 | Control                                |
+| David Bowie |     6217 | Cat People                             |
+| David Bowie |     6538 | Charlie Wilson's War                   |
+| David Bowie |     9471 | Charlie's Angels: Full Throttle        |
+| David Bowie |     9476 | A Knight's Tale                        |
+| David Bowie |     9781 | Detroit Rock City                      |
+| David Bowie |    10139 | Milk                                   |
+| David Bowie |    10428 | Hackers                                |
+| David Bowie |    10472 | Down to You                            |
+| David Bowie |    10802 | Showgirls                              |
+| David Bowie |    10857 | When the Wind Blows                    |
+| David Bowie |    11003 | The Wedding Singer                     |
+| David Bowie |    11025 | New York Minute                        |
+| David Bowie |    11421 | C.R.A.Z.Y.                             |
+| David Bowie |    11845 | Intimacy                               |
+| David Bowie |    12169 | The First Day of the Rest of Your Life |
+| David Bowie |    12170 | School's Out                           |
+| David Bowie |    13597 | Labyrinth                              |
+| David Bowie |    13793 | Flashbacks of a Fool                   |
+| David Bowie |    14239 | Cool World                             |
+| David Bowie |    15144 | Sixteen Candles                        |
+| David Bowie |    16367 | Kinky Boots                            |
+| David Bowie |    16614 | Adventureland                          |
+| David Bowie |    16869 | Inglourious Basterds                   |
+| David Bowie |    17137 | What We Do Is Secret                   |
+| David Bowie |    19874 | What Goes Up                           |
+| David Bowie |    20623 | Page 3                                 |
+| David Bowie |    22256 | Without Limits                         |
++-------------+----------+----------------------------------------+
