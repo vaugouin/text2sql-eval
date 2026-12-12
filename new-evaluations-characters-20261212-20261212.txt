@@ -1,0 +1,87 @@
+-- new-evaluations-characters-20261212.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-12 16:48:29 +0100
+--
++----------------------------+------------------------------------+
+| ID_T2S_EVALUATION_CATEGORY | DESCRIPTION                        |
++----------------------------+------------------------------------+
+|                         15 | Movies - Characters                |
+|                         32 | People - Who played the character? |
++----------------------------+------------------------------------+
++-------------------+----------------------------+----------------------------------------------+------------------------------------------------------+-----------------------------------------------------------------------------------+
+| ID_T2S_EVALUATION | ID_T2S_EVALUATION_CATEGORY | QUESTION                                     | QUESTION_FR                                          | ASSERTIONS_QUERY_RESULT                                                           |
++-------------------+----------------------------+----------------------------------------------+------------------------------------------------------+-----------------------------------------------------------------------------------+
+|              3052 |                         15 | Films with the Joker                         | Films avec le Joker                                  | ID_MOVIE IN (155, 268, 475557, 297761) AND ID_MOVIE NOT IN (10753, 9702, 379149)  |
+|              3053 |                         32 | Which actors have played the Joker?          | Quels acteurs ont joué le Joker ?                    | ID_PERSON IN (1810, 514, 73421, 7499, 4355) AND ID_PERSON NOT IN (83629, 84221)   |
+|              3054 |                         15 | Bond films where Q appears                   | Les films de James Bond où Q apparaît                | ID_MOVIE IN (646, 657, 658, 36669, 37724) AND ID_MOVIE NOT IN (253, 36557, 10764) |
+|              3055 |                         32 | Who played Q in the James Bond films?        | Qui a joué Q dans les films de James Bond ?          | ID_PERSON IN (9906, 8930, 17064, 9879)                                            |
+|              3056 |                         32 | List every actor who played Sherlock Holmes  | Liste tous les acteurs qui ont joué Sherlock Holmes  | ID_PERSON IN (3223, 71580, 140914, 8727, 10222)                                   |
+|              3057 |                         32 | Who played Batman in the movies?             | Qui a joué Batman au cinéma ?                        | ID_PERSON IN (3894, 2232, 880, 11288, 1461, 5576)                                 |
+|              3058 |                         32 | Which actors have played Count Dracula?      | Quels acteurs ont joué le comte Dracula ?            | ID_PERSON IN (1547, 113, 64, 114019, 12206)                                       |
+|              3059 |                         32 | Which actors have played Maigret?            | Quels acteurs ont joué Maigret ?                     | ID_PERSON IN (11544, 32364, 10730, 16927, 10921)                                  |
+|              3060 |                         32 | Which actors have played Darth Vader?        | Quels acteurs ont joué Dark Vador ?                  | ID_PERSON IN (24342, 15152, 17244)                                                |
+|              3061 |                         15 | Films with Napoleon as a character           | Films avec Napoléon comme personnage                 | ID_MOVIE IN (753342, 18360, 11362, 1648, 36819)                                   |
+|              3062 |                         32 | Which actresses have played Miss Moneypenny? | Quelles actrices ont joué Miss Moneypenny ?          | ID_PERSON IN (9878, 10675, 10699, 2038)                                           |
++-------------------+----------------------------+----------------------------------------------+------------------------------------------------------+-----------------------------------------------------------------------------------+
++--------+--------+------------------------------------------------+-------------+---------+
+| KIND   | ID     | NAME                                           | YEAR_OR_POP | HAS_IMG |
++--------+--------+------------------------------------------------+-------------+---------+
+| movie  |    155 | The Dark Knight                                |      2008.0 |       1 |
+| movie  |    253 | Live and Let Die                               |      1973.0 |       1 |
+| movie  |    268 | Batman                                         |      1989.0 |       1 |
+| movie  |    646 | Dr. No                                         |      1962.0 |       1 |
+| movie  |    657 | From Russia with Love                          |      1963.0 |       1 |
+| movie  |    658 | Goldfinger                                     |      1964.0 |       1 |
+| movie  |   1648 | Bill & Ted's Excellent Adventure               |      1989.0 |       1 |
+| movie  |   9702 | Bound by Honor                                 |      1993.0 |       1 |
+| movie  |  10753 | Police Story 2                                 |      1988.0 |       1 |
+| movie  |  10764 | Quantum of Solace                              |      2008.0 |       1 |
+| movie  |  11362 | The Count of Monte Cristo                      |      2002.0 |       1 |
+| movie  |  18360 | Night at the Museum: Battle of the Smithsonian |      2009.0 |       1 |
+| movie  |  36557 | Casino Royale                                  |      2006.0 |       1 |
+| movie  |  36669 | Die Another Day                                |      2002.0 |       1 |
+| movie  |  36819 | Time Bandits                                   |      1981.0 |       1 |
+| movie  |  37724 | Skyfall                                        |      2012.0 |       1 |
+| movie  | 297761 | Suicide Squad                                  |      2016.0 |       1 |
+| movie  | 379149 | The Foreigner                                  |      2017.0 |       1 |
+| movie  | 475557 | Joker                                          |      2019.0 |       1 |
+| movie  | 753342 | Napoleon                                       |      2023.0 |       1 |
+| person |     64 | Gary Oldman                                    |         5.4 |       1 |
+| person |    113 | Christopher Lee                                |         3.2 |       1 |
+| person |    514 | Jack Nicholson                                 |         3.2 |       1 |
+| person |    880 | Ben Affleck                                    |         5.3 |       1 |
+| person |   1461 | George Clooney                                 |         3.8 |       1 |
+| person |   1547 | Bela Lugosi                                    |         1.6 |       1 |
+| person |   1810 | Heath Ledger                                   |         3.9 |       1 |
+| person |   2038 | Naomie Harris                                  |         3.3 |       1 |
+| person |   2232 | Michael Keaton                                 |         3.4 |       1 |
+| person |   3223 | Robert Downey Jr.                              |        12.7 |       1 |
+| person |   3894 | Christian Bale                                 |         5.8 |       1 |
+| person |   4355 | Cesar Romero                                   |         1.0 |       1 |
+| person |   5576 | Val Kilmer                                     |         2.7 |       1 |
+| person |   7499 | Jared Leto                                     |         3.1 |       1 |
+| person |   8727 | Basil Rathbone                                 |         1.0 |       1 |
+| person |   8930 | John Cleese                                    |         2.5 |       1 |
+| person |   9878 | Lois Maxwell                                   |         0.9 |       1 |
+| person |   9879 | Peter Burton                                   |         0.4 |       1 |
+| person |   9906 | Desmond Llewelyn                               |         1.1 |       1 |
+| person |  10222 | Roger Moore                                    |         1.9 |       1 |
+| person |  10675 | Caroline Bliss                                 |         0.5 |       1 |
+| person |  10699 | Samantha Bond                                  |         1.5 |       1 |
+| person |  10730 | Rowan Atkinson                                 |         4.1 |       1 |
+| person |  10921 | Charles Laughton                               |         3.4 |       1 |
+| person |  11288 | Robert Pattinson                               |        14.8 |       1 |
+| person |  11544 | Jean Gabin                                     |         1.5 |       1 |
+| person |  12206 | Richard Roxburgh                               |         1.3 |       1 |
+| person |  15152 | James Earl Jones                               |         1.9 |       1 |
+| person |  16927 | Gérard Depardieu                               |         2.2 |       1 |
+| person |  17064 | Ben Whishaw                                    |         4.9 |       1 |
+| person |  17244 | Hayden Christensen                             |         3.1 |       1 |
+| person |  24342 | David Prowse                                   |         0.8 |       1 |
+| person |  32364 | Bruno Cremer                                   |         2.6 |       1 |
+| person |  71580 | Benedict Cumberbatch                           |         5.9 |       1 |
+| person |  73421 | Joaquin Phoenix                                |         3.4 |       1 |
+| person |  83629 | Tai Bo                                         |         1.3 |       1 |
+| person |  84221 | Charlie Bewley                                 |         0.3 |       1 |
+| person | 114019 | Luke Evans                                     |         3.1 |       1 |
+| person | 140914 | Jeremy Brett                                   |         1.0 |       1 |
++--------+--------+------------------------------------------------+-------------+---------+
