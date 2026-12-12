@@ -1,0 +1,26 @@
+-- new-evaluations-song-performers-20261212.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-12 11:48:08 +0100
+--
++----------+-----------------------------------------+
+| CATEGORY | DESCRIPTION                             |
++----------+-----------------------------------------+
+|       74 | Movies - Influences, versions and songs |
++----------+-----------------------------------------+
++-------------------+-------------------------------------------------+------------------------------------------------------------------------------------------+-----------------------------------------------+
+| ID_T2S_EVALUATION | QUESTION                                        | ASSERTIONS_SQL_QUERY                                                                     | ASSERTIONS_QUERY_RESULT                       |
++-------------------+-------------------------------------------------+------------------------------------------------------------------------------------------+-----------------------------------------------+
+|              3046 | Which films use a Queen song?                   | (?is)(?=.*\b(T_WC_T2S_SONG_PERFORMER|PERFORMER_NAME)\b)(?=.*\bT_WC_T2S_WIKIPEDIA_SONG\b) | COUNT(*) &gt;= 20 AND ID_MOVIE IN (8872, 747) |
+|              3047 | How many films use a David Bowie song?          | (?is)(?=.*\b(T_WC_T2S_SONG_PERFORMER|PERFORMER_NAME)\b)(?=.*\bT_WC_T2S_WIKIPEDIA_SONG\b) | COUNT(*) == 1 AND CELL(0, 0) &gt;= 60         |
+|              3048 | Which Beatles songs are used in films?          | (?is)(?=.*\b(T_WC_T2S_SONG_PERFORMER|PERFORMER_NAME)\b)(?=.*\bT_WC_T2S_WIKIPEDIA_SONG\b) | COUNT(*) &gt;= 10                             |
+|              3049 | Which films play Le Freak over the end credits? | (?is)(?=.*\bUSAGE_CODE\b)(?=.*end_credits)                                               | COUNT(*) &gt;= 2                              |
+|              3050 | Who performs the songs used in Wayne's World?   | (?is)(?=.*\bPERFORMER(_NAME)?\b)(?=.*\bT_WC_T2S_MOVIE_SONG\b)                            | COUNT(*) &gt;= 5                              |
+|              3051 | Which films did David Bowie act in?             | (?is)(?!.*\bT_WC_T2S_(MOVIE_|SERIE_|WIKIPEDIA_)?SONG(_PERFORMER)?\b)                     | ID_MOVIE IN (13597, 1124)                     |
++-------------------+-------------------------------------------------+------------------------------------------------------------------------------------------+-----------------------------------------------+
++----------+-------------------+--------------+
+| ID_MOVIE | MOVIE_TITLE       | RELEASE_YEAR |
++----------+-------------------+--------------+
+|      747 | Shaun of the Dead |         2004 |
+|     1124 | The Prestige      |         2006 |
+|     8872 | Wayne's World     |         1992 |
+|    13597 | Labyrinth         |         1986 |
++----------+-------------------+--------------+
