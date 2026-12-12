@@ -1,0 +1,47 @@
+-- check-song-performer-evals-after-077.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-12 12:02:26 +0100
+--
++----------------+----------+-------+
+| PERFORMER_NAME | ID_MOVIE | LINKS |
++----------------+----------+-------+
+| David Bowie    |     9476 |     1 |
+| Queen          |      747 |     2 |
+| Queen          |     8872 |     1 |
++----------------+----------+-------+
++-------------+--------+
+| NAME        | MOVIES |
++-------------+--------+
+| David Bowie |    116 |
+| Queen       |     63 |
+| The Beatles |    143 |
++-------------+--------+
++-------------+--------------------------+-----------+---------+-------------+----------------------------+
+| ID_WIKIDATA | TITLE                    | SONG_KIND | DELETED | MOVIE_COUNT | PERFORMERS                 |
++-------------+--------------------------+-----------+---------+-------------+----------------------------+
+| Q1764806    | From Me to You           | work      |       0 |           3 | The Beatles                |
+| Q5306477    | Dream Weaver             | single    |       0 |           5 | Gary Wright                |
+| Q609104     | I Want to Hold Your Hand | work      |       0 |           7 | The Beatles & The Supremes |
+| Q931491     | She Loves You            | work      |       0 |           6 | The Beatles                |
++-------------+--------------------------+-----------+---------+-------------+----------------------------+
++------+-------------+----------------------+----------------+------------------+----------------+
+| SIDE | ID_WIKIDATA | TITLE                | SOURCE         | USAGE_CODE       | PAGE_PERFORMER |
++------+-------------+----------------------+----------------+------------------+----------------+
+| link | Q192023     | Stairway to Heaven   | wikipedia_link | NULL             | NULL           |
+| link | Q187745     | Bohemian Rhapsody    | wikipedia_link | featured         | Queen          |
+| link | Q5306477    | Dream Weaver         | llm            | featured         | Gary Wright    |
+| page | Q187745     | Bohemian Rhapsody    | NULL           | featured         | Queen          |
+| page | Q5306477    | Dream Weaver         | NULL           | featured         | Gary Wright    |
+| page | NULL        | The Ballroom Blitz   | NULL           | soundtrack_album | Tia Carrere    |
+| page | NULL        | Feed My Frankenstein | NULL           | featured         | Alice Cooper   |
+| page | NULL        | Stairway to Heaven   | NULL           | featured         | NULL           |
++------+-------------+----------------------+----------------+------------------+----------------+
++------+----------+
+| SIDE | ID_MOVIE |
++------+----------+
+| link |   665387 |
+| link |   382511 |
+| link |    31359 |
+| page |   382511 |
+| page |    31359 |
+| page |   665387 |
++------+----------+
