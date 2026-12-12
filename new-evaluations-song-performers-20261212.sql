@@ -7,8 +7,7 @@
 --   and, as now, PERFORMER and USAGE_CODE of T_WC_T2S_WIKIPEDIA_SONG for the rows not matched.
 --
 -- WHAT THIS FILE DOES
--- Adds 6 questions with their French twins to the category "Movies - Influence, Versions and Songs
--- Queries" (the songs of 2996-3000), all IS_EVAL = 1, IS_SAMPLE = 1, IS_SHOWCASE = 0.
+-- Adds 6 questions with their French twins to the category of the songs of 2996-3000 (74), all IS_EVAL = 1, IS_SAMPLE = 1, IS_SHOWCASE = 0.
 --
 -- GROUND TRUTH (check-song-performer-evals-ground-truth-20261212.txt, before the process ran, so floors):
 -- * Queen and The Beatles are T2S groups (308, 202), David Bowie a T2S person (7487): the extraction
@@ -30,9 +29,10 @@
 -- Expected: 6 rows on the first run, 0 on a rerun (NOT EXISTS guards).
 
 SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;
-SET @cat := (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY
-             WHERE DESCRIPTION = 'Movies - Influence, Versions and Songs Queries' AND COALESCE(DELETED, 0) = 0 LIMIT 1);
-SELECT @cat AS CATEGORY;
+-- The category of 2996 (Which films use the song Space Oddity?): its description was renamed after the
+-- batch of 2026-12-01, so it is found through that evaluation rather than by name.
+SET @cat := (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION WHERE ID_T2S_EVALUATION = 2996);
+SELECT @cat AS CATEGORY, (SELECT DESCRIPTION FROM T_WC_T2S_EVALUATION_CATEGORY WHERE ID_T2S_EVALUATION_CATEGORY = @cat) AS DESCRIPTION;
 
 -- 01. films that use a band's songs
 INSERT INTO T_WC_T2S_EVALUATION
