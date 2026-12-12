@@ -1,0 +1,133 @@
+-- check-song-performer-evals-ground-truth.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-12 11:45:01 +0100
+--
++--------+---------+-------------+--------------------+
+| KIND   | ID      | ID_WIKIDATA | NAME               |
++--------+---------+-------------+--------------------+
+| group  |    3068 | Q18233      | ABBA               |
+| group  |     513 | Q2306       | Pink Floyd         |
+| group  |     308 | Q15862      | Queen              |
+| group  |     202 | Q1299       | The Beatles        |
+| group  |      64 | Q11036      | The Rolling Stones |
+| person |    7487 | Q5383       | David Bowie        |
+| person | 1091908 | Q1631       | Édith Piaf         |
+| person |   21457 | Q303        | Elvis Presley      |
+| person |    4347 | Q40912      | Frank Sinatra      |
+| person |   84527 | Q15869      | Freddie Mercury    |
+| person |  110001 | Q144622     | Phil Collins       |
+| person | 1375316 | Q7181796    | Phil Collins       |
+| person |   34263 | Q1698       | Serge Gainsbourg   |
++--------+---------+-------------+--------------------+
++--------------------+-------+--------+
+| PERFORMER          | SONGS | MOVIES |
++--------------------+-------+--------+
+| Phil Collins       |    13 |     16 |
+| Frank Sinatra      |    15 |     15 |
+| David Bowie        |     7 |     14 |
+| Queen              |     9 |     12 |
+| ABBA               |     4 |      9 |
+| Elvis Presley      |     6 |      6 |
+| The Rolling Stones |     7 |      3 |
+| The Beatles        |     3 |      0 |
+| Pink Floyd         |     2 |      0 |
++--------------------+-------+--------+
++--------------------+--------+-------+
+| PERFORMER          | MOVIES | ROWS_ |
++--------------------+--------+-------+
+| David Bowie        |     75 |   100 |
+| Elvis Presley      |     58 |   151 |
+| The Rolling Stones |     41 |    68 |
+| Queen              |     30 |    42 |
+| The Beatles        |     28 |   121 |
+| Phil Collins       |     17 |    26 |
+| ABBA               |      9 |    30 |
++--------------------+--------+-------+
++----------+--------------------------+--------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------+
+| ID_MOVIE | MOVIE_TITLE              | RELEASE_YEAR | SONGS                                                                                                                                                                                               | RATING             |
++----------+--------------------------+--------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------+
+|      747 | Shaun of the Dead        |         2004 | Don't Stop Me Now                                                                                                                                                                                   |  7.774076438525685 |
+|   234200 | Pride                    |         2014 | I Want to Break Free                                                                                                                                                                                |  7.600458485030342 |
+|      824 | Moulin Rouge!            |         2001 | The Show Must Go On                                                                                                                                                                                 |  7.467298802157164 |
+|   377273 | Aquarius                 |         2016 | Another One Bites the Dust | Fat Bottomed Girls                                                                                                                                                     |  7.191877689311727 |
+|   180863 | T2 Trainspotting         |         2017 | Radio Ga Ga                                                                                                                                                                                         |  7.083331053901087 |
+|    19352 | We Will Rock You         |         1982 | Another One Bites the Dust                                                                                                                                                                          | 7.0472049074651695 |
+|    25630 | Kurt Cobain: About a Son |         2007 | It's Late                                                                                                                                                                                           |  7.005537812766264 |
+|     9476 | A Knight's Tale          |         2001 | We Will Rock You                                                                                                                                                                                    |  6.997329508479527 |
+|     8872 | Wayne's World            |         1992 | Bohemian Rhapsody                                                                                                                                                                                   |  6.996808838489613 |
+|     8009 | Highlander               |         1986 | A Kind of Magic | Don't Lose Your Head | Gimme the Prize (Kurgan's Theme) | Hammer to Fall | One Year of Love | Princes of the Universe | Theme from New York, New York | Who Wants to Live Forever |  6.996412246854151 |
+|   727862 | Pourquoi je vis          |         2020 | The Show Must Go On                                                                                                                                                                                 |  6.966145904891147 |
+|     7273 | Space Riders             |         1984 | Don't Stop Me Now                                                                                                                                                                                   |  6.964696423997284 |
+|   947569 | Forever Young            |         2022 | We Will Rock You                                                                                                                                                                                    | 6.9560766776217795 |
+|    33996 | Farewell                 |         2009 | Bohemian Rhapsody | Under Pressure | We Will Rock You                                                                                                                                               |  6.950933437628757 |
+|  1462229 | Pegasus 3                |         2026 | Don't Stop Me Now                                                                                                                                                                                   |  6.943737275966743 |
+|     1935 | Me and My Sister         |         2004 | Another One Bites the Dust                                                                                                                                                                          |  6.919507119363191 |
+|     1371 | Rocky III                |         1982 | Another One Bites the Dust                                                                                                                                                                          |  6.905590662163358 |
+|   224233 | Mato Sem Cachorro        |         2013 | We Will Rock You                                                                                                                                                                                    | 6.9016068498260426 |
+|  1538497 | Hexed                    |         2026 | I Want to Break Free                                                                                                                                                                                |  6.893196015452064 |
+|   190880 | Me, Myself and Mum       |         2013 | We Are the Champions                                                                                                                                                                                |  6.863123345987534 |
+|   539681 | DC League of Super-Pets  |         2022 | You're My Best Friend                                                                                                                                                                               |  6.834460173155122 |
+|    22976 | Biggles                  |         1986 | Another One Bites The Dust                                                                                                                                                                          |  6.770699246254529 |
+|   315064 | Animal Crackers          |         2018 | Don't Stop Me Now                                                                                                                                                                                   |  6.755656979213679 |
+|   341013 | Atomic Blonde            |         2017 | Killer Queen                                                                                                                                                                                        |  6.722938537727989 |
+|    14052 | Revenge of the Nerds     |         1984 | We Are the Champions                                                                                                                                                                                |    6.6916935491114 |
++----------+--------------------------+--------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------+
++---------------------+--------+--------+
+| USAGE_CODE          | ROWS_  | MOVIES |
++---------------------+--------+--------+
+| soundtrack_album    | 136365 |  20438 |
+| featured            |  32664 |   6528 |
+| performed_on_screen |  12634 |   2224 |
+| theme               |   6418 |   2583 |
+| end_credits         |   4376 |   1147 |
+| original            |   2402 |   1074 |
++---------------------+--------+--------+
++----------------------------+--------------------+--------+
+| SONG_TITLE                 | PERFORMER          | MOVIES |
++----------------------------+--------------------+--------+
+| La Marseillaise            | NULL               |      4 |
+| Où sont les femmes ?       | Patrick Juvet      |      3 |
+| Le Freak                   | Chic               |      3 |
+| Wouldn't It Be Nice        | the Beach Boys     |      2 |
+| Stayin' Alive              | Bee Gees           |      2 |
+| Romantic Ageru yo          | Ushio Hashimoto    |      2 |
+| She Said                   | Plan B             |      2 |
+| Daddy Cool                 | Boney M.           |      2 |
+| I Will Survive             | Gloria Gaynor      |      2 |
+| Alabina                    | Alabina            |      2 |
+| Ghostbusters               | Ray Parker Jr.     |      2 |
+| J'ai encore rêvé d'elle    | Il était une fois  |      2 |
+| Safe and Sound             | Sheryl Crow        |      2 |
+| Nés sous la même étoile    | IAM                |      2 |
+| Ave Maria                  | NULL               |      2 |
++----------------------------+--------------------+--------+
++--------------------------+--------------------+--------+
+| SONG_TITLE               | PERFORMER          | MOVIES |
++--------------------------+--------------------+--------+
+| CHA-LA HEAD-CHA-LA       | Hironobu Kageyama  |     10 |
+| Kimi ni 100 Percent      | Kyary Pamyu Pamyu  |      5 |
+| Linus and Lucy           | David Benoit       |      4 |
+| Doraemon no Uta          | Satoko Yamano      |      3 |
+| Makafushigi Adventure!   | Hiroki Takahashi   |      3 |
+| Yume wo Kanaete Doraemon | mao                |      3 |
+| Theme Song               | NULL               |      2 |
+| Dies Irae                | NULL               |      2 |
+| We Gotta Power           | NULL               |      2 |
+| Ti guarderò nel cuore    | NULL               |      2 |
+| My Heart Belongs To You  | NULL               |      2 |
+| Holiday Road             | Lindsey Buckingham |      2 |
+| 我好想你                 | Sodagreen          |      2 |
+| Sing, You Sinners        | NULL               |      2 |
+| Chakrayuvh (Theme)       | Benny Dayal        |      1 |
++--------------------------+--------------------+--------+
++---------------+------------------------------+-------------------+------------------+
+| MOVIE_TITLE   | SONG_TITLE                   | PERFORMER         | USAGE_CODE       |
++---------------+------------------------------+-------------------+------------------+
+| Pulp Fiction  | Misirlou                     | Dick Dale         | featured         |
+| Pulp Fiction  | Girl, You'll Be a Woman Soon | Urge Overkill     | soundtrack_album |
+| Pulp Fiction  | Son of a Preacher Man        | Dusty Springfield | featured         |
+| Wayne's World | Bohemian Rhapsody            | Queen             | featured         |
+| Wayne's World | Dream Weaver                 | Gary Wright       | featured         |
+| Wayne's World | The Ballroom Blitz           | Tia Carrere       | soundtrack_album |
+| Wayne's World | Feed My Frankenstein         | Alice Cooper      | featured         |
+| Wayne's World | Stairway to Heaven           | NULL              | featured         |
++---------------+------------------------------+-------------------+------------------+
