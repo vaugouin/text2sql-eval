@@ -1,0 +1,106 @@
+-- report-screenplay-campaign-api-1-1-21.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-13 12:14:02 +0100
+--
++------------+---------------+
+| RUNS_FOUND | RUNS_EXPECTED |
++------------+---------------+
+|         44 |            44 |
++------------+---------------+
++------+------+------+------+------+------+-------+-------------------------+-----------+------+---------------------+------------------------------------------------------------------------------+
+| ID   | CAT  | LANG | EE   | SQL  | RES  | TOTAL | FAILURE                 | ESCALATED | SECS | TIM_EXECUTION       | QUESTION                                                                     |
++------+------+------+------+------+------+-------+-------------------------+-----------+------+---------------------+------------------------------------------------------------------------------+
+| 3001 |   75 | en   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  6.6 | 2026-12-13 12:01:50 | Who has the most lines in Casino?                                            |
+| 3001 |   75 | fr   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  5.0 | 2026-12-13 12:01:57 | Qui a le plus de répliques dans Casino ?                                     |
+| 3002 |   75 | en   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.6 | 2026-12-13 12:02:02 | Which characters speak the most in the screenplay of Pulp Fiction?           |
+| 3002 |   75 | fr   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  5.2 | 2026-12-13 12:02:07 | Quels personnages parlent le plus dans le scénario de Pulp Fiction ?         |
+| 3003 |   75 | en   | 1.00 | 1.00 | 0.00 |  0.00 | NULL                    |         0 |  8.0 | 2026-12-13 12:02:12 | How many scenes are in the screenplay of The Godfather?                      |
+| 3003 |   75 | fr   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.5 | 2026-12-13 12:02:20 | Combien de scènes compte le scénario du Parrain ?                            |
+| 3004 |   75 | en   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.2 | 2026-12-13 12:02:25 | How long is the screenplay of The Godfather?                                 |
+| 3004 |   75 | fr   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.5 | 2026-12-13 12:02:29 | Quelle est la longueur du scénario du Parrain ?                              |
+| 3005 |   75 | en   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  5.0 | 2026-12-13 12:02:33 | Which Quentin Tarantino screenplays have the most speaking characters?       |
+| 3005 |   75 | fr   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  8.2 | 2026-12-13 12:02:38 | Quels scénarios de Quentin Tarantino ont le plus de personnages qui parlent  |
+| 3006 |   75 | en   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.4 | 2026-12-13 12:02:47 | Which films have the most dialogue-heavy screenplays?                        |
+| 3006 |   75 | fr   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  5.3 | 2026-12-13 12:02:51 | Quels films ont les scénarios les plus bavards ?                             |
+| 3007 |   75 | en   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.6 | 2026-12-13 12:02:56 | Which screenplays have the most night scenes?                                |
+| 3007 |   75 | fr   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  5.3 | 2026-12-13 12:03:01 | Quels scénarios ont le plus de scènes de nuit ?                              |
+| 3008 |   75 | en   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.6 | 2026-12-13 12:03:06 | In which screenplays does Robert De Niro's character speak the most?         |
+| 3008 |   75 | fr   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  5.0 | 2026-12-13 12:03:11 | Dans quels scénarios le personnage de Robert De Niro parle-t-il le plus ?    |
+| 3009 |   75 | en   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.3 | 2026-12-13 12:03:16 | Which films of the 1990s have a screenplay available?                        |
+| 3009 |   75 | fr   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  5.3 | 2026-12-13 12:03:20 | Quels films des années 1990 ont un scénario disponible ?                     |
+| 3010 |   75 | en   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.9 | 2026-12-13 12:03:26 | Which films have the longest screenplays?                                    |
+| 3010 |   75 | fr   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.6 | 2026-12-13 12:03:31 | Quels films ont les scénarios les plus longs ?                               |
+| 3011 |   75 | en   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  5.1 | 2026-12-13 12:03:35 | Who wrote Casino?                                                            |
+| 3011 |   75 | fr   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.2 | 2026-12-13 12:03:41 | Qui a écrit Casino ?                                                         |
+| 3035 |   75 | en   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  5.1 | 2026-12-13 12:03:45 | Which films have a screenplay set mostly at night?                           |
+| 3035 |   75 | fr   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.9 | 2026-12-13 12:03:50 | Quels films ont un scénario qui se passe surtout de nuit ?                   |
+| 3036 |   75 | en   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.2 | 2026-12-13 12:03:55 | Is the screenplay of Collateral set mostly at night?                         |
+| 3036 |   75 | fr   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.5 | 2026-12-13 12:03:59 | Le scénario de Collatéral se passe-t-il surtout de nuit ?                    |
+| 3037 |   75 | en   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.2 | 2026-12-13 12:04:04 | Which screenplays have the most different locations?                         |
+| 3037 |   75 | fr   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.2 | 2026-12-13 12:04:08 | Quels scénarios comptent le plus de lieux différents ?                       |
+| 3038 |   75 | en   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  6.8 | 2026-12-13 12:04:12 | How many locations does the screenplay of The Godfather have?                |
+| 3038 |   75 | fr   | 1.00 | 0.00 | 0.00 |  0.00 | NULL                    |         0 |  8.9 | 2026-12-13 12:04:19 | Combien de lieux compte le scénario du Parrain ?                             |
+| 3039 |   75 | en   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.4 | 2026-12-13 12:04:28 | Which screenplays take place in the fewest locations?                        |
+| 3039 |   75 | fr   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.5 | 2026-12-13 12:04:32 | Quels scénarios se déroulent dans le moins de lieux ?                        |
+| 3040 |   75 | en   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.4 | 2026-12-13 12:04:37 | Which screenplays take place almost entirely indoors?                        |
+| 3040 |   75 | fr   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.5 | 2026-12-13 12:04:41 | Quels scénarios se déroulent presque entièrement en intérieur ?              |
+| 3041 |   75 | en   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.3 | 2026-12-13 12:04:46 | What share of the dialogue does each character speak in Pulp Fiction?        |
+| 3041 |   75 | fr   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  5.1 | 2026-12-13 12:04:50 | Quelle part du dialogue revient à chaque personnage dans Pulp Fiction ?      |
+| 3042 |    9 | en   | NULL | NULL | 1.00 |  1.00 | NULL                    |         0 |  4.7 | 2026-12-13 12:04:55 | Which films show gladiator fights?                                           |
+| 3042 |    9 | fr   | NULL | NULL | 1.00 |  1.00 | NULL                    |         0 |  6.5 | 2026-12-13 12:05:00 | Quels films montrent des combats de gladiateurs ?                            |
+| 3043 |    9 | en   | NULL | NULL | 1.00 |  1.00 | NULL                    |         0 |  4.2 | 2026-12-13 12:05:07 | Which films are about a government cover-up?                                 |
+| 3043 |    9 | fr   | NULL | NULL | 1.00 |  1.00 | unbacked_entity_literal |         1 | 13.7 | 2026-12-13 12:05:11 | Quels films parlent d'une affaire étouffée par le gouvernement ?             |
+| 3044 |   84 | en   | 1.00 | NULL | 1.00 |  1.00 | NULL                    |         0 |  4.5 | 2026-12-13 12:05:25 | Where is the story of Flora and Son set?                                     |
+| 3044 |   84 | fr   | 1.00 | NULL | 1.00 |  1.00 | NULL                    |         0 |  4.4 | 2026-12-13 12:05:29 | Où se déroule l'histoire de Flora and Son ?                                  |
+| 3045 |   84 | en   | 1.00 | NULL | 1.00 |  1.00 | NULL                    |         0 |  4.1 | 2026-12-13 12:05:34 | Where is the story of The Fault in Our Stars set?                            |
+| 3045 |   84 | fr   | 1.00 | NULL | 1.00 |  1.00 | NULL                    |         0 |  4.4 | 2026-12-13 12:05:38 | Où se déroule l'histoire de Nos étoiles contraires ?                         |
++------+------+------+------+------+------+-------+-------------------------+-----------+------+---------------------+------------------------------------------------------------------------------+
++----------------------+------+------+-----------+-----------+----------+---------------+---------------+-------------------+
+| LOT                  | LANG | RUNS | FULL_PASS | TOTAL_AVG | AVG_SECS | PROMPT_TOKENS | CACHED_TOKENS | COMPLETION_TOKENS |
++----------------------+------+------+-----------+-----------+----------+---------------+---------------+-------------------+
+| 3001-3011 regression | en   |   11 |        10 |      0.91 |      5.1 |        795273 |        726823 |              5759 |
+| 3001-3011 regression | fr   |   11 |        11 |      1.00 |      5.2 |        745130 |        744425 |              5809 |
+| 3035-3045 new        | en   |   11 |        11 |      1.00 |      4.6 |        795262 |        794498 |              5705 |
+| 3035-3045 new        | fr   |   11 |        10 |      0.91 |      6.0 |        866878 |        862173 |              6931 |
++----------------------+------+------+-----------+-----------+----------+---------------+---------------+-------------------+
++------+------+-------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| ID   | LANG | TOTAL | DETAIL                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
++------+------+-------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 3003 | en   |  0.00 | OVERALL: FAIL
+
+Assertion #1: FAIL
+Statement: COUNT(*) == 1
+Message: Row count mismatch: Expected == 1, but got 5
+Expected: COUNT(*) == 1
+Actual: COUNT(*) = 5
+
+Assertion #2: FAIL
+Statement: CELL(0, 0) > 100
+Message: Cell(0, 0) value mismatch (column 'ID_TECHNICAL'): expected > 100, but got 4
+Expected: CELL(0, 0) > 100
+Actual: Value = 4
+
+ASSERTIONS_SQL_QUERY: PASS
+Regex: (?is)(?=.*\bT_WC_T2S_MOVIE_SCRIPT\b)(?=.*\bSCENE_COUNT\b)
+SQL query: SELECT DISTINCT T_WC_T2S_TECHNICAL.ID_TECHNICAL, T_WC_T2S_TECHNICAL.DESCRIPTION, T_WC_T2S_TECHNICAL.DESCRIPTION_FR, T_WC_T2S_TECHNICAL.TECHNICAL_TYPE, T_WC_T2S_TECHNICAL.OVERVIEW, T_WC_T2S_TECHNICAL.WIKIPEDIA_IMAGE_PATH, T_WC_T2S_TECHNICAL.MOVIE_COUNT, T_WC_T2S_TECHNICAL.IMDB_RATING_WEIGHTED, T_WC_T2S_TECHNICAL.POPULARITY, ms.SCENE_COUNT FROM T_WC_T2S_TECHNICAL JOIN T_WC_T2S_MOVIE_TECHNICAL mt ON mt.ID_TECHNICAL = T_WC_T2S_TECHNICAL.ID_TECHNICAL JOIN T_WC_T2S_MOVIE m ON m.ID_MOVIE = mt.ID_MOVIE JOIN T_WC_T2S_MOVIE_SCRIPT ms ON ms.ID_MOVIE = m.ID_MOVIE AND ms.DISPLAY_ORDER = 1 AND ms.DELETED = 0 WHERE (m.MOVIE_TITLE = 'The Godfather' OR m.MOVIE_TITLE_FR = 'The Godfather' OR m.ORIGINAL_TITLE = 'The Godfather') LIMIT 100
+
+ASSERTIONS_ENTITY_EXTRACTION: PASS |
+| 3038 | fr   |  0.00 | OVERALL: FAIL
+
+Assertion #1: FAIL
+Statement: COUNT(*) == 1
+Message: Row count mismatch: Expected == 1, but got 2
+Expected: COUNT(*) == 1
+Actual: COUNT(*) = 2
+
+Assertion #2: FAIL
+Statement: LOCATION_COUNT > 100
+Message: Column 'LOCATION_COUNT' does not exist in DataFrame
+Expected: Column 'LOCATION_COUNT' to exist
+Actual: Available columns: ID_LOCATION, LOCATION_NAME, LOCATION_TYPE, LOCATION_SOURCE, POSTER_PATH, WIKIPEDIA_IMAGE_PATH, OVERVIEW, MOVIE_COUNT, SERIE_COUNT, IMDB_RATING
+
+ASSERTIONS_SQL_QUERY: FAIL
+Regex: (?is)(?=.*\bT_WC_T2S_MOVIE_SCRIPT\b)(?=.*\bLOCATION_COUNT\b)
+SQL query: SELECT DISTINCT T_WC_T2S_LOCATION.ID_LOCATION, T_WC_T2S_LOCATION.LOCATION_NAME, T_WC_T2S_LOCATION.LOCATION_TYPE, T_WC_T2S_LOCATION.LOCATION_SOURCE, T_WC_T2S_LOCATION.POSTER_PATH, T_WC_T2S_LOCATION.WIKIPEDIA_IMAGE_PATH, T_WC_T2S_LOCATION.OVERVIEW, T_WC_T2S_LOCATION.MOVIE_COUNT, T_WC_T2S_LOCATION.SERIE_COUNT, T_WC_T2S_LOCATION.IMDB_RATING FROM T_WC_T2S_LOCATION JOIN T_WC_T2S_MOVIE_LOCATION ON T_WC_T2S_MOVIE_LOCATION.ID_LOCATION = T_WC_T2S_LOCATION.ID_LOCATION JOIN T_WC_T2S_MOVIE ON T_WC_T2S_MOVIE.ID_MOVIE = T_WC_T2S_MOVIE_LOCATION.ID_MOVIE WHERE (T_WC_T2S_MOVIE.MOVIE_TITLE = 'Le Parrain' OR T_WC_T2S_MOVIE.MOVIE_TITLE_FR = 'Le Parrain' OR T_WC_T2S_MOVIE.ORIGINAL_TITLE = 'Le Parrain') AND T_WC_T2S_MOVIE_LOCATION.LOCATION_ROLE = 'narrative' AND T_WC_T2S_LOCATION.DELETED = 0 ORDER BY T_WC_T2S_LOCATION.MOVIE_COUNT DESC LIMIT 100
+
+ASSERTIONS_ENTITY_EXTRACTION: PASS |
++------+------+-------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
