@@ -1,0 +1,30 @@
+-- new-evaluations-characters-resolver-20261213.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-13 12:14:58 +0100
+--
++-------------------+----------------------------+---------+-----------+------------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------+
+| ID_T2S_EVALUATION | ID_T2S_EVALUATION_CATEGORY | IS_EVAL | IS_SAMPLE | QUESTION                                       | QUESTION_FR                                   | ASSERTIONS_QUERY_RESULT                                             |
++-------------------+----------------------------+---------+-----------+------------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------+
+|              3063 |                         32 |       1 |         0 | Which actors have played Sherlok Holmes?       | Quels acteurs ont joué Sherlok Holmes ?       | ID_PERSON IN (8727, 140914, 3223)                                   |
+|              3064 |                         15 |       1 |         0 | Which films feature both Batman and the Joker? | Quels films réunissent Batman et le Joker ?   | ID_MOVIE IN (155, 268)                                              |
+|              3065 |                         15 |       1 |         0 | James Bond films where Q does not appear       | Les films de James Bond où Q n'apparaît pas   | ID_MOVIE IN (253, 36557, 10764) AND ID_MOVIE NOT IN (646, 657, 658) |
++-------------------+----------------------------+---------+-----------+------------------------------------------------+-----------------------------------------------+---------------------------------------------------------------------+
++--------+--------+-----------------------+-------------+
+| KIND   | ID     | NAME                  | YEAR_OR_POP |
++--------+--------+-----------------------+-------------+
+| movie  |    155 | The Dark Knight       |      2008.0 |
+| movie  |    253 | Live and Let Die      |      1973.0 |
+| movie  |    268 | Batman                |      1989.0 |
+| movie  |    646 | Dr. No                |      1962.0 |
+| movie  |    657 | From Russia with Love |      1963.0 |
+| movie  |    658 | Goldfinger            |      1964.0 |
+| movie  |  10764 | Quantum of Solace     |      2008.0 |
+| movie  |  36557 | Casino Royale         |      2006.0 |
+| person |   3223 | Robert Downey Jr.     |        12.7 |
+| person |   8727 | Basil Rathbone        |         1.0 |
+| person | 140914 | Jeremy Brett          |         1.0 |
++--------+--------+-----------------------+-------------+
++--------------------------+--------------------------+
+| MOVIE_CREDITS_SPELLED_SO | SERIE_CREDITS_SPELLED_SO |
++--------------------------+--------------------------+
+|                        0 |                        0 |
++--------------------------+--------------------------+
