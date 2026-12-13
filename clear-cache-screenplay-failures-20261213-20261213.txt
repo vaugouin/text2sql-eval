@@ -1,0 +1,28 @@
+-- clear-cache-screenplay-failures-20261213.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-13 12:15:59 +0100
+--
++------------+--------+-------------+---------------------+------------------------------------------------------------+
+| KIND       | ID_ROW | UI_LANGUAGE | TIM_UPDATED         | QUESTION                                                   |
++------------+--------+-------------+---------------------+------------------------------------------------------------+
+| raw        |  39812 | en          | 2026-12-13 12:02:20 | How many scenes are in the screenplay of The Godfather?    |
+| anonymized |  39813 | en          | 2026-12-13 12:02:20 | How many scenes are in the screenplay of {{Movie_title1}}? |
+| raw        |  39850 | fr          | 2026-12-13 12:04:28 | Combien de lieux compte le scénario du Parrain ?           |
+| anonymized |  39851 | fr          | 2026-12-13 12:04:28 | Combien de lieux compte le scénario du {{Movie_title1}} ?  |
++------------+--------+-------------+---------------------+------------------------------------------------------------+
++--------------+
+| rows_deleted |
++--------------+
+|            4 |
++--------------+
++---------------+
+| bad_rows_left |
++---------------+
+|             0 |
++---------------+
++------+------+---------------------+---------------------------------------------------------------+
+| ID   | LANG | TIM_UPDATED         | QUESTION                                                      |
++------+------+---------------------+---------------------------------------------------------------+
+| 3003 | fr   | 2026-12-11 17:52:23 | Combien de scènes compte le scénario du Parrain ?             |
+| 3003 | fr   | 2026-12-13 12:02:24 | Combien de scènes compte le scénario du Parrain ?             |
+| 3038 | en   | 2026-12-13 12:04:19 | How many locations does the screenplay of The Godfather have? |
++------+------+---------------------+---------------------------------------------------------------+
