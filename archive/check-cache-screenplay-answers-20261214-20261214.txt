@@ -1,0 +1,69 @@
+-- check-cache-screenplay-answers-20261214.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-14 08:19:35 +0100
+--
++------------+------------+-------------+-----------------+--------------------+
+| KIND       | ROWS_FOUND | READ_SCRIPT | NO_SCRIPT_TABLE | WRONG_ENTITY_SHAPE |
++------------+------------+-------------+-----------------+--------------------+
+| anonymized |         20 |          20 |               0 |                  0 |
+| raw        |         36 |          36 |               0 |                  0 |
++------------+------------+-------------+-----------------+--------------------+
++--------+------+------+---------------------+---------------+--------------------------------------------------------------------------------+
+| ID_ROW | ANON | LANG | TIM_UPDATED         | RESULT_ENTITY | QUESTION                                                                       |
++--------+------+------+---------------------+---------------+--------------------------------------------------------------------------------+
+|  39804 |    0 | en   | 2026-12-13 12:01:57 | person        | Who has the most lines in Casino?                                              |
+|  39805 |    1 | en   | 2026-12-13 12:01:57 | person        | Who has the most lines in {{Movie_title1}}?                                    |
+|  39806 |    0 | fr   | 2026-12-13 12:02:02 | person        | Qui a le plus de répliques dans Casino ?                                       |
+|  39807 |    1 | fr   | 2026-12-13 12:02:02 | person        | Qui a le plus de répliques dans {{Movie_title1}} ?                             |
+|  39808 |    0 | en   | 2026-12-13 12:02:07 | person        | Which characters speak the most in the screenplay of Pulp Fiction?             |
+|  39809 |    1 | en   | 2026-12-13 12:02:07 | person        | Which characters speak the most in the screenplay of {{Movie_title1}}?         |
+|  39810 |    0 | fr   | 2026-12-13 12:02:12 | person        | Quels personnages parlent le plus dans le scénario de Pulp Fiction ?           |
+|  39811 |    1 | fr   | 2026-12-13 12:02:12 | person        | Quels personnages parlent le plus dans le scénario de {{Movie_title1}} ?       |
+|  39814 |    0 | fr   | 2026-12-13 12:02:24 | movie         | Combien de scènes compte le scénario du Parrain ?                              |
+|  39815 |    1 | fr   | 2026-12-13 12:02:24 | movie         | Combien de scènes compte le scénario de {{Movie_title1}} ?                     |
+|  39816 |    0 | en   | 2026-12-13 12:02:29 | movie         | How long is the screenplay of The Godfather?                                   |
+|  39817 |    1 | en   | 2026-12-13 12:02:29 | movie         | How long is the screenplay of {{Movie_title1}}?                                |
+|  39818 |    0 | fr   | 2026-12-13 12:02:33 | movie         | Quelle est la longueur du scénario du Parrain ?                                |
+|  39819 |    1 | fr   | 2026-12-13 12:02:33 | movie         | Quelle est la longueur du scénario de {{Movie_title1}} ?                       |
+|  39820 |    0 | en   | 2026-12-13 12:02:38 | movie         | Which Quentin Tarantino screenplays have the most speaking characters?         |
+|  39821 |    1 | en   | 2026-12-13 12:02:38 | movie         | Which {{Person_name1}} screenplays have the most speaking characters?          |
+|  39822 |    0 | fr   | 2026-12-13 12:02:46 | movie         | Quels scénarios de Quentin Tarantino ont le plus de personnages qui parlent ?  |
+|  39823 |    1 | fr   | 2026-12-13 12:02:46 | movie         | Quels scénarios de {{Person_name1}} ont le plus de personnages qui parlent ?   |
+|  39824 |    0 | en   | 2026-12-13 12:02:51 | movie         | Which films have the most dialogue-heavy screenplays?                          |
+|  39825 |    0 | fr   | 2026-12-13 12:02:56 | movie         | Quels films ont les scénarios les plus bavards ?                               |
+|  39826 |    0 | en   | 2026-12-13 12:03:01 | movie         | Which screenplays have the most night scenes?                                  |
+|  39827 |    0 | fr   | 2026-12-13 12:03:06 | movie         | Quels scénarios ont le plus de scènes de nuit ?                                |
+|  39828 |    0 | en   | 2026-12-13 12:03:11 | movie         | In which screenplays does Robert De Niro's character speak the most?           |
+|  39829 |    1 | en   | 2026-12-13 12:03:11 | movie         | In which screenplays does {{Person_name1}}'s character speak the most?         |
+|  39830 |    0 | fr   | 2026-12-13 12:03:16 | movie         | Dans quels scénarios le personnage de Robert De Niro parle-t-il le plus ?      |
+|  39831 |    1 | fr   | 2026-12-13 12:03:16 | movie         | Dans quels scénarios le personnage de {{Person_name1}} parle-t-il le plus ?    |
+|  39832 |    0 | en   | 2026-12-13 12:03:20 | movie         | Which films of the 1990s have a screenplay available?                          |
+|  39833 |    0 | fr   | 2026-12-13 12:03:25 | movie         | Quels films des années 1990 ont un scénario disponible ?                       |
+|  39834 |    0 | en   | 2026-12-13 12:03:31 | movie         | Which films have the longest screenplays?                                      |
+|  39835 |    0 | fr   | 2026-12-13 12:03:35 | movie         | Quels films ont les scénarios les plus longs ?                                 |
+|  39840 |    0 | en   | 2026-12-13 12:03:50 | movie         | Which films have a screenplay set mostly at night?                             |
+|  39841 |    0 | fr   | 2026-12-13 12:03:55 | movie         | Quels films ont un scénario qui se passe surtout de nuit ?                     |
+|  39842 |    0 | en   | 2026-12-13 12:03:59 | movie         | Is the screenplay of Collateral set mostly at night?                           |
+|  39843 |    1 | en   | 2026-12-13 12:03:59 | movie         | Is the screenplay of {{Movie_title1}} set mostly at night?                     |
+|  39844 |    0 | fr   | 2026-12-13 12:04:04 | movie         | Le scénario de Collatéral se passe-t-il surtout de nuit ?                      |
+|  39845 |    1 | fr   | 2026-12-13 12:04:04 | movie         | Le scénario de {{Movie_title1}} se passe-t-il surtout de nuit ?                |
+|  39846 |    0 | en   | 2026-12-13 12:04:08 | movie         | Which screenplays have the most different locations?                           |
+|  39847 |    0 | fr   | 2026-12-13 12:04:12 | movie         | Quels scénarios comptent le plus de lieux différents ?                         |
+|  39848 |    0 | en   | 2026-12-13 12:04:19 | movie         | How many locations does the screenplay of The Godfather have?                  |
+|  39849 |    1 | en   | 2026-12-13 12:04:19 | movie         | How many locations does the screenplay of {{Movie_title1}} have?               |
+|  39852 |    0 | en   | 2026-12-13 12:04:32 | movie         | Which screenplays take place in the fewest locations?                          |
+|  39853 |    0 | fr   | 2026-12-13 12:04:37 | movie         | Quels scénarios se déroulent dans le moins de lieux ?                          |
+|  39854 |    0 | en   | 2026-12-13 12:04:41 | movie         | Which screenplays take place almost entirely indoors?                          |
+|  39855 |    0 | fr   | 2026-12-13 12:04:46 | movie         | Quels scénarios se déroulent presque entièrement en intérieur ?                |
+|  39856 |    0 | en   | 2026-12-13 12:04:50 | person        | What share of the dialogue does each character speak in Pulp Fiction?          |
+|  39857 |    1 | en   | 2026-12-13 12:04:50 | person        | What share of the dialogue does each character speak in {{Movie_title1}}?      |
+|  39858 |    0 | fr   | 2026-12-13 12:04:55 | person        | Quelle part du dialogue revient à chaque personnage dans Pulp Fiction ?        |
+|  39859 |    1 | fr   | 2026-12-13 12:04:55 | person        | Quelle part du dialogue revient à chaque personnage dans {{Movie_title1}} ?    |
+|  39879 |    0 | en   | 2026-12-14 08:10:47 | movie         | How many scenes are in the screenplay of The Godfather?                        |
+|  39880 |    1 | en   | 2026-12-14 08:10:47 | movie         | How many scenes are in the screenplay of {{Movie_title1}}?                     |
+|  39881 |    0 | fr   | 2026-12-14 08:10:52 | movie         | Combien de scènes compte le scénario du Parrain ?                              |
+|  39882 |    1 | fr   | 2026-12-14 08:10:52 | movie         | Combien de scènes compte le scénario du {{Movie_title1}} ?                     |
+|  39883 |    0 | en   | 2026-12-14 08:10:56 | movie         | How many locations does the screenplay of The Godfather have?                  |
+|  39884 |    1 | en   | 2026-12-14 08:10:56 | movie         | How many locations does the screenplay of {{Movie_title1}} have?               |
+|  39885 |    0 | fr   | 2026-12-14 08:11:00 | movie         | Combien de lieux compte le scénario du Parrain ?                               |
+|  39886 |    1 | fr   | 2026-12-14 08:11:00 | movie         | Combien de lieux compte le scénario de {{Movie_title1}} ?                      |
++--------+------+------+---------------------+---------------+--------------------------------------------------------------------------------+
