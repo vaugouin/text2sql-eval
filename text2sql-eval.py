@@ -166,16 +166,40 @@ def cache_pass_clause(prefix: str = "") -> str:
     return f"AND ({col} IS NULL OR {col} = 0) "
 
 
+# PROVIDER-INDEP-004 (2026-12-14). The embeddings model the API searches ChromaDB with
+# (`embedding_model`: text-embedding-3-large or gemini-embedding-2) joins the run signature in its
+# own column, EMBEDDING_MODEL. NULL is the OpenAI model: every row written before the column
+# existed was searched with it, so a run at the default matches them and keeps its folder name;
+# a run on Gemini embeddings gets its own namespace and the `_emb-` suffix. Same startup probe as
+# CACHE_PASS: before migrate-evaluation-execution-embedding-model.sql has run, a default run adds
+# no clause and a Gemini-embeddings run stops with the migration to apply.
+DEFAULT_EMBEDDING_MODEL = "text-embedding-3-large"
+EMBEDDING_RUN_MODEL = DEFAULT_EMBEDDING_MODEL
+EMBEDDING_MODEL_COLUMN = False
+
+
+def embedding_model_clause(prefix: str = "") -> str:
+    """EMBEDDING_MODEL predicate of the run; the default model also matches NULL."""
+    if not EMBEDDING_MODEL_COLUMN:
+        return ""
+    col = f"{prefix}EMBEDDING_MODEL"
+    safe = str(EMBEDDING_RUN_MODEL).replace("'", "''")
+    if EMBEDDING_RUN_MODEL == DEFAULT_EMBEDDING_MODEL:
+        return f"AND ({col} = '{safe}' OR {col} IS NULL) "
+    return f"AND {col} = '{safe}' "
+
+
 def late_models_clause(result_entity_model: str, answer_single_value_model: str, prefix: str = "") -> str:
     """Both late columns, ready to append after the three historical ones, and the vision
     column of -277, so every place that builds the run signature gets it at once. The
     cache-pass column of TEXT2SQL-EVAL-007 joins the signature the same way."""
     return (f"AND {task_model_clause('RESULT_ENTITY_MODEL', result_entity_model, prefix)} "
             f"AND {task_model_clause('ANSWER_SINGLE_VALUE_MODEL', answer_single_value_model, prefix)} "
-            + vision_model_clause(prefix) + cache_pass_clause(prefix))
+            + vision_model_clause(prefix) + cache_pass_clause(prefix) + embedding_model_clause(prefix))
 
 
-def late_models_suffix(result_entity_model, answer_single_value_model, vision_model=None, cache_pass=None) -> str:
+def late_models_suffix(result_entity_model, answer_single_value_model, vision_model=None, cache_pass=None,
+                       embedding_model=None) -> str:
     """Folder and file-name suffix, read from the ROW, never from the command line: empty
     when both are the default or NULL and the row is a text row, so every folder written so
     far keeps its name (<version>_<lang>_<ee>_<t2s>_<complex>) and the analysis scripts that
@@ -190,6 +214,8 @@ def late_models_suffix(result_entity_model, answer_single_value_model, vision_mo
         parts.append("vis-" + slug_for_filename(vision_model, max_len=40))
     if cache_pass:
         parts.append("cache")
+    if embedding_model and embedding_model != DEFAULT_EMBEDDING_MODEL:
+        parts.append("emb-" + slug_for_filename(embedding_model, max_len=40))
     return ("_" + "_".join(parts)) if parts else ""
 
 
@@ -328,6 +354,12 @@ def post_text2sql(url, headers, payload, lngid, strevallang, lngapitimeoutsecond
                 print(f"❌ The API asks for an OpenAI key (eval id {lngid} [{strevallang}]): set OPENAI_API_KEY "
                       "in text2sql-eval/.env, it is sent as X-OpenAI-Key. Stopping the run, nothing scored.")
                 sys.exit(1)
+            # PROVIDER-INDEP-004: a key of another provider of the run's models is missing.
+            if isinstance(detail, dict) and detail.get("error_code") == "provider_key_required":
+                print(f"❌ The API asks for the key of {', '.join(detail.get('missing_providers') or ['?'])} "
+                      f"(eval id {lngid} [{strevallang}]): set it in text2sql-eval/.env (GOOGLE_API_KEY for "
+                      "google, sent as X-Google-Key). Stopping the run, nothing scored.")
+                sys.exit(1)
 
         try:
             response.raise_for_status()
@@ -357,11 +389,21 @@ def translate_question(question: str, src_lang: str, dst_lang: str, glossary: di
     the database (see fetch_title_rows). The caller must still check the output with
     t2s_eval.looks_like_refusal() before storing it.
     """
+    strsystem = t2s_eval.translation_system_prompt(src_lang, dst_lang, glossary or {})
+    if TRANSLATION_MODEL.startswith("gemini-"):
+        # PROVIDER-INDEP-004 (2026-12-14): --translation-model gemini-* runs on GOOGLE_API_KEY,
+        # so a campaign can run with no OpenAI call at all.
+        from google import genai
+        from google.genai import types as genai_types
+        res = genai.Client(api_key=os.getenv("GOOGLE_API_KEY")).models.generate_content(
+            model=TRANSLATION_MODEL, contents=question,
+            config=genai_types.GenerateContentConfig(system_instruction=strsystem))
+        return (res.text or "").strip()
     client = openai.OpenAI(api_key=openai.api_key)
     response = client.chat.completions.create(
         model=TRANSLATION_MODEL,
         messages=[
-            {"role": "system", "content": t2s_eval.translation_system_prompt(src_lang, dst_lang, glossary or {})},
+            {"role": "system", "content": strsystem},
             {"role": "user", "content": question},
         ],
         # GPT-6 is a reasoning model: it rejects temperature=0 and takes an effort instead.
@@ -648,7 +690,21 @@ _parser.add_argument("--cache-pass", dest="cache_pass", action="store_true", def
                           "store the cached answer in its own namespace (CACHE_PASS = 1, export "
                           "folder _cache) to catch defects of the cache-hit path (TEXT2SQL-EVAL-007). "
                           "Text runs only.")
+# PROVIDER-INDEP-004 (2026-12-14). Any model for any task: the five text and vision fields above
+# already take any name the API knows (gpt-*, gemini-*, claude-*); the embeddings model is the
+# sixth choice. The API pays each provider with the key of the same name in this run's .env
+# (OPENAI_API_KEY, GOOGLE_API_KEY, ...), sent as X-*-Key headers.
+_parser.add_argument("--embedding-model", default=DEFAULT_EMBEDDING_MODEL,
+                     choices=[DEFAULT_EMBEDDING_MODEL, "gemini-embedding-2"],
+                     help="Embeddings model of the ChromaDB searches (embedding_model), checked against "
+                          "the API's echo (default: text-embedding-3-large; gemini-embedding-2 searches "
+                          "the <name>_gemini768 copies and writes the _emb- namespace)")
+_parser.add_argument("--translation-model", default="gpt-6-sol",
+                     help="Model that translates untranslated bank questions in phases 4-6 "
+                          "(default: gpt-6-sol; a gemini-* model uses GOOGLE_API_KEY)")
 _cli_args = _parser.parse_args()
+EMBEDDING_RUN_MODEL = _cli_args.embedding_model
+TRANSLATION_MODEL = _cli_args.translation_model.strip()
 EVAL_FIXTURES_DIR = os.getenv("EVAL_FIXTURES_DIR", "/shared/fixtures")
 if _cli_args.input_kind == "image":
     VISION_RUN_MODEL = _cli_args.vision_identification_model.strip()
@@ -675,6 +731,14 @@ try:
             # clause is built (module level: this assignment sets the global).
             cursor3.execute("SHOW COLUMNS FROM T_WC_T2S_EVALUATION_EXECUTION LIKE 'CACHE_PASS'")
             CACHE_PASS_COLUMN = bool(cursor3.fetchall())
+            # PROVIDER-INDEP-004: is the EMBEDDING_MODEL column there yet? Same rule as CACHE_PASS.
+            cursor3.execute("SHOW COLUMNS FROM T_WC_T2S_EVALUATION_EXECUTION LIKE 'EMBEDDING_MODEL'")
+            EMBEDDING_MODEL_COLUMN = bool(cursor3.fetchall())
+            if EMBEDDING_RUN_MODEL != DEFAULT_EMBEDDING_MODEL and not EMBEDDING_MODEL_COLUMN:
+                print("--embedding-model " + EMBEDDING_RUN_MODEL + " needs the EMBEDDING_MODEL column: apply "
+                      "migrate-evaluation-execution-embedding-model.sql first (voie 2).")
+                sys.exit(2)
+            print(f"Embeddings model: {EMBEDDING_RUN_MODEL}")
             if CACHE_PASS_RUN:
                 if not CACHE_PASS_COLUMN:
                     print("--cache-pass needs the CACHE_PASS column: apply "
@@ -1173,6 +1237,10 @@ try:
                                     "ui_language": strevallang,
                                     "flex_processing": blnflexprocessing,
                                 }
+                                # Sent only off the default, so a campaign against an API older
+                                # than PROVIDER-INDEP-004 sends exactly what it sent before.
+                                if EMBEDDING_RUN_MODEL != DEFAULT_EMBEDDING_MODEL:
+                                    payload["embedding_model"] = EMBEDDING_RUN_MODEL
                                 if blnimagerow:
                                     payload["image_ref"] = strimageref
                                     payload["llm_model_vision"] = VISION_RUN_MODEL
@@ -1274,6 +1342,14 @@ try:
                                     if response_json.get('error_code') in ("image_gone", "image_missing", "image_ref_invalid"):
                                         print("API could not read the deposited image: ", response_json.get('error_code'))
                                         intconfigerror = True
+                                # PROVIDER-INDEP-004. An API that ignored embedding_model would search
+                                # with OpenAI and the run would be filed under Gemini. An older API
+                                # answers without the field: an error only off the default.
+                                response_embedding_model = response_json.get('embedding_model') or DEFAULT_EMBEDDING_MODEL
+                                if response_embedding_model != EMBEDDING_RUN_MODEL:
+                                    print("API embedding_model mismatch; queried: ", response_json.get('embedding_model', 'field missing'),
+                                          " expected: ", EMBEDDING_RUN_MODEL)
+                                    intconfigerror = True
                                 if intconfigerror:
                                     # We stop now so we do not consume tokens and money because there is a configuration error
                                     exit()
@@ -1290,6 +1366,8 @@ try:
                                     arrevalexeccouples["VISION_MODEL"] = VISION_RUN_MODEL
                                 if CACHE_PASS_RUN:
                                     arrevalexeccouples["CACHE_PASS"] = 1
+                                if EMBEDDING_MODEL_COLUMN:
+                                    arrevalexeccouples["EMBEDDING_MODEL"] = EMBEDDING_RUN_MODEL
                                 arrevalexeccouples["JSON_RESULT"] = response_text
                                 arrevalexeccouples["TIM_EXECUTION"] = strdatnow
                                 arrevalexeccouples["LANG"] = strevallang
@@ -1853,7 +1931,8 @@ try:
                             row_result_entity_model = row.get('RESULT_ENTITY_MODEL')
                             row_answer_single_value_model = row.get('ANSWER_SINGLE_VALUE_MODEL')
                             late_suffix = late_models_suffix(row_result_entity_model, row_answer_single_value_model,
-                                                             row.get('VISION_MODEL'), row.get('CACHE_PASS'))
+                                                             row.get('VISION_MODEL'), row.get('CACHE_PASS'),
+                                                             row.get('EMBEDDING_MODEL'))
                             run_subfolder = (
                                 f"{api_version_formatted}_{row_lang}_"
                                 f"{ee_slug}_{t2s_slug}_{complex_slug}{late_suffix}"
@@ -1910,6 +1989,10 @@ try:
                                         # The tier served per task is in api_output.llm_usage.
                                         "flex_processing": bool(row.get('FLEX_PROCESSING')),
                                         "flex_fallback_count": row.get('FLEX_FALLBACK_COUNT'),
+                                        # PROVIDER-INDEP-004. From the row as well: NULL is the
+                                        # OpenAI embeddings model (rows before the column).
+                                        "vision_model": row.get('VISION_MODEL'),
+                                        "embedding_model": row.get('EMBEDDING_MODEL') or DEFAULT_EMBEDDING_MODEL,
                                     },
                                     "api_output": api_output,
                                     "scoring": {

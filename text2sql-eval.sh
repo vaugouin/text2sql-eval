@@ -226,6 +226,18 @@ if [ "$CACHE_PASS" = "1" ]; then
     [ "$INPUT_KIND" = "text" ] || { echo "ERROR: CACHE_PASS=1 is for text runs only."; exit 1; }
     CACHE_PASS_ARGS=(--cache-pass)
 fi
+# PROVIDER-INDEP-004 (2026-12-14). The embeddings model of the API's ChromaDB searches, part of
+# the run signature (EMBEDDING_MODEL column, export suffix _emb-): text-embedding-3-large (default,
+# NULL in the rows written before the column) or gemini-embedding-2 (the <name>_gemini768 copies;
+# needs migrate-evaluation-execution-embedding-model.sql and GOOGLE_API_KEY in $EVAL_HOME/.env).
+# Any model for any task: every *_MODEL above takes a gemini-* name the same way. A run with no
+# OpenAI call at all, Gemini everywhere:
+#   ENTITY_EXTRACTION_MODEL=gemini-3.8-flash TEXT2SQL_MODEL=gemini-3.8-flash COMPLEX_MODEL=gemini-4-neon \
+#   RESULT_ENTITY_MODEL=gemini-3.5-flash-lite EMBEDDING_MODEL=gemini-embedding-2 \
+#   TRANSLATION_MODEL=gemini-3.8-flash ./text2sql-eval.sh
+EMBEDDING_MODEL=${EMBEDDING_MODEL:-text-embedding-3-large}
+# The model the evaluator itself translates untranslated bank questions with (phases 4-6).
+TRANSLATION_MODEL=${TRANSLATION_MODEL:-gpt-6-sol}
 
 EVAL_HOME=${EVAL_HOME:-$HOME/docker/text2sql-eval}
 SHARED_DIR=${SHARED_DIR:-$HOME/docker/shared_data/text2sql-eval}
@@ -362,6 +374,15 @@ try:
         return f"(x.{col} = '{v}' OR x.{col} IS NULL)" if val == "gpt-4o" else f"x.{col} = '{v}'"
     vis = os.environ.get("PF_VIS", "").replace("'", "''")
     vision_x = f"AND x.VISION_MODEL = '{vis}' " if image_run else "AND x.VISION_MODEL IS NULL "
+    # PROVIDER-INDEP-004: same rule as embedding_model_clause() in text2sql-eval.py, appended to
+    # vision_x so the done count and the escalated subset both carry it. No column, no clause.
+    cur.execute("SHOW COLUMNS FROM T_WC_T2S_EVALUATION_EXECUTION LIKE 'EMBEDDING_MODEL'")
+    emb_column = bool(cur.fetchall())
+    emb = os.environ.get("PF_EMB", "text-embedding-3-large").replace("'", "''")
+    if emb_column:
+        vision_x += (f"AND (x.EMBEDDING_MODEL = '{emb}' OR x.EMBEDDING_MODEL IS NULL) "
+                     if emb == "text-embedding-3-large" else f"AND x.EMBEDDING_MODEL = '{emb}' ")
+    print(f"PF_EMBEDDING_COLUMN={1 if emb_column else 0}")
     done = ("SELECT x.ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION_EXECUTION x WHERE x.DELETED = 0 "
             "AND x.API_VERSION = %s AND x.ENTITY_EXTRACTION_MODEL = %s AND x.TEXT2SQL_MODEL = %s "
             "AND x.COMPLEX_MODEL = %s AND x.LANG = %s "
@@ -442,7 +463,7 @@ PREFLIGHT=$(printf '%s\n' "$PREFLIGHT_PY" | docker run -i --rm --network="host" 
     -e PF_EE="$ENTITY_EXTRACTION_MODEL" -e PF_T2S="$TEXT2SQL_MODEL" -e PF_CX="$COMPLEX_MODEL" \
     -e PF_RE="$RESULT_ENTITY_MODEL" -e PF_ASV="$ANSWER_SINGLE_VALUE_MODEL" \
     -e PF_SUBSET="$EVAL_SUBSET" -e PF_IDS="$EVAL_IDS" -e PF_BASE_CX="$SUBSET_BASELINE_COMPLEX_MODEL" \
-    -e PF_INPUT_KIND="$INPUT_KIND" -e PF_VIS="$VISION_IDENTIFICATION_MODEL" \
+    -e PF_INPUT_KIND="$INPUT_KIND" -e PF_VIS="$VISION_IDENTIFICATION_MODEL" -e PF_EMB="$EMBEDDING_MODEL" \
     -v "$SHARED_DIR:/shared:ro" \
     --entrypoint python text2sql-eval-python-app - 2>&1)
 
@@ -479,7 +500,8 @@ echo "  2 text2sql             $TEXT2SQL_MODEL"
 echo "  3 result_entity        $RESULT_ENTITY_MODEL"
 echo "  4 complex_question     $COMPLEX_MODEL"
 echo "  5 answer_single_value  removed from the API (FASTAPI-TEXT2SQL-331); label $ANSWER_SINGLE_VALUE_MODEL"
-echo "  + gpt-6-sol, called by the evaluator itself to translate untranslated bank rows (phases 4-6)"
+echo "  6 embeddings           $EMBEDDING_MODEL (part of the run signature)"
+echo "  + $TRANSLATION_MODEL, called by the evaluator itself to translate untranslated bank rows (phases 4-6)"
 echo
 echo "Options:"
 echo "  Escalation  : $COMPLEX_QUESTION_PROCESSING (stronger-model retry, fired on 2.6 % of 001.001.018)"
@@ -547,6 +569,10 @@ if [ "$FLEX_PROCESSING" = "--flex-processing" ]; then
         more "or the run stops on the first row it writes."
     fi
     echo "  - Flex timings do not compare with standard runs; scores and token counts do."
+fi
+if [ "$EMBEDDING_MODEL" != "text-embedding-3-large" ] && [ "$(pf PF_EMBEDDING_COLUMN)" = "0" ]; then
+    warn "EMBEDDING_MODEL=$EMBEDDING_MODEL but T_WC_T2S_EVALUATION_EXECUTION has no EMBEDDING_MODEL column: run"
+    more "~/docker/tools/runsqlvaugouindb.sh $EVAL_HOME/migrate-evaluation-execution-embedding-model.sql first (PROVIDER-INDEP-004)."
 fi
 if [ "$(pf PF_VISION_COLUMNS)" = "0" ]; then
     warn "T_WC_T2S_EVALUATION_EXECUTION has no VISION_MODEL column: run"
@@ -707,6 +733,8 @@ f_runlogged text2sql-eval --rm --network="host" \
     --cache-guard-min-hit "$CACHE_GUARD_MIN_HIT" \
     --input-kind "$INPUT_KIND" \
     --vision-identification-model "$VISION_IDENTIFICATION_MODEL" \
+    --embedding-model "$EMBEDDING_MODEL" \
+    --translation-model "$TRANSLATION_MODEL" \
     ${SUBSET_ARGS[@]+"${SUBSET_ARGS[@]}"}     ${CACHE_PASS_ARGS[@]+"${CACHE_PASS_ARGS[@]}"}
 
 echo
