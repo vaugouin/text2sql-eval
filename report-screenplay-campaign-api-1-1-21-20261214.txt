@@ -1,0 +1,64 @@
+-- report-screenplay-campaign-api-1-1-21.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-14 08:12:17 +0100
+--
++------------+---------------+
+| RUNS_FOUND | RUNS_EXPECTED |
++------------+---------------+
+|         44 |            44 |
++------------+---------------+
++------+------+------+------+------+------+-------+-------------------------+-----------+------+---------------------+------------------------------------------------------------------------------+
+| ID   | CAT  | LANG | EE   | SQL  | RES  | TOTAL | FAILURE                 | ESCALATED | SECS | TIM_EXECUTION       | QUESTION                                                                     |
++------+------+------+------+------+------+-------+-------------------------+-----------+------+---------------------+------------------------------------------------------------------------------+
+| 3001 |   75 | en   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  6.6 | 2026-12-13 12:01:50 | Who has the most lines in Casino?                                            |
+| 3001 |   75 | fr   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  5.0 | 2026-12-13 12:01:57 | Qui a le plus de répliques dans Casino ?                                     |
+| 3002 |   75 | en   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.6 | 2026-12-13 12:02:02 | Which characters speak the most in the screenplay of Pulp Fiction?           |
+| 3002 |   75 | fr   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  5.2 | 2026-12-13 12:02:07 | Quels personnages parlent le plus dans le scénario de Pulp Fiction ?         |
+| 3003 |   75 | en   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  5.4 | 2026-12-14 08:10:42 | How many scenes are in the screenplay of The Godfather?                      |
+| 3003 |   75 | fr   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.4 | 2026-12-14 08:10:47 | Combien de scènes compte le scénario du Parrain ?                            |
+| 3004 |   75 | en   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.2 | 2026-12-13 12:02:25 | How long is the screenplay of The Godfather?                                 |
+| 3004 |   75 | fr   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.5 | 2026-12-13 12:02:29 | Quelle est la longueur du scénario du Parrain ?                              |
+| 3005 |   75 | en   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  5.0 | 2026-12-13 12:02:33 | Which Quentin Tarantino screenplays have the most speaking characters?       |
+| 3005 |   75 | fr   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  8.2 | 2026-12-13 12:02:38 | Quels scénarios de Quentin Tarantino ont le plus de personnages qui parlent  |
+| 3006 |   75 | en   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.4 | 2026-12-13 12:02:47 | Which films have the most dialogue-heavy screenplays?                        |
+| 3006 |   75 | fr   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  5.3 | 2026-12-13 12:02:51 | Quels films ont les scénarios les plus bavards ?                             |
+| 3007 |   75 | en   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.6 | 2026-12-13 12:02:56 | Which screenplays have the most night scenes?                                |
+| 3007 |   75 | fr   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  5.3 | 2026-12-13 12:03:01 | Quels scénarios ont le plus de scènes de nuit ?                              |
+| 3008 |   75 | en   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.6 | 2026-12-13 12:03:06 | In which screenplays does Robert De Niro's character speak the most?         |
+| 3008 |   75 | fr   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  5.0 | 2026-12-13 12:03:11 | Dans quels scénarios le personnage de Robert De Niro parle-t-il le plus ?    |
+| 3009 |   75 | en   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.3 | 2026-12-13 12:03:16 | Which films of the 1990s have a screenplay available?                        |
+| 3009 |   75 | fr   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  5.3 | 2026-12-13 12:03:20 | Quels films des années 1990 ont un scénario disponible ?                     |
+| 3010 |   75 | en   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.9 | 2026-12-13 12:03:26 | Which films have the longest screenplays?                                    |
+| 3010 |   75 | fr   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.6 | 2026-12-13 12:03:31 | Quels films ont les scénarios les plus longs ?                               |
+| 3011 |   75 | en   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  5.1 | 2026-12-13 12:03:35 | Who wrote Casino?                                                            |
+| 3011 |   75 | fr   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.2 | 2026-12-13 12:03:41 | Qui a écrit Casino ?                                                         |
+| 3035 |   75 | en   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  5.1 | 2026-12-13 12:03:45 | Which films have a screenplay set mostly at night?                           |
+| 3035 |   75 | fr   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.9 | 2026-12-13 12:03:50 | Quels films ont un scénario qui se passe surtout de nuit ?                   |
+| 3036 |   75 | en   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.2 | 2026-12-13 12:03:55 | Is the screenplay of Collateral set mostly at night?                         |
+| 3036 |   75 | fr   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.5 | 2026-12-13 12:03:59 | Le scénario de Collatéral se passe-t-il surtout de nuit ?                    |
+| 3037 |   75 | en   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.2 | 2026-12-13 12:04:04 | Which screenplays have the most different locations?                         |
+| 3037 |   75 | fr   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.2 | 2026-12-13 12:04:08 | Quels scénarios comptent le plus de lieux différents ?                       |
+| 3038 |   75 | en   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  3.8 | 2026-12-14 08:10:52 | How many locations does the screenplay of The Godfather have?                |
+| 3038 |   75 | fr   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.2 | 2026-12-14 08:10:56 | Combien de lieux compte le scénario du Parrain ?                             |
+| 3039 |   75 | en   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.4 | 2026-12-13 12:04:28 | Which screenplays take place in the fewest locations?                        |
+| 3039 |   75 | fr   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.5 | 2026-12-13 12:04:32 | Quels scénarios se déroulent dans le moins de lieux ?                        |
+| 3040 |   75 | en   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.4 | 2026-12-13 12:04:37 | Which screenplays take place almost entirely indoors?                        |
+| 3040 |   75 | fr   | NULL | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.5 | 2026-12-13 12:04:41 | Quels scénarios se déroulent presque entièrement en intérieur ?              |
+| 3041 |   75 | en   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  4.3 | 2026-12-13 12:04:46 | What share of the dialogue does each character speak in Pulp Fiction?        |
+| 3041 |   75 | fr   | 1.00 | 1.00 | 1.00 |  1.00 | NULL                    |         0 |  5.1 | 2026-12-13 12:04:50 | Quelle part du dialogue revient à chaque personnage dans Pulp Fiction ?      |
+| 3042 |    9 | en   | NULL | NULL | 1.00 |  1.00 | NULL                    |         0 |  4.7 | 2026-12-13 12:04:55 | Which films show gladiator fights?                                           |
+| 3042 |    9 | fr   | NULL | NULL | 1.00 |  1.00 | NULL                    |         0 |  6.5 | 2026-12-13 12:05:00 | Quels films montrent des combats de gladiateurs ?                            |
+| 3043 |    9 | en   | NULL | NULL | 1.00 |  1.00 | NULL                    |         0 |  4.2 | 2026-12-13 12:05:07 | Which films are about a government cover-up?                                 |
+| 3043 |    9 | fr   | NULL | NULL | 1.00 |  1.00 | unbacked_entity_literal |         1 | 13.7 | 2026-12-13 12:05:11 | Quels films parlent d'une affaire étouffée par le gouvernement ?             |
+| 3044 |   84 | en   | 1.00 | NULL | 1.00 |  1.00 | NULL                    |         0 |  4.5 | 2026-12-13 12:05:25 | Where is the story of Flora and Son set?                                     |
+| 3044 |   84 | fr   | 1.00 | NULL | 1.00 |  1.00 | NULL                    |         0 |  4.4 | 2026-12-13 12:05:29 | Où se déroule l'histoire de Flora and Son ?                                  |
+| 3045 |   84 | en   | 1.00 | NULL | 1.00 |  1.00 | NULL                    |         0 |  4.1 | 2026-12-13 12:05:34 | Where is the story of The Fault in Our Stars set?                            |
+| 3045 |   84 | fr   | 1.00 | NULL | 1.00 |  1.00 | NULL                    |         0 |  4.4 | 2026-12-13 12:05:38 | Où se déroule l'histoire de Nos étoiles contraires ?                         |
++------+------+------+------+------+------+-------+-------------------------+-----------+------+---------------------+------------------------------------------------------------------------------+
++----------------------+------+------+-----------+-----------+----------+---------------+---------------+-------------------+
+| LOT                  | LANG | RUNS | FULL_PASS | TOTAL_AVG | AVG_SECS | PROMPT_TOKENS | CACHED_TOKENS | COMPLETION_TOKENS |
++----------------------+------+------+-----------+-----------+----------+---------------+---------------+-------------------+
+| 3001-3011 regression | en   |   11 |        11 |      1.00 |      4.9 |        746759 |        609075 |              5247 |
+| 3001-3011 regression | fr   |   11 |        11 |      1.00 |      5.2 |        746796 |        746091 |              5711 |
+| 3035-3045 new        | en   |   11 |        11 |      1.00 |      4.4 |        746754 |        746091 |              5359 |
+| 3035-3045 new        | fr   |   11 |        11 |      1.00 |      5.5 |        818369 |        813766 |              6324 |
++----------------------+------+------+-----------+-----------+----------+---------------+---------------+-------------------+
