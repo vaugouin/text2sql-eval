@@ -1,0 +1,166 @@
+-- check-explainer6-evaluation-ids.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-14 22:00:24 +0100
+--
++-------------------+--------------------------------------------------------+
+| ID_T2S_EVALUATION | QUESTION                                               |
++-------------------+--------------------------------------------------------+
+|              3029 | What is the Woody Allen movie with a bird and a snail? |
+|              3031 | In which films did Louis de Funès act with his sons?   |
++-------------------+--------------------------------------------------------+
++----------+-----------------------------------------------+--------------+------------+----------------+
+| ID_MOVIE | MOVIE_TITLE                                   | RELEASE_YEAR | IMDB_VOTES | IS_DOCUMENTARY |
++----------+-----------------------------------------------+--------------+------------+----------------+
+|    60243 | A Separation                                  |         2011 |     282215 |              0 |
+|      812 | Aladdin                                       |         1992 |     508750 |              0 |
+|   343693 | Aladdin                                       |         1992 |        464 |              0 |
+|   357528 | Aladdin                                       |         1992 |        179 |              0 |
+|      279 | Amadeus                                       |         1984 |     477027 |              0 |
+|      194 | Amélie                                        |         2001 |     851710 |              0 |
+|    19995 | Avatar                                        |         2009 |    1524139 |              0 |
+|   299534 | Avengers: Endgame                             |         2019 |    1516623 |              0 |
+|      665 | Ben-Hur                                       |         1959 |     275239 |              0 |
+|   335984 | Blade Runner 2049                             |         2017 |     781358 |              0 |
+|    25251 | Borsalino                                     |         1970 |       5841 |              0 |
+|   776503 | CODA                                          |         2021 |     235741 |              0 |
+|     8290 | Don't Look Now... We're Being Shot At!        |         1966 |      22993 |              0 |
+|     1871 | Fantomas                                      |         1964 |      14069 |              0 |
+|       13 | Forrest Gump                                  |         1994 |    2559207 |              0 |
+|     4638 | Hot Fuzz                                      |         2007 |     576706 |              0 |
+|  1022789 | Inside Out 2                                  |         2024 |     264912 |              0 |
+|   157336 | Interstellar                                  |         2014 |    2645054 |              0 |
+|    14306 | Marley & Me                                   |         2008 |     177859 |              0 |
+|    31586 | North                                         |         1994 |      15884 |              0 |
+|      134 | O Brother, Where Art Thou?                    |         2000 |     357902 |              0 |
+|    22660 | Old Yeller                                    |         1957 |      17051 |              0 |
+|   872585 | Oppenheimer                                   |         2023 |    1118154 |              0 |
+|      606 | Out of Africa                                 |         1985 |      94792 |              0 |
+|   496243 | Parasite                                      |         2019 |    1213827 |              0 |
+|     9620 | Paycheck                                      |         2003 |     119888 |              0 |
+|      500 | Reservoir Dogs                                |         1992 |    1189973 |              0 |
+|     4148 | Revolutionary Road                            |         2008 |     239791 |              0 |
+|   426426 | Roma                                          |         2018 |     180679 |              0 |
+|      857 | Saving Private Ryan                           |         1998 |    1676770 |              0 |
+|    11324 | Shutter Island                                |         2010 |    1703724 |              0 |
+|      280 | Terminator 2: Judgment Day                    |         1991 |    1313880 |              0 |
+|    11050 | Terms of Endearment                           |         1983 |      71940 |              0 |
+|    74643 | The Artist                                    |         2011 |     257174 |              0 |
+|      155 | The Dark Knight                               |         2008 |    3258967 |              0 |
+|   353491 | The Dark Tower                                |         2017 |     158318 |              0 |
+|      238 | The Godfather                                 |         1972 |    2277686 |              0 |
+|      240 | The Godfather Part II                         |         1974 |    1527389 |              0 |
+|     8054 | The Imaginarium of Doctor Parnassus           |         2009 |     158860 |              0 |
+|    77338 | The Intouchables                              |         2011 |    1051490 |              0 |
+|   503919 | The Lighthouse                                |         2019 |     315303 |              0 |
+|  1021772 | The Lighthouse                                |         2019 |       NULL |              0 |
+|     8587 | The Lion King                                 |         1994 |    1288595 |              0 |
+|      122 | The Lord of the Rings: The Return of the King |         2003 |    2213282 |              0 |
+|     1734 | The Mummy Returns                             |         2001 |     373806 |              0 |
+|     3112 | The Night of the Hunter                       |         1955 |     110760 |              0 |
+|    12584 | The Shootist                                  |         1976 |      29965 |              0 |
+|      597 | Titanic                                       |         1997 |    1423318 |              0 |
+|   361743 | Top Gun: Maverick                             |         2022 |     916477 |              0 |
++----------+-----------------------------------------------+--------------+------------+----------------+
++-----------+----------------------+----------------------+------------+------------+------------+
+| ID_PERSON | PERSON_NAME          | KNOWN_FOR_DEPARTMENT | BIRTH_YEAR | DEATH_YEAR | POPULARITY |
++-----------+----------------------+----------------------+------------+------------+------------+
+|      4566 | Alan Rickman         | Acting               |       1946 |       2016 |     2.9446 |
+|      9273 | Amy Adams            | Acting               |       1974 |       NULL |     4.6715 |
+|   1230844 | Amy Adams            | NULL                 |       1979 |       NULL |     0.2173 |
+|     10690 | Anna Paquin          | Acting               |       1982 |       NULL |     2.4982 |
+|         4 | Carrie Fisher        | Acting               |       1956 |       2016 |      2.299 |
+|     10921 | Charles Laughton     | Acting               |       1899 |       1962 |     3.3617 |
+|      3894 | Christian Bale       | Acting               |       1974 |       NULL |     5.7937 |
+|       525 | Christopher Nolan    | Directing            |       1970 |       NULL |     9.2722 |
+|      8785 | Ciarán Hinds         | Acting               |       1953 |       NULL |     4.6074 |
+|       190 | Clint Eastwood       | Acting               |       1930 |       NULL |     6.5838 |
+|     11180 | David Bradley        | Acting               |       1942 |       NULL |     2.0191 |
+|     94330 | David Bradley        | Acting               |       1953 |       NULL |     1.8454 |
+|   1357431 | David Bradley        | Acting               |       1953 |       NULL |     1.6866 |
+|    199201 | David Bradley        | Directing            |       1920 |       1997 |     1.5077 |
+|    137427 | Denis Villeneuve     | Directing            |       1967 |       NULL |     6.3294 |
+|      1776 | Francis Ford Coppola | Directing            |       1939 |       NULL |     2.2826 |
+|       515 | Glenn Close          | Acting               |       1947 |       NULL |       6.71 |
+|      1810 | Heath Ledger         | Acting               |       1979 |       2008 |     3.8582 |
+|     73421 | Joaquin Phoenix      | Acting               |       1974 |       NULL |     3.4162 |
+|      5049 | John Hurt            | Acting               |       1940 |       2017 |     4.8128 |
+|     11187 | Louis de Funès       | Acting               |       1914 |       1983 |     2.1879 |
+|      3083 | Mario Puzo           | Writing              |       1920 |       1999 |     0.9306 |
+|     19797 | Marlee Matlin        | Acting               |       1965 |       NULL |     1.0847 |
+|      6011 | Michael Haneke       | Directing            |       1942 |       NULL |     1.3804 |
+|      2232 | Michael Keaton       | Acting               |       1951 |       NULL |     3.3873 |
+|     29779 | Michelle MacLaren    | Directing            |       1965 |       NULL |     0.5172 |
+|     19653 | Olivier de Funès     | Acting               |       1949 |       NULL |     0.6265 |
+|       194 | Richard Harris       | Acting               |       1930 |       2002 |      2.417 |
+|     99061 | Richard Harris       | Writing              |       1934 |       NULL |     0.1833 |
+|   3278021 | Richard Harris       | Acting               |       NULL |       NULL |     0.0898 |
+|     11288 | Robert Pattinson     | Acting               |       1986 |       NULL |    14.8348 |
+|     10222 | Roger Moore          | Acting               |       1927 |       2017 |     1.9166 |
+|   1144349 | Roger Moore          | Acting               |       1900 |       1999 |     0.8122 |
+|       738 | Sean Connery         | Acting               |       1930 |       2020 |     3.1581 |
+|     68890 | Tatum O'Neal         | Acting               |       1963 |       NULL |     1.4438 |
+|        31 | Tom Hanks            | Acting               |       1956 |       NULL |    11.1181 |
+|     66633 | Vince Gilligan       | Writing              |       1967 |       NULL |     1.8505 |
+|      1243 | Woody Allen          | Directing            |       1935 |       NULL |     2.1074 |
++-----------+----------------------+----------------------+------------+------------+------------+
++----------+---------------+-------------------+-------------------+------------+
+| ID_SERIE | SERIE_TITLE   | ORIGINAL_LANGUAGE | NUMBER_OF_SEASONS | SERIE_TYPE |
++----------+---------------+-------------------+-------------------+------------+
+|    94605 | Arcane        | en                |                 2 | Scripted   |
+|     1396 | Breaking Bad  | en                |                 5 | Scripted   |
+|      121 | Doctor Who    | en                |                26 | Scripted   |
+|    57243 | Doctor Who    | en                |                13 | Scripted   |
+|   239770 | Doctor Who    | en                |                 2 | Scripted   |
+|     1668 | Friends       | en                |                10 | Scripted   |
+|    20813 | Friends       | en                |                 1 | Scripted   |
+|     4581 | Friends       | ja                |                 1 | Miniseries |
+|   318446 | Friends       | ru                |                 1 | Scripted   |
+|     3713 | Gunsmoke      | en                |                20 | Scripted   |
+|     6480 | House Hunters | en                |               284 | Reality    |
+|    96677 | Lupin         | fr                |                 3 | Scripted   |
+|   224763 | Lupin         | tl                |                 1 | Scripted   |
+|   208446 | Marianne      | fr                |                 2 | Miniseries |
+|    92916 | Marianne      | fr                |                 1 | Scripted   |
+|      456 | The Simpsons  | en                |                46 | Scripted   |
++----------+---------------+-------------------+-------------------+------------+
++---------+----------+---------------------------+--------------+-----------+------------+
+| KIND    | ID_MOVIE | MOVIE_TITLE               | RELEASE_YEAR | BUDGET    | REVENUE    |
++---------+----------+---------------------------+--------------+-----------+------------+
+| revenue |   299534 | Avengers: Endgame         |         2019 | 356000000 | 2942661253 |
+| revenue |    19995 | Avatar                    |         2009 | 237000000 | 2923706026 |
+| revenue |   969681 | Spider-Man: Brand New Day |         2026 | 225000000 | 2533083000 |
+| revenue |    76600 | Avatar: The Way of Water  |         2022 | 460000000 | 2334484620 |
+| revenue |   980477 | Ne Zha 2                  |         2025 |  80000000 | 2270700370 |
++---------+----------+---------------------------+--------------+-----------+------------+
++--------+----------+-------------------------------------------+--------------+-----------+------------+
+| KIND   | ID_MOVIE | MOVIE_TITLE                               | RELEASE_YEAR | BUDGET    | REVENUE    |
++--------+----------+-------------------------------------------+--------------+-----------+------------+
+| budget |    29266 | War and Peace                             |         1968 | 700000000 |   14000000 |
+| budget |   507086 | Jurassic World Dominion                   |         2022 | 658800000 | 1004004592 |
+| budget |   533535 | Deadpool & Wolverine                      |         2024 | 556800000 | 1338073645 |
+| budget |   181812 | Star Wars: The Rise of Skywalker          |         2019 | 489900000 | 1074144248 |
+| budget |    76600 | Avatar: The Way of Water                  |         2022 | 460000000 | 2334484620 |
+| budget |  1789372 | Sith Wars Ep IV - Rise of the Sith Empire |         2026 | 450000000 |          0 |
+| budget |  1647483 | Judge Michael - Rise of the Law           |         2026 | 450000000 |          0 |
+| budget |   575265 | Mission: Impossible - The Final Reckoning |         2025 | 400000000 |  598767057 |
++--------+----------+-------------------------------------------+--------------+-----------+------------+
++------+----------+----------------------------------------+--------------+-----------+----------+-----------+
+| KIND | ID_MOVIE | MOVIE_TITLE                            | RELEASE_YEAR | BUDGET    | REVENUE  | LOSS      |
++------+----------+----------------------------------------+--------------+-----------+----------+-----------+
+| loss |    29266 | War and Peace                          |         1968 | 700000000 | 14000000 | 686000000 |
+| loss |  1825709 | The MINIMAL : a short chapter          |         2026 | 318394400 |   889100 | 317505300 |
+| loss |    78827 | Deewangee                              |         2002 | 220000000 |   992178 | 219007822 |
+| loss |   812583 | Wake Up Dead Man: A Knives Out Mystery |         2025 | 210000000 |  4000000 | 206000000 |
+| loss |   725201 | The Gray Man                           |         2022 | 200000000 |   454023 | 199545977 |
+| loss |   588228 | The Tomorrow War                       |         2021 | 200000000 | 14400000 | 185600000 |
+| loss |  1416316 | Down                                   |         2025 | 180000000 |  1481368 | 178518632 |
+| loss |   800158 | The Killer                             |         2023 | 175000000 |   362113 | 174637887 |
++------+----------+----------------------------------------+--------------+-----------+----------+-----------+
++-----------+----------------+----------+
+| ID_PERSON | PERSON_NAME    | EPISODES |
++-----------+----------------+----------+
+|     52034 | Michael Slovis |        1 |
+|   1214396 | Scott Winant   |        1 |
+|     21377 | Peter Medak    |        1 |
+|    111338 | Adam Bernstein |        1 |
+|     66633 | Vince Gilligan |        1 |
++-----------+----------------+----------+
