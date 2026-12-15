@@ -1,0 +1,142 @@
+-- check-450-criterion-director-ranking.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-15 10:27:34 +0100
+--
++-----------+--------------------------+-------+--------+---------+------------+-------------+--------------+
+| ID_PERSON | PERSON_NAME              | N_ALL | RK_ALL | TIE_ALL | N_NO_SHORT | RK_NO_SHORT | TIE_NO_SHORT |
++-----------+--------------------------+-------+--------+---------+------------+-------------+--------------+
+|      6648 | Ingmar Bergman           |    38 |      1 |       1 |         37 |           1 |            1 |
+|      5026 | Akira Kurosawa           |    27 |      2 |       1 |         27 |           2 |            1 |
+|     95501 | Yasujirō Ozu             |    21 |      4 |       2 |         21 |           3 |            1 |
+|      6817 | Agnès Varda              |    21 |      4 |       2 |         19 |           4 |            1 |
+|     15389 | Louis Malle              |    16 |      6 |       1 |         15 |           5 |            2 |
+|      3776 | Jean-Luc Godard          |    15 |      7 |       1 |         15 |           5 |            2 |
+|      4415 | Federico Fellini         |    14 |      8 |       1 |         14 |           7 |            1 |
+|    119294 | Abbas Kiarostami         |    26 |      3 |       1 |         13 |           8 |            3 |
+|      5970 | Pier Paolo Pasolini      |    13 |      9 |       2 |         13 |           8 |            3 |
+|      2725 | Rainer Werner Fassbinder |    13 |      9 |       2 |         13 |           8 |            3 |
+|       240 | Stanley Kubrick          |    12 |     11 |       3 |         12 |          11 |            1 |
+|     11528 | Jean Renoir              |    12 |     11 |       3 |         11 |          12 |            4 |
+|      2303 | Wim Wenders              |    12 |     11 |       3 |         11 |          12 |            4 |
+|     68424 | Michael Powell           |    11 |     14 |       2 |         11 |          12 |            4 |
+|     12160 | Satyajit Ray             |    11 |     14 |       2 |         11 |          12 |            4 |
+|      2428 | Ernst Lubitsch           |    10 |     16 |       8 |         10 |          16 |            6 |
+|     80702 | Kenji Misumi             |    10 |     16 |       8 |         10 |          16 |            6 |
+|      1032 | Martin Scorsese          |    10 |     16 |       8 |         10 |          16 |            6 |
+|     46230 | Nagisa Ōshima            |    10 |     16 |       8 |         10 |          16 |            6 |
+|      4410 | Roberto Rossellini       |    10 |     16 |       8 |         10 |          16 |            6 |
+|      5655 | Wes Anderson             |    10 |     16 |       8 |         10 |          16 |            6 |
+|       793 | Luis Buñuel              |    10 |     16 |       8 |          9 |          22 |            7 |
+|     13848 | Charlie Chaplin          |     9 |     24 |       8 |          9 |          22 |            7 |
+|      1650 | François Truffaut        |     9 |     24 |       8 |          9 |          22 |            7 |
+|     18598 | Ishirō Honda             |     9 |     24 |       8 |          9 |          22 |            7 |
+|      3831 | Jean-Pierre Melville     |     9 |     24 |       8 |          9 |          22 |            7 |
+|      2891 | Josef von Sternberg      |     9 |     24 |       8 |          9 |          22 |            7 |
+|     97202 | Kenji Mizoguchi          |     9 |     24 |       8 |          9 |          22 |            7 |
+|     28615 | Éric Rohmer              |    10 |     16 |       8 |          8 |          29 |            8 |
+|     16767 | Aki Kaurismäki           |     9 |     24 |       8 |          8 |          29 |            8 |
+|      2636 | Alfred Hitchcock         |     8 |     32 |       7 |          8 |          29 |            8 |
+|       224 | David Cronenberg         |     8 |     32 |       7 |          8 |          29 |            8 |
+|     12238 | David Lean               |     8 |     32 |       7 |          8 |          29 |            8 |
+|      5602 | David Lynch              |     8 |     32 |       7 |          8 |          29 |            8 |
+|     37846 | Emeric Pressburger       |     8 |     32 |       7 |          8 |          29 |            8 |
+|     26959 | Samuel Fuller            |     8 |     32 |       7 |          8 |          29 |            8 |
+|        40 | Orson Welles             |     8 |     32 |       7 |          7 |          37 |           10 |
+|     10828 | Guillermo del Toro       |     7 |     39 |       9 |          7 |          37 |           10 |
+|     11147 | John Cassavetes          |     7 |     39 |       9 |          7 |          37 |           10 |
+|    587603 | Keisuke Kinoshita        |     7 |     39 |       9 |          7 |          37 |           10 |
+|     76978 | Masaki Kobayashi         |     7 |     39 |       9 |          7 |          37 |           10 |
+|     15189 | Michelangelo Antonioni   |     7 |     39 |       9 |          7 |          37 |           10 |
+|       564 | Richard Linklater        |     7 |     39 |       9 |          7 |          37 |           10 |
+|     10346 | Robert Bresson           |     7 |     39 |       9 |          7 |          37 |           10 |
+|     82461 | Seijun Suzuki            |     7 |     39 |       9 |          7 |          37 |           10 |
+|     12453 | Wong Kar-wai             |     7 |     39 |       9 |          7 |          37 |           10 |
+|     11572 | Carl Theodor Dreyer      |     6 |     48 |      20 |          6 |          47 |           18 |
+|     24882 | Jacques Demy             |     6 |     48 |      20 |          6 |          47 |           18 |
+|      5763 | Jacques Tati             |     6 |     48 |      20 |          6 |          47 |           18 |
+|      4429 | Jim Jarmusch             |     6 |     48 |      20 |          6 |          47 |           18 |
+|     10367 | John Waters              |     6 |     48 |      20 |          6 |          47 |           18 |
+|     39058 | Julien Duvivier          |     6 |     48 |      20 |          6 |          47 |           18 |
+|     83360 | Kimiyoshi Yasuda         |     6 |     48 |      20 |          6 |          47 |           18 |
+|     24551 | Kinuyo Tanaka            |     6 |     48 |      20 |          6 |          47 |           18 |
+|     97205 | Kon Ichikawa             |     6 |     48 |      20 |          6 |          47 |           18 |
+|     82949 | Koreyoshi Kurahara       |     6 |     48 |      20 |          6 |          47 |           18 |
+|      6011 | Michael Haneke           |     6 |     48 |      20 |          6 |          47 |           18 |
+|     65452 | Mike Leigh               |     6 |     48 |      20 |          6 |          47 |           18 |
+|     14132 | Nicolas Roeg             |     6 |     48 |      20 |          6 |          47 |           18 |
+|      9789 | Robert Altman            |     6 |     48 |      20 |          6 |          47 |           18 |
+|      3556 | Roman Polanski           |     6 |     48 |      20 |          6 |          47 |           18 |
+|      1884 | Steven Soderbergh        |     6 |     48 |      20 |          6 |          47 |           18 |
+|       280 | Terry Gilliam            |     6 |     48 |      20 |          6 |          47 |           18 |
+|     12329 | Vittorio De Sica         |     6 |     48 |      20 |          6 |          47 |           18 |
+|    130030 | Chantal Akerman          |     9 |     24 |       8 |          5 |          65 |           31 |
+|    125690 | Mikio Naruse             |     6 |     48 |      20 |          5 |          65 |           31 |
+|      2490 | Alexander Korda          |     5 |     68 |      31 |          5 |          65 |           31 |
+|    163190 | Allan King               |     5 |     68 |      31 |          5 |          65 |           31 |
+|      8452 | Andrei Tarkovsky         |     5 |     68 |      31 |          5 |          65 |           31 |
+|     18574 | Budd Boetticher          |     5 |     68 |      31 |          5 |          65 |           31 |
+|     17554 | Dušan Makavejev          |     5 |     68 |      31 |          5 |          65 |           31 |
+|    143035 | Edward Yang              |     5 |     68 |      31 |          5 |          65 |           31 |
+|      2559 | Henri-Georges Clouzot    |     5 |     68 |      31 |          5 |          65 |           31 |
+|     11435 | Howard Hawks             |     5 |     68 |      31 |          5 |          65 |           31 |
+|     56209 | Jean-Pierre Dardenne     |     5 |     68 |      31 |          5 |          65 |           31 |
+|      1223 | Joel Coen                |     5 |     68 |      31 |          5 |          65 |           31 |
+|     14227 | Jules Dassin             |     5 |     68 |      31 |          5 |          65 |           31 |
+|     30561 | Jun Fukuda               |     5 |     68 |      31 |          5 |          65 |           31 |
+|   1077301 | Kazuo Hara               |     5 |     68 |      31 |          5 |          65 |           31 |
+|      1126 | Krzysztof Kieślowski     |     5 |     68 |      31 |          5 |          65 |           31 |
+|        42 | Lars von Trier           |     5 |     68 |      31 |          5 |          65 |           31 |
+|     45138 | Luc Dardenne             |     5 |     68 |      31 |          5 |          65 |           31 |
+|     15127 | Luchino Visconti         |     5 |     68 |      31 |          5 |          65 |           31 |
+|     25161 | Marcel Carné             |     5 |     68 |      31 |          5 |          65 |           31 |
+|      5656 | Noah Baumbach            |     5 |     68 |      31 |          5 |          65 |           31 |
+|     21678 | Olivier Assayas          |     5 |     68 |      31 |          5 |          65 |           31 |
+|    557134 | Ousmane Sembène          |     5 |     68 |      31 |          5 |          65 |           31 |
+|    548816 | Pierre Étaix             |     5 |     68 |      31 |          5 |          65 |           31 |
+|    148082 | Sacha Guitry             |     5 |     68 |      31 |          5 |          65 |           31 |
+|     20025 | Shōhei Imamura           |     5 |     68 |      31 |          5 |          65 |           31 |
+|     39996 | Sidney Lumet             |     5 |     68 |      31 |          5 |          65 |           31 |
+|     30715 | Terrence Malick          |     5 |     68 |      31 |          5 |          65 |           31 |
+|     26760 | Tsui Hark                |     5 |     68 |      31 |          5 |          65 |           31 |
+|     10249 | Volker Schlöndorff       |     5 |     68 |      31 |          5 |          65 |           31 |
+|     65852 | Zoltan Korda             |     5 |     68 |      31 |          5 |          65 |           31 |
+|     21113 | D. A. Pennebaker         |     5 |     68 |      31 |          4 |          96 |           34 |
+|        13 | Albert Brooks            |     4 |     99 |      37 |          4 |          96 |           34 |
+|      1418 | Albert Maysles           |     4 |     99 |      37 |          4 |          96 |           34 |
+|      2801 | Andrzej Wajda            |     4 |     99 |      37 |          4 |          96 |           34 |
+|     29504 | Basil Dearden            |     4 |     99 |      37 |          4 |          96 |           34 |
+|     96934 | Bo Widerberg             |     4 |     99 |      37 |          4 |          96 |           34 |
+|     96369 | Carlos Saura             |     4 |     99 |      37 |          4 |          96 |           34 |
+|     15378 | Carol Reed               |     4 |     99 |      37 |          4 |          96 |           34 |
+|      9888 | Claire Denis             |     4 |     99 |      37 |          4 |          96 |           34 |
+|     37770 | Claude Autant-Lara       |     4 |     99 |      37 |          4 |          96 |           34 |
+|     27436 | Costa-Gavras             |     4 |     99 |      37 |          4 |          96 |           34 |
+|    139002 | David Maysles            |     4 |     99 |      37 |          4 |          96 |           34 |
+|      1224 | Ethan Coen               |     4 |     99 |      37 |          4 |          96 |           34 |
+|     87267 | Francesco Rosi           |     4 |     99 |      37 |          4 |          96 |           34 |
+|        68 | Fritz Lang               |     4 |     99 |      37 |          4 |          96 |           34 |
+|     13899 | G.W. Pabst               |     4 |     99 |      37 |          4 |          96 |           34 |
+|      5216 | Gus Van Sant             |     4 |     99 |      37 |          4 |          96 |           34 |
+|    233660 | Hiroshi Shimizu          |     4 |     99 |      37 |          4 |          96 |           34 |
+|     96801 | Hiroshi Teshigahara      |     4 |     99 |      37 |          4 |          96 |           34 |
+|     18897 | Jackie Chan              |     4 |     99 |      37 |          4 |          96 |           34 |
+|     27014 | Jan Troell               |     4 |     99 |      37 |          4 |          96 |           34 |
+|     10757 | Jane Campion             |     4 |     99 |      37 |          4 |          96 |           34 |
+|      6593 | John Huston              |     4 |     99 |      37 |          4 |          96 |           34 |
+|     19304 | John Schlesinger         |     4 |     99 |      37 |          4 |          96 |           34 |
+|     30008 | Leo McCarey              |     4 |     99 |      37 |          4 |          96 |           34 |
+|     55156 | Mai Zetterling           |     4 |     99 |      37 |          4 |          96 |           34 |
+|    133518 | Masahiro Shinoda         |     4 |     99 |      37 |          4 |          96 |           34 |
+|     14353 | Max Ophüls               |     4 |     99 |      37 |          4 |          96 |           34 |
+|    135650 | Melvin Van Peebles       |     4 |     99 |      37 |          4 |          96 |           34 |
+|     30249 | Preston Sturges          |     4 |     99 |      37 |          4 |          96 |           34 |
+|    234569 | Raffaello Matarazzo      |     4 |     99 |      37 |          4 |          96 |           34 |
+|     33166 | René Clair               |     4 |     99 |      37 |          4 |          96 |           34 |
+|      5281 | Spike Lee                |     4 |     99 |      37 |          4 |          96 |           34 |
+|      8741 | Victor Sjöström          |     4 |     99 |      37 |          4 |          96 |           34 |
+|     11983 | Alain Resnais            |     4 |     99 |      37 |          3 |         130 |           67 |
+|     18533 | Errol Morris             |     4 |     99 |      37 |          3 |         130 |           67 |
+|      9730 | Jean Cocteau             |     4 |     99 |      37 |          3 |         130 |           67 |
+|   1091914 | Marlon Riggs             |     6 |     48 |      20 |          2 |         197 |          128 |
+|     78185 | Albert Lamorisse         |     5 |     68 |      31 |          2 |         197 |          128 |
+|     59874 | Robert Downey Sr.        |     4 |     99 |      37 |          2 |         197 |          128 |
++-----------+--------------------------+-------+--------+---------+------------+-------------+--------------+
