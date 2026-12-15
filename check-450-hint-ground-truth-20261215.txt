@@ -1,0 +1,83 @@
+-- check-450-hint-ground-truth.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-15 07:11:00 +0100
+--
++--------------+-----------------------+----------------+------------------+-------+
+| ID_TECHNICAL | DESCRIPTION           | DESCRIPTION_FR | TECHNICAL_TYPE   | FILMS |
++--------------+-----------------------+----------------+------------------+-------+
+|            4 | technicolor           | NULL           | color_technology |  3073 |
+|           11 | metrocolor            | NULL           | color_technology |   224 |
+|           15 | eastmancolor          | NULL           | color_technology |  1662 |
+|           19 | fujicolor             | NULL           | color_technology |    71 |
+|           23 | agfacolor             | NULL           | color_technology |    24 |
+|           24 | warnercolor           | NULL           | color_technology |    23 |
+|           37 | colorfilm             | NULL           | color_technology |     1 |
+|           38 | cinecolor             | NULL           | color_technology |    27 |
+|           39 | sovcolor              | NULL           | color_technology |    21 |
+|           40 | anscocolor            | NULL           | color_technology |     9 |
+|           41 | pathécolor            | NULL           | color_technology |    17 |
+|           43 | trucolor              | NULL           | color_technology |    16 |
+|           46 | gevacolor             | NULL           | color_technology |    24 |
+|           48 | gasparcolor           | NULL           | color_technology |     1 |
+|           57 | color_movie           | couleur        | medium_format    | 98566 |
+|           58 | black_and_white_movie | noir et blanc  | medium_format    | 55005 |
+|           59 | silent_movie          | muet           | medium_format    |  4396 |
++--------------+-----------------------+----------------+------------------+-------+
++----------+-----------------------+--------------+----------+--------------------+---------------------+
+| ID_MOVIE | MOVIE_TITLE           | RELEASE_YEAR | IS_COLOR | IS_BLACK_AND_WHITE | TECHNICAL_IDS       |
++----------+-----------------------+--------------+----------+--------------------+---------------------+
+|      488 | The African Queen     |         1952 |        1 |                  0 | 4,9,17,51,57,62     |
+|    10178 | The Caine Mutiny      |         1954 |        1 |                  0 | 4,9,51,57,62        |
+|    34689 | The Barefoot Contessa |         1954 |        1 |                  0 | 4,57                |
+|     5996 | We're No Angels       |         1955 |        1 |                  0 | 4,9,16,17,51,57,66  |
+|    63618 | The Left Hand of God  |         1955 |        1 |                  0 | 2,3,5,9,17,51,57,72 |
+|    94608 | The Happy Ending      |         1969 |        1 |                  0 | 57                  |
++----------+-----------------------+--------------+----------+--------------------+---------------------+
++----------+-----------------------------------------+----------+--------------------+
+| ID_MOVIE | MOVIE_TITLE                             | IS_COLOR | IS_BLACK_AND_WHITE |
++----------+-----------------------------------------+----------+--------------------+
+|       13 | Forrest Gump                            |        1 |                  1 |
+|       24 | Kill Bill: Vol. 1                       |        1 |                  1 |
+|       73 | American History X                      |        1 |                  1 |
+|       77 | Memento                                 |        1 |                  1 |
+|      194 | Amélie                                  |        1 |                  1 |
+|      424 | Schindler's List                        |        1 |                  1 |
+|    20803 | Ivan Vasilyevich Changes His Profession |        1 |                  1 |
+|    35572 | Harishchandrachi Factory                |        1 |                  1 |
+|    40998 | Kannathil Muthamittal                   |        1 |                  1 |
+|   496243 | Parasite                                |        1 |                  1 |
++----------+-----------------------------------------+----------+--------------------+
++------------+---------+-------------+
+| BOTH_FLAGS | BW_ONLY | COLOUR_ONLY |
++------------+---------+-------------+
+|       1642 |   53183 |       95336 |
++------------+---------+-------------+
++-------+---------+---------+--------------+
+| FILMS | BW_ONLY | BW_FLAG | BW_TECHNICAL |
++-------+---------+---------+--------------+
+|    62 |      43 |      44 |           44 |
++-------+---------+---------+--------------+
++----------+------------------------------------------+------------+-----------------+----------+------------+-------------+------------+
+| ID_AWARD | AWARD_NAME                               | AWARD_TYPE | ID_AWARD_PARENT | CHILDREN | MOVIE_ROWS | PERSON_ROWS | SERIE_ROWS |
++----------+------------------------------------------+------------+-----------------+----------+------------+-------------+------------+
+|      269 | Academy Award for Best Actress           | award      |           10464 |        0 |         97 |         100 |          0 |
+|      146 | Academy Award for Best Picture           | award      |           10464 |        0 |         98 |         139 |          0 |
+|    10464 | Academy Awards                           | award      |            NULL |       64 |          1 |          16 |          0 |
+|    27357 | British Academy Film Awards              | award      |            NULL |       37 |          6 |          12 |          1 |
+|    25677 | César Award for Best Film                | award      |            9151 |        0 |         26 |          29 |          0 |
+|     3873 | Emmy Award                               | award      |            NULL |       16 |          3 |         541 |         10 |
+|    11809 | Golden Lion                              | award      |            NULL |        0 |         68 |          73 |          0 |
+|    23616 | Golden Lion                              | award      |            NULL |        0 |          0 |           1 |          0 |
+|    44970 | Golden Lion                              | award      |            NULL |        0 |          0 |           1 |          0 |
+|     9451 | Golden Raspberry Award for Worst Picture | award      |           19585 |        0 |         37 |          21 |          0 |
+|    27238 | Honorary César                           | award      |            9151 |        0 |          0 |          52 |          0 |
+|    27380 | Louis Delluc Prize                       | award      |            NULL |        0 |         83 |          79 |          1 |
+|     9539 | Palme d'Or                               | award      |           44926 |        0 |         84 |          78 |          0 |
+|      367 | Primetime Emmy Award                     | award      |            3873 |       87 |          1 |         118 |          1 |
+|     8525 | Prix Jean Vigo                           | award      |            NULL |        0 |          8 |          20 |          0 |
+|     9550 | star on Hollywood Walk of Fame           | award      |            NULL |        0 |          1 |        2182 |          0 |
++----------+------------------------------------------+------------+-----------------+----------+------------+-------------+------------+
++------------+--------+
+| AWARD_TYPE | AWARDS |
++------------+--------+
+| award      |  18341 |
++------------+--------+
