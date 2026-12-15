@@ -1,0 +1,63 @@
+-- check-450-three-drops.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-15 13:32:12 +0100
+--
++-------------------+----------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------+
+| ID_T2S_EVALUATION | ID_T2S_EVALUATION_CATEGORY | ASSERTIONS_QUERY_RESULT                                                                                                                                                                                                                                                                                                                                                                    | TIM_UPDATED         |
++-------------------+----------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------+
+|                69 |                         16 | ID_PERSON IN (2240)                                                                                                                                                                                                                                                                                                                                                                        | 2026-12-06 11:15:49 |
+|               190 |                         22 | ID_MOVIE IN (27205, 157336, 280, 693134, 10681, 299536, 299534, 76341, 634649, 118340, 438631, 286217, 335984, 24428, 19995, 1726, 127585, 137113, 284053, 447365, 13475, 330459, 271110, 49047, 49538, 140607, 100402, 54138, 180, 13183, 1895, 283995, 119450, 786892, 533535, 101299, 558, 76600, 557, 83533, 333339, 36658, 315635, 281338, 577922, 83542, 99861, 563, 1242898, 38055) | 2026-12-06 11:15:49 |
+|              2513 |                         86 | ID_SERIE IN (87471, 116865, 13819, 456, 217772, 56389, 344627, 4231, 2190, 34860, 57480, 5811, 57911, 2153, 60572)                                                                                                                                                                                                                                                                         | 2026-12-06 11:15:49 |
++-------------------+----------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------+
+*************************** 1. row ***************************
+ ID_EVAL: 69
+    LANG: en
+      RS: 1
+  Q_ANON: {{Department_name1}} {{Person_name1}}
+SQL_ANON: SELECT DISTINCT T_WC_T2S_PERSON.ID_PERSON, T_WC_T2S_PERSON.PERSON_NAME, T_WC_T2S_PERSON.POPULARITY, T_WC_T2S_PERSON.KNOWN_FOR_DEPARTMENT, T_WC_T2S_PERSON.BIRTH_YEAR, T_WC_T2S_PERSON.DEATH_YEAR, T_WC_T2S_PERSON.PROFILE_PATH FROM T_WC_T2S_PERSON WHERE T_WC_T2S_PERSON.PERSON_NAME = '{{Person_name1}}' ORDER BY T_WC_T2S_PERSON.POPULARITY DESC
+*************************** 2. row ***************************
+ ID_EVAL: 69
+    LANG: fr
+      RS: 1
+  Q_ANON: {{Department_name1}} {{Person_name1}}
+SQL_ANON: SELECT DISTINCT T_WC_T2S_PERSON.ID_PERSON, T_WC_T2S_PERSON.PERSON_NAME, T_WC_T2S_PERSON.POPULARITY, T_WC_T2S_PERSON.KNOWN_FOR_DEPARTMENT, T_WC_T2S_PERSON.BIRTH_YEAR, T_WC_T2S_PERSON.DEATH_YEAR, T_WC_T2S_PERSON.PROFILE_PATH FROM T_WC_T2S_PERSON WHERE T_WC_T2S_PERSON.PERSON_NAME = '{{Person_name1}}' ORDER BY T_WC_T2S_PERSON.POPULARITY DESC
+*************************** 3. row ***************************
+ ID_EVAL: 190
+    LANG: en
+      RS: 1
+  Q_ANON: Which {{Movie_genre1}} movies have a budget over $100M?
+SQL_ANON: SELECT DISTINCT T_WC_T2S_MOVIE.ID_MOVIE, T_WC_T2S_MOVIE.MOVIE_TITLE, T_WC_T2S_MOVIE.DAT_RELEASE, T_WC_T2S_MOVIE.ID_IMDB, T_WC_T2S_MOVIE.IMDB_RATING, T_WC_T2S_MOVIE.IMDB_RATING_WEIGHTED, T_WC_T2S_MOVIE.IMDB_VOTES, T_WC_T2S_MOVIE.POSTER_PATH, T_WC_T2S_MOVIE.RUNTIME, T_WC_T2S_MOVIE.TAGLINE, T_WC_T2S_MOVIE.ID_CRITERION_SPINE FROM T_WC_T2S_MOVIE JOIN T_WC_T2S_MOVIE_GENRE ON T_WC_T2S_MOVIE_GENRE.ID_MOVIE = T_WC_T2S_MOVIE.ID_MOVIE WHERE T_WC_T2S_MOVIE_GENRE.ID_GENRE = '{{Movie_genre1}}' AND T_WC_T2S_MOVIE.BUDGET > 100000000 ORDER BY T_WC_T2S_MOVIE.IMDB_RATING_WEIGHTED DESC
+*************************** 4. row ***************************
+ ID_EVAL: 190
+    LANG: fr
+      RS: 1
+  Q_ANON: Quels films de {{Movie_genre1}} ont un budget de plus de 100 millions de dollars ?
+SQL_ANON: SELECT DISTINCT T_WC_T2S_MOVIE.ID_MOVIE, T_WC_T2S_MOVIE.MOVIE_TITLE, T_WC_T2S_MOVIE.DAT_RELEASE, T_WC_T2S_MOVIE.ID_IMDB, T_WC_T2S_MOVIE.IMDB_RATING, T_WC_T2S_MOVIE.IMDB_RATING_WEIGHTED, T_WC_T2S_MOVIE.IMDB_VOTES, T_WC_T2S_MOVIE.POSTER_PATH, T_WC_T2S_MOVIE.RUNTIME, T_WC_T2S_MOVIE.TAGLINE, T_WC_T2S_MOVIE.ID_CRITERION_SPINE FROM T_WC_T2S_MOVIE JOIN T_WC_T2S_MOVIE_GENRE ON T_WC_T2S_MOVIE_GENRE.ID_MOVIE = T_WC_T2S_MOVIE.ID_MOVIE WHERE T_WC_T2S_MOVIE_GENRE.ID_GENRE = '{{Movie_genre1}}' AND T_WC_T2S_MOVIE.BUDGET > 100000000 ORDER BY T_WC_T2S_MOVIE.IMDB_RATING_WEIGHTED DESC
+*************************** 5. row ***************************
+ ID_EVAL: 2513
+    LANG: en
+      RS: 1
+  Q_ANON: List {{Serie_genre1}} tv series with the most seasons
+SQL_ANON: SELECT DISTINCT T_WC_T2S_SERIE.ID_SERIE, T_WC_T2S_SERIE.SERIE_TITLE, T_WC_T2S_SERIE.DAT_FIRST_AIR, T_WC_T2S_SERIE.DAT_LAST_AIR, T_WC_T2S_SERIE.ID_IMDB, T_WC_T2S_SERIE.IMDB_RATING, T_WC_T2S_SERIE.IMDB_RATING_WEIGHTED, T_WC_T2S_SERIE.IMDB_VOTES, T_WC_T2S_SERIE.POSTER_PATH, T_WC_T2S_SERIE.NUMBER_OF_SEASONS, T_WC_T2S_SERIE.NUMBER_OF_EPISODES, T_WC_T2S_SERIE.TAGLINE, T_WC_T2S_SERIE.ID_CRITERION_SPINE FROM T_WC_T2S_SERIE JOIN T_WC_T2S_SERIE_GENRE ON T_WC_T2S_SERIE_GENRE.ID_SERIE = T_WC_T2S_SERIE.ID_SERIE WHERE T_WC_T2S_SERIE_GENRE.ID_GENRE = '{{Serie_genre1}}' AND T_WC_T2S_SERIE.NUMBER_OF_SEASONS IS NOT NULL ORDER BY T_WC_T2S_SERIE.NUMBER_OF_SEASONS DESC LIMIT 100
+*************************** 6. row ***************************
+ ID_EVAL: 2513
+    LANG: fr
+      RS: 1
+  Q_ANON: Liste les séries télévisées d'{{Serie_genre1}} avec le plus de saisons
+SQL_ANON: SELECT DISTINCT T_WC_T2S_SERIE.ID_SERIE, T_WC_T2S_SERIE.SERIE_TITLE, T_WC_T2S_SERIE.DAT_FIRST_AIR, T_WC_T2S_SERIE.DAT_LAST_AIR, T_WC_T2S_SERIE.ID_IMDB, T_WC_T2S_SERIE.IMDB_RATING, T_WC_T2S_SERIE.IMDB_RATING_WEIGHTED, T_WC_T2S_SERIE.IMDB_VOTES, T_WC_T2S_SERIE.POSTER_PATH, T_WC_T2S_SERIE.NUMBER_OF_SEASONS, T_WC_T2S_SERIE.NUMBER_OF_EPISODES, T_WC_T2S_SERIE.TAGLINE, T_WC_T2S_SERIE.ID_CRITERION_SPINE FROM T_WC_T2S_SERIE JOIN T_WC_T2S_SERIE_GENRE ON T_WC_T2S_SERIE_GENRE.ID_SERIE = T_WC_T2S_SERIE.ID_SERIE WHERE T_WC_T2S_SERIE_GENRE.ID_GENRE = '{{Serie_genre1}}' AND T_WC_T2S_SERIE.NUMBER_OF_SEASONS IS NOT NULL ORDER BY T_WC_T2S_SERIE.NUMBER_OF_SEASONS DESC LIMIT 100
++-------------+------+-------------+
+| SERIE_TYPE  | N    | MAX_SEASONS |
++-------------+------+-------------+
+| Scripted    | 9304 |         101 |
+| Miniseries  |  505 |           9 |
+| Video       |  313 |          62 |
+| Documentary |   20 |          14 |
+| Reality     |    7 |           9 |
+| Talk Show   |    4 |           2 |
+| News        |    2 |           2 |
++-------------+------+-------------+
+
+-- ---------------------------------------------------------------------
+-- mariadb stderr. The statements after each error below were still run
+-- (--force), so the results above are complete except for those.
+-- ---------------------------------------------------------------------
+ERROR 1054 (42S22) at line 25: Unknown column 's.ORIGIN_COUNTRY' in 'field list'
