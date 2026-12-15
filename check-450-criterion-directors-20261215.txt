@@ -1,0 +1,12 @@
+-- check-450-criterion-directors.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-15 09:08:06 +0100
+--
++-----------+-------------------+----------+---------+---------------+--------------+
+| ID_PERSON | PERSON_NAME       | DEPT_ALL | JOB_ALL | DEPT_NO_SHORT | JOB_NO_SHORT |
++-----------+-------------------+----------+---------+---------------+--------------+
+|      3583 | Suzanne Schiffman |       14 |       0 |            14 |            0 |
+|      5983 | Katinka Faragó    |        8 |       0 |             8 |            0 |
+|      9888 | Claire Denis      |        8 |       4 |             8 |            4 |
+|     83199 | Tokuzō Tanaka     |        7 |       3 |             7 |            3 |
+|   1034489 | Pauli Pentti      |        7 |       0 |             6 |            0 |
++-----------+-------------------+----------+---------+---------------+--------------+
