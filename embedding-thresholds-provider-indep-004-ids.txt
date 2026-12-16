@@ -1,0 +1,19 @@
+# PROVIDER-INDEP-004, 2026-12-16. The 62 evaluations whose 1.1.21 executions (OpenAI, EN and FR)
+# resolved a placeholder through the embeddings search of a collection whose min_fuzz_ratio changes
+# in fastapi-text2sql data/entity_resolution.json: topics, t2slocations, nominations, collections,
+# movements, plus deaths and groups (thresholds kept, listed as the regression check of that choice).
+# Read by text2sql-eval.sh through EVAL_IDS_FILE.
+# collections
+292 723 2927
+# deaths
+2236 2237 2467 2468 3021 3028
+# groups
+2226 2232 2233 2234 2295 2298 2299 2448 3046 3048
+# movements
+31 43 68 119 495 677 2300 2518
+# nominations
+2456 2469 2470
+# t2slocations
+291 424 2147 2149 2150 2231 2248 2504 2517 2527 2540 2541 2542 2543 2544 2545 2546 2547 2711 2922 2923 2926 2928
+# topics
+30 34 71 501 502 2538 3019 3042 3043
