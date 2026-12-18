@@ -12,10 +12,12 @@ with retrieve_from_cache and store_to_cache off and no flex_processing (standard
 production). Only llm_model_text2sql changes; the other tasks keep the API defaults. About
 $0.01 per question and model on a warm cache.
 
-Run (PC, over Tailscale; Blue = 8186, Green = 8187):
+Run (PC, over Tailscale), on a named instance (blue, green, violet, brown; ports from
+TEXT2SQL_API_INSTANCES of .env, or the four known ones):
   cd text2sql-eval
   PYTHONUTF8=1 uv run --no-project python latency-text2sql-models.py \
-      --models gpt-6.1-terra,gpt-6-sol --n 20 --port 8186
+      --models gpt-6.1-terra,gpt-6-sol --n 20 --instance violet
+--port still works for an instance outside the list (TEXT2SQL-EVAL-011).
 The API key is read from .env (TEXT2SQL_API_KEY), never printed. The full per-question result is
 written to data/bench/latency-text2sql-YYYYMMDD.json, which stays local (data/bench/ is
 git-ignored: it carries bank questions verbatim, EVALUATIONS-008).
@@ -29,6 +31,8 @@ import sys
 import time
 import urllib.request
 from pathlib import Path
+
+import api_target
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_EXPORT = (ROOT.parent / "shared_data" / "text2sql-eval" / "evaluation_execution"
@@ -96,11 +100,24 @@ def main():
     ap.add_argument("--n", type=int, default=20)
     ap.add_argument("--seed", type=int, default=20261110)
     ap.add_argument("--host", default="100.113.161.122")
-    ap.add_argument("--port", type=int, default=8186, help="8186 Blue, 8187 Green")
+    ap.add_argument("--instance", default="", help="blue, green, violet or brown (overrides --port)")
+    ap.add_argument("--port", type=int, default=8186, help="port of an instance outside the list (default 8186)")
     ap.add_argument("--export", type=Path, default=DEFAULT_EXPORT, help="campaign export folder to draw from")
     args = ap.parse_args()
     a, b = [m.strip() for m in args.models.split(",")]
-    url, key = f"http://{args.host}:{args.port}/search/text2sql", api_key()
+    port = args.port
+    if args.instance:
+        known = api_target.instances(api_target.read_env_file(ROOT / ".env"))
+        if args.instance.lower() not in known:
+            sys.exit(f"unknown instance {args.instance!r}; known: {', '.join(sorted(known))}")
+        port = known[args.instance.lower()]
+    base, key = f"http://{args.host}:{port}", api_key()
+    url = f"{base}/search/text2sql"
+    ident = api_target.fetch_identity(base, key)
+    print(f"Target {base}: instance {ident['instance']}, api_version {ident['api_version']}, HTTP {ident['status']}")
+    errors = api_target.check_identity({"base_url": base, "instance": args.instance.lower() or None}, ident)
+    if errors:
+        sys.exit("; ".join(errors))
     rows = []
     for n, (i, q) in enumerate(pick_questions(args.export, args.n, args.seed)):
         r = {"id": i, "question": q}

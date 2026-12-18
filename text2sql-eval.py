@@ -19,6 +19,7 @@ import html
 import sys
 
 import entity_extraction_eval_functions as ee_eval
+import api_target
 import text2sql_eval_functions as t2s_eval
 
 # Load environment variables from .env file
@@ -620,6 +621,16 @@ _parser.add_argument("--answer-single-value-model", default="gpt-4o",
                      help="Namespace label only since FASTAPI-TEXT2SQL-331, not sent to the API (default: gpt-4o)")
 _parser.add_argument("--api-version", default="1.1.14",
                      help="API version to evaluate against (default: 1.1.14)")
+# TEXT2SQL-EVAL-011 (2026-12-17). The instance is named, not derived from the version: several
+# instances run side by side (blue, green, violet, brown) and any of them may serve any version.
+# Without either flag the old parity rule (even patch on API_PORT_BLUE, odd on API_PORT_GREEN)
+# still applies, with a warning. Phase 11 checks GET / of the target first and stops on a version
+# or instance mismatch; the instance is written into JSON_RESULT (eval_target) and the export.
+_parser.add_argument("--instance", default="",
+                     help="API instance to evaluate (blue, green, violet, brown; list in "
+                          "TEXT2SQL_API_INSTANCES of .env), on the host of TEXT2SQL_API_URL")
+_parser.add_argument("--api-url", default="",
+                     help="Full base URL of the API, scheme and port included (overrides --instance's port)")
 _parser.add_argument("--language", default="*",
                      help="Language filter: 'en', 'fr', or '*' for all (default: *)")
 _parser.add_argument("--store-to-cache", dest="store_to_cache", action="store_true",
@@ -841,6 +852,31 @@ try:
             #arrprocessscope = {11: 'run evals'}
             #arrprocessscope = {20: 'process evals'}
             arrprocessscope = {4: 'translate categories to French', 5: 'translate EN to FR', 6: 'translate FR to EN', 10: 'cleanup deleted eval executions', 11: 'run evals', 20: 'process evals', 30: 'export categories to JSON', 31: 'export evaluations to JSON', 32: 'export executions to JSON'}
+            # TEXT2SQL-EVAL-011: resolve the target once and check it answers the expected version
+            # (and instance, when one is named) before phase 11 sends its first question. The
+            # per-answer api_version check below stays: it catches a restart during the run.
+            dictapitarget = None
+            if 11 in arrprocessscope:
+                try:
+                    dictapitarget = api_target.resolve(_cli_args.api_url, _cli_args.instance, strapiversioneval)
+                except ValueError as e:
+                    print(f"API target: {e}")
+                    sys.exit(2)
+                if dictapitarget["warning"]:
+                    print(f"⚠ {dictapitarget['warning']}")
+                dictapiidentity = api_target.fetch_identity(dictapitarget["base_url"], os.getenv("TEXT2SQL_API_KEY", ""))
+                print(f"API target ({dictapitarget['source']}): {dictapitarget['base_url']}, instance "
+                      f"{dictapiidentity.get('instance') or '?'}, api_version {dictapiidentity.get('api_version') or '?'}, "
+                      f"bktrees_ready {dictapiidentity.get('bktrees_ready')}")
+                arrtargeterrors = api_target.check_identity(dictapitarget, dictapiidentity, strapiversioneval)
+                if arrtargeterrors:
+                    for strerror in arrtargeterrors:
+                        print(f"API target mismatch: {strerror}")
+                    print("Stopped before the first question: nothing was sent, nothing was stored.")
+                    sys.exit(2)
+                # What the instance says of itself wins over the name asked for (an --api-url
+                # without --instance has only the answer of GET / to go by).
+                dictapitarget["instance"] = dictapiidentity.get("instance") or dictapitarget["instance"]
             #arrprocessscope = {4: 'translate categories to French', 5: 'translate EN to FR', 6: 'translate FR to EN', 10: 'cleanup deleted eval executions', 20: 'process evals', 30: 'export categories to JSON', 31: 'export evaluations to JSON', 32: 'export executions to JSON'}
             strrunevalidold = cp.f_getservervariable("strtext2sqlevalrunevalid",0)
             # Pre-initialize process-20 accumulators so the global-score summary
@@ -1170,18 +1206,9 @@ try:
                                 if not arrlangpairs:
                                     continue
 
-                            # Connection setup
-                            base_url_env = os.getenv("TEXT2SQL_API_URL", "http://localhost")
-                            parsed_base_url = urlparse(base_url_env)
-                            base_scheme = parsed_base_url.scheme or "http"
-                            base_host = parsed_base_url.hostname or "localhost"
-                            version_parts = strapiversioneval.split('.')
-                            patch_version = int(version_parts[2])
-                            api_port_blue = int(os.getenv("API_PORT_BLUE", 8000))
-                            api_port_green = int(os.getenv("API_PORT_GREEN", 8001))
-                            api_port = api_port_blue if patch_version % 2 == 0 else api_port_green
-
-                            base_url = f"{base_scheme}://{base_host}:{api_port}"
+                            # Connection setup: the target resolved and checked before phase 11
+                            # (TEXT2SQL-EVAL-011), no longer the parity of the version.
+                            base_url = dictapitarget["base_url"]
                             url = f"{base_url}/search/text2sql"
                             api_key = os.getenv("TEXT2SQL_API_KEY")
                             headers = {"Content-Type": "application/json"}
@@ -1298,6 +1325,14 @@ try:
                                     if not response_json["cache_pass"]["served_from_cache"]:
                                         print(f"⚠ Cache pass: eval id {lngid} [{strevallang}] was NOT served from the cache"
                                               f" (cache_bypassed_by_feedback={response_json.get('cache_bypassed_by_feedback')})")
+                                # TEXT2SQL-EVAL-011: which instance answered, kept in JSON_RESULT (no
+                                # column, so no migration) and copied to api_input.instance on export.
+                                # The port only, not the host: exports travel further than the .env.
+                                response_json["eval_target"] = {
+                                    "instance": dictapitarget["instance"],
+                                    "port": urlparse(base_url).port,
+                                    "source": dictapitarget["source"],
+                                }
                                 response_text = json.dumps(response_json, ensure_ascii=False)
                                 print("FastAPI text2sql response received")
                                 print(response_json)
@@ -1993,6 +2028,10 @@ try:
                                         # OpenAI embeddings model (rows before the column).
                                         "vision_model": row.get('VISION_MODEL'),
                                         "embedding_model": row.get('EMBEDDING_MODEL') or DEFAULT_EMBEDDING_MODEL,
+                                        # TEXT2SQL-EVAL-011. From JSON_RESULT.eval_target; None for
+                                        # rows written before 2026-12-17 (the instance went unrecorded).
+                                        "instance": ((api_output or {}).get("eval_target") or {}).get("instance")
+                                                    if isinstance(api_output, dict) else None,
                                     },
                                     "api_output": api_output,
                                     "scoring": {

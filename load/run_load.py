@@ -95,11 +95,13 @@ def probe_api(base, key):
         with urllib.request.urlopen(req, timeout=15) as resp:
             body = json.loads(resp.read().decode("utf-8"))
             return {"status": resp.status, "api_version": body.get("api_version", "absent"),
+                    "instance": body.get("instance", "absent"),
                     "bktrees_ready": body.get("bktrees_ready", "absent")}
     except urllib.error.HTTPError as e:
-        return {"status": e.code, "api_version": "?", "bktrees_ready": "?"}
+        return {"status": e.code, "api_version": "?", "instance": "?", "bktrees_ready": "?"}
     except (urllib.error.URLError, socket.timeout, ValueError) as e:
-        return {"status": f"unreachable ({type(e).__name__})", "api_version": "?", "bktrees_ready": "?"}
+        return {"status": f"unreachable ({type(e).__name__})", "api_version": "?", "instance": "?",
+                "bktrees_ready": "?"}
 
 
 # --- the VPS state, over SSH ---------------------------------------------------------------------
@@ -274,8 +276,18 @@ def main():
             return 2
         sub["LOAD_ALLOW_COLD"] = "yes"
 
-    api_base = env.get("LOAD_API_BASE") or \
-        f"{env.get('TEXT2SQL_API_URL', 'http://www.vaugouin.com').rstrip('/')}:{env.get('API_PORT_GREEN', '8187')}"
+    # TEXT2SQL-EVAL-011: LOAD_API_BASE (full URL), else LOAD_INSTANCE (default green), the same
+    # rule as locustfile.py, so the probe hits what the bench will hit.
+    sys.path.insert(0, str(ROOT))
+    import api_target
+    try:
+        api_base = env.get("LOAD_API_BASE") or api_target.resolve(
+            instance=env.get("LOAD_INSTANCE") or "green",
+            env={**env, "TEXT2SQL_API_URL": env.get("TEXT2SQL_API_URL") or "http://www.vaugouin.com"})["base_url"]
+    except ValueError as e:
+        print(f"LOAD_INSTANCE: {e}")
+        return 2
+    sub["LOAD_API_BASE"] = api_base
     site_base = env.get("LOAD_SITE_BASE", "https://www.vaugouin.com")
     api_key = env.get("LOAD_API_KEY") or env.get("TEXT2SQL_API_KEY")
     question_flag = "is_eval" if "ApiColdUser" in classes else "is_showcase"
@@ -305,7 +317,7 @@ def main():
     print(f"Bench       : text2sql-eval {version}, load/locustfile.py")
     print(f"Scenario    : {scenario}  ({', '.join(user_classes)})")
     print(f"API target  : {api_base}   HTTP {api['status']}")
-    print(f"              answers api_version={api['api_version']}, bktrees_ready={api['bktrees_ready']}")
+    print(f"              instance={api['instance']}, api_version={api['api_version']}, bktrees_ready={api['bktrees_ready']}")
     if any(c in API_CLASSES for c in user_classes) is False:
         print("Site target : " + site_base)
     else:
@@ -342,7 +354,7 @@ def main():
     if isinstance(api["status"], int) and api["status"] != 200:
         warn(f"the API answered HTTP {api['status']}, not 200: it may be down or warming up.")
     elif not isinstance(api["status"], int):
-        warn(f"the API is {api['status']}: check the colour in service and the URL.")
+        warn(f"the API is {api['status']}: check the instance in service (LOAD_INSTANCE) and the URL.")
     if api["bktrees_ready"] == "false" or api["bktrees_ready"] is False:
         warn("bktrees_ready is false: the API is still warming up, early latencies will be inflated. Wait.")
 

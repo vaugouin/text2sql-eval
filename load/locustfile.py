@@ -28,6 +28,7 @@ import csv
 import json
 import os
 import random
+import sys
 import time
 from pathlib import Path
 
@@ -54,8 +55,14 @@ def env(name, default=""):
     return ENV.get(name, default) or default
 
 
-# Targets. The API is plain HTTP on its port; Green 8187 serves 1.1.19.
-API_BASE = env("LOAD_API_BASE", f"{env('TEXT2SQL_API_URL', 'http://www.vaugouin.com').rstrip('/')}:{env('API_PORT_GREEN', '8187')}")
+# Targets. The API is plain HTTP on its port. LOAD_API_BASE (full URL) wins, else LOAD_INSTANCE
+# (blue, green, violet, brown; default green) on the host of TEXT2SQL_API_URL (TEXT2SQL-EVAL-011).
+sys.path.insert(0, str(ROOT))
+import api_target  # noqa: E402
+
+API_BASE = env("LOAD_API_BASE") or api_target.resolve(
+    instance=env("LOAD_INSTANCE", "green"),
+    env={**ENV, "TEXT2SQL_API_URL": env("TEXT2SQL_API_URL", "http://www.vaugouin.com")})["base_url"]
 # A dedicated key, added to API_KEYS for the occasion, keeps the bench's lines apart in the API logs.
 API_KEY = env("LOAD_API_KEY") or env("TEXT2SQL_API_KEY")
 # TEXT2SQL-EVAL-010: the provider keys of text2sql-eval/.env, sent with every search.

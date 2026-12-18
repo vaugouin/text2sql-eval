@@ -39,7 +39,7 @@ WHAT EACH GROUP PINS
 HOW TO RUN
 ----------
     python test-name-ambiguity.py                 # default: green
-    python test-name-ambiguity.py --color blue    # test the blue stack
+    python test-name-ambiguity.py --instance violet   # test the violet instance
     python test-name-ambiguity.py --base-url http://localhost:8000
     python test-name-ambiguity.py --verbose       # print the flag payload
 
@@ -48,8 +48,7 @@ Exit code is 0 when every case passes, 1 otherwise -- so it can gate a deploy.
 CONFIG (read from .env, same keys as the eval harness)
 -----------------------------------------------------------
     TEXT2SQL_API_URL   scheme+host, no port   (e.g. http://www.vaugouin.com)
-    API_PORT_GREEN     green port             (e.g. 8187)   <- default
-    API_PORT_BLUE      blue port              (e.g. 8186)
+    TEXT2SQL_API_INSTANCES  name:port list   (default blue:8186,green:8187,violet:8188,brown:8189)
     TEXT2SQL_API_KEY   the X-API-Key value
 Overrides: --base-url wins over URL+port; --env-file points at another .env;
 also honours voice-agent-style TEXT2SQL_BASE_URL / TEXT2SQL_API_KEY_VALUE if the
@@ -182,10 +181,12 @@ def resolve_config(args):
         base = args.base_url.rstrip("/")
     elif env.get("TEXT2SQL_BASE_URL"):  # voice-agent style: full URL incl. port
         base = env["TEXT2SQL_BASE_URL"].rstrip("/")
-    else:  # eval style: host + per-color port
-        host = (env.get("TEXT2SQL_API_URL") or "http://localhost").rstrip("/")
-        port = env.get("API_PORT_BLUE" if args.color == "blue" else "API_PORT_GREEN", "8187")
-        base = f"{host}:{port}"
+    else:  # eval style: host + the named instance's port (TEXT2SQL-EVAL-011)
+        import api_target
+        try:
+            base = api_target.resolve(instance=args.instance or args.color or "green", env=env)["base_url"]
+        except ValueError as e:
+            sys.exit(f"ERROR: {e}")
     return base, key_name, key_value
 
 
@@ -261,10 +262,11 @@ def check(case, payload):
 
 def main():
     parser = argparse.ArgumentParser(description="name_ambiguity flag non-regression battery")
-    parser.add_argument("--color", choices=["green", "blue"], default="green",
-                        help="which Blue/Green stack to hit (default: green)")
+    parser.add_argument("--instance", default="",
+                        help="instance to hit: blue, green, violet, brown (default: green)")
+    parser.add_argument("--color", default="", help="deprecated alias of --instance")
     parser.add_argument("--base-url", default="",
-                        help="full base URL incl. port; overrides --color / .env")
+                        help="full base URL incl. port; overrides --instance / .env")
     parser.add_argument("--env-file", default=os.path.join(os.path.dirname(__file__), ".env"),
                         help="path to the .env holding TEXT2SQL_API_KEY etc.")
     parser.add_argument("--verbose", action="store_true", help="print each flag payload")

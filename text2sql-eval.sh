@@ -19,10 +19,14 @@
 # as the default gpt-4o, so the baseline folders keep their three-model names. The migration
 # archive/migrate-evaluation-execution-late-models.sql must have run before this evaluator.
 #
-# BLUE OR GREEN IS DECIDED BY THE VERSION
-# An even patch targets BLUE, an odd one GREEN, in main.py for the MCP and in
-# text2sql-eval.py:563 for this run. 1.1.20 is EVEN, so the default run targets BLUE, which is
-# where the 1.1.20 build serves since 2026-11-02 (Green still answers 1.1.19).
+# THE INSTANCE IS NAMED, NOT DERIVED FROM THE VERSION (TEXT2SQL-EVAL-011, 2026-12-17)
+# Four instances run side by side (blue 8186, green 8187, violet 8188, brown 8189) and any of
+# them may serve any version. Name the one to measure: API_INSTANCE=violet (resolved through
+# TEXT2SQL_API_INSTANCES of .env, on the host of TEXT2SQL_API_URL), or API_BASE_URL=http://host:port.
+# Left empty, the old rule applies with a warning: an even patch on API_PORT_BLUE, an odd one on
+# API_PORT_GREEN, which never reaches violet or brown. The pre-flight shows the instance the
+# target reports, and the evaluator stops before its first question when the target serves
+# another version than API_VERSION, or is another instance than API_INSTANCE.
 #
 # LANGUAGE
 # "*" runs English and French in the same pass, one row per evaluation and per language.
@@ -45,6 +49,7 @@
 # Everything can be overridden from the environment without editing this file:
 #   EVAL_LANGUAGE=fr ./text2sql-eval.sh
 #   API_VERSION=1.1.19 EVAL_LANGUAGE='*' ./text2sql-eval.sh
+#   API_INSTANCE=violet API_VERSION=1.1.21 ./text2sql-eval.sh
 #   TEXT2SQL_MODEL=gpt-5.6-terra API_VERSION=1.1.19 ./text2sql-eval.sh   # AFTER the baseline
 #   FLEX_PROCESSING=--no-flex-processing ./text2sql-eval.sh              # standard OpenAI tier, full price
 #
@@ -124,6 +129,8 @@ f_runlogged() {
 set -u
 
 API_VERSION=${API_VERSION:-1.1.21}
+API_INSTANCE=${API_INSTANCE:-}
+API_BASE_URL=${API_BASE_URL:-}
 # See the header: LANGUAGE is only trusted when it holds one of our three values.
 if [ -n "${EVAL_LANGUAGE:-}" ]; then
     :
@@ -316,8 +323,6 @@ echo
 echo "Building the evaluator image..."
 docker build -q -t text2sql-eval-python-app . >/dev/null || { echo "ERROR: docker build failed."; exit 1; }
 
-PATCH=${API_VERSION##*.}
-if [ $((PATCH % 2)) -eq 0 ]; then COLOUR=Blue; PARITY=even; else COLOUR=Green; PARITY=odd; fi
 
 # ---------------------------------------------------------------------------------------------
 # Pre-flight, read-only, run inside the image so it sees the same .env, DB and API as the run.
@@ -333,18 +338,26 @@ lang = os.environ["PF_LANGUAGE"]
 major, minor, patch = (int(x) for x in ver.split("."))
 fver = f"{major:03d}.{minor:03d}.{patch:03d}"
 
-# 1. The API the run will hit, derived exactly as text2sql-eval.py derives it.
+# 1. The API the run will hit, resolved by the same module as text2sql-eval.py (TEXT2SQL-EVAL-011).
 try:
     import requests
-    u = urlparse(os.getenv("TEXT2SQL_API_URL", "http://localhost"))
-    port = int(os.getenv("API_PORT_BLUE", 8000)) if patch % 2 == 0 else int(os.getenv("API_PORT_GREEN", 8001))
-    base = f"{u.scheme or 'http'}://{u.hostname or 'localhost'}:{port}"
+    import api_target
+    try:
+        target = api_target.resolve(os.getenv("PF_API_BASE_URL", ""), os.getenv("PF_INSTANCE", ""), ver)
+    except ValueError as e:
+        print(f"PF_TARGET_ERROR={e}")
+        raise
+    base = target["base_url"]
     print(f"PF_API_URL={base}")
-    r = requests.get(base + "/", headers={"X-API-Key": os.getenv("TEXT2SQL_API_KEY", "")}, timeout=15)
-    j = r.json() if r.ok else {}
-    print(f"PF_API_STATUS={r.status_code}")
-    print(f"PF_API_VERSION_SEEN={j.get('api_version', 'absent')}")
-    print(f"PF_BKTREES={j.get('bktrees_ready', 'absent')}")
+    print(f"PF_TARGET_SOURCE={target['source']}")
+    print(f"PF_INSTANCE_ASKED={target['instance'] or ''}")
+    if target["warning"]:
+        print(f"PF_TARGET_WARNING={target['warning']}")
+    ident = api_target.fetch_identity(base, os.getenv("TEXT2SQL_API_KEY", ""))
+    print(f"PF_API_STATUS={ident['status']}")
+    print(f"PF_API_VERSION_SEEN={ident['api_version'] or 'absent'}")
+    print(f"PF_INSTANCE_SEEN={ident['instance'] or 'absent'}")
+    print(f"PF_BKTREES={ident['bktrees_ready']}")
     # TEXT2SQL-EVAL-002: does the API declare the flex_processing request field? Read-only.
     try:
         o = requests.get(base + "/openapi.json", timeout=15)
@@ -460,6 +473,7 @@ PYEOF
 PREFLIGHT=$(printf '%s\n' "$PREFLIGHT_PY" | docker run -i --rm --network="host" \
     --env-file "$EVAL_HOME/.env" \
     -e PF_API_VERSION="$API_VERSION" -e PF_LANGUAGE="$EVAL_LANGUAGE" \
+    -e PF_INSTANCE="$API_INSTANCE" -e PF_API_BASE_URL="$API_BASE_URL" \
     -e PF_EE="$ENTITY_EXTRACTION_MODEL" -e PF_T2S="$TEXT2SQL_MODEL" -e PF_CX="$COMPLEX_MODEL" \
     -e PF_RE="$RESULT_ENTITY_MODEL" -e PF_ASV="$ANSWER_SINGLE_VALUE_MODEL" \
     -e PF_SUBSET="$EVAL_SUBSET" -e PF_IDS="$EVAL_IDS" -e PF_BASE_CX="$SUBSET_BASELINE_COMPLEX_MODEL" \
@@ -472,14 +486,17 @@ pf() { printf '%s\n' "$PREFLIGHT" | sed -n "s/^$1=//p" | head -1; }
 PF_REMAINING=$(pf PF_REMAINING)
 PF_API_VERSION_SEEN=$(pf PF_API_VERSION_SEEN)
 PF_BKTREES=$(pf PF_BKTREES)
+PF_INSTANCE_SEEN=$(pf PF_INSTANCE_SEEN)
+TARGET_NAME=${PF_INSTANCE_SEEN:-${API_INSTANCE:-the target}}
+[ "$TARGET_NAME" = "absent" ] && TARGET_NAME="the target"
 
 echo
 echo "================ text2sql evaluation campaign: pre-flight ================"
 echo "Date        : $(date '+%Y-%m-%d %H:%M:%S %Z')"
 echo "Evaluator   : $(cat "$EVAL_HOME/VERSION" 2>/dev/null || echo unknown)"
-echo "API version : $API_VERSION -> $COLOUR (patch $PATCH is $PARITY)"
-echo "Target      : $(pf PF_API_URL)  HTTP $(pf PF_API_STATUS)"
-echo "              answers api_version=${PF_API_VERSION_SEEN:-?}, bktrees_ready=${PF_BKTREES:-?}"
+echo "API version : $API_VERSION"
+echo "Target      : $(pf PF_API_URL)  HTTP $(pf PF_API_STATUS)  (by $(pf PF_TARGET_SOURCE)${API_INSTANCE:+, asked for $API_INSTANCE})"
+echo "              instance=${PF_INSTANCE_SEEN:-?}, api_version=${PF_API_VERSION_SEEN:-?}, bktrees_ready=${PF_BKTREES:-?}"
 if [ "$EVAL_LANGUAGE" = '*' ]; then
     echo "Language(s) : * = English AND French, one API call per question and per language"
 else
@@ -555,13 +572,22 @@ more() { echo "    $*"; }   # continuation line of the warning above, not a new 
 echo
 echo "Checks:"
 
+if [ -n "$(pf PF_TARGET_ERROR)" ]; then
+    warn "API target: $(pf PF_TARGET_ERROR). The evaluator stops at once."
+fi
+if [ -n "$(pf PF_TARGET_WARNING)" ]; then
+    warn "$(pf PF_TARGET_WARNING)"
+fi
 if [ -n "$PF_API_VERSION_SEEN" ] && [ "$PF_API_VERSION_SEEN" != "$API_VERSION" ]; then
-    warn "the $COLOUR API answers $PF_API_VERSION_SEEN, not $API_VERSION: the evaluator aborts on the first call."
+    warn "$TARGET_NAME answers $PF_API_VERSION_SEEN, not $API_VERSION: the evaluator stops before the first question."
+fi
+if [ -n "$API_INSTANCE" ] && [ -n "$PF_INSTANCE_SEEN" ] && [ "$PF_INSTANCE_SEEN" != "absent" ] && [ "$PF_INSTANCE_SEEN" != "$API_INSTANCE" ]; then
+    warn "$(pf PF_API_URL) is instance $PF_INSTANCE_SEEN, not $API_INSTANCE: the evaluator stops before the first question."
 fi
 if [ "$FLEX_PROCESSING" = "--flex-processing" ]; then
     if [ "$(pf PF_API_FLEX)" = "no" ]; then
-        warn "FLEX_PROCESSING is on but the $COLOUR API does not declare flex_processing: deploy TEXT2SQL-EVAL-002"
-        more "(restart the $COLOUR API). The evaluator would abort on the first call."
+        warn "FLEX_PROCESSING is on but $TARGET_NAME does not declare flex_processing: deploy TEXT2SQL-EVAL-002"
+        more "(on a reserve instance, then switch). The evaluator would abort on the first call."
     fi
     if [ "$(pf PF_FLEX_COLUMNS)" = "0" ]; then
         warn "FLEX_PROCESSING is on but T_WC_T2S_EVALUATION_EXECUTION has no Flex columns: run"
@@ -710,6 +736,8 @@ else
 fi
 
 SUBSET_ARGS=()
+[ -n "$API_INSTANCE" ] && SUBSET_ARGS+=(--instance "$API_INSTANCE")
+[ -n "$API_BASE_URL" ] && SUBSET_ARGS+=(--api-url "$API_BASE_URL")
 [ -n "$EVAL_SUBSET" ] && SUBSET_ARGS+=(--subset "$EVAL_SUBSET" --subset-baseline-complex-model "$SUBSET_BASELINE_COMPLEX_MODEL")
 [ -n "$EVAL_IDS" ] && SUBSET_ARGS+=(--eval-ids "$EVAL_IDS")
 

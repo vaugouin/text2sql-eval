@@ -65,7 +65,7 @@ def _load_result_shape(explicit_dir=None):
     """Import fastapi-text2sql's result_shape module, or return None.
 
     Looks in, in order: --fastapi-dir, $FASTAPI_TEXT2SQL_DIR, then sibling clones next to
-    this repo (the live-colour clones on the VPS are suffixed -green / -blue)."""
+    this repo (the instance clones on the VPS are suffixed -blue, -green, -violet, -brown)."""
     candidates = []
     if explicit_dir:
         candidates.append(explicit_dir)
@@ -74,7 +74,8 @@ def _load_result_shape(explicit_dir=None):
         candidates.append(env)
     parent = os.path.dirname(HERE)
     candidates += [os.path.join(parent, name) for name in
-                   ("fastapi-text2sql", "fastapi-text2sql-green", "fastapi-text2sql-blue")]
+                   ("fastapi-text2sql", "fastapi-text2sql-green", "fastapi-text2sql-blue",
+                    "fastapi-text2sql-violet", "fastapi-text2sql-brown")]
     for d in candidates:
         if d and os.path.isfile(os.path.join(d, "result_shape.py")):
             if d not in sys.path:
