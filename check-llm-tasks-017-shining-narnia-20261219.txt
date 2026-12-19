@@ -1,0 +1,34 @@
+-- check-llm-tasks-017-shining-narnia.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-19 18:08:49 +0100
+--
++----------+----------------------------------------------------------------+----------------+----------------------+-------------+----------------+------------------+---------------+
+| ID_MOVIE | MOVIE_TITLE                                                    | PLACE_NAME     | LOCATION_ID_WIKIDATA | ID_LOCATION | LOCATION_NAME  | LOCATION_NAME_FR | LOCATION_TYPE |
++----------+----------------------------------------------------------------+----------------+----------------------+-------------+----------------+------------------+---------------+
+|      411 | The Chronicles of Narnia: The Lion, the Witch and the Wardrobe | Narnia         | Q2886622             |       13251 | Narnia         | Narnia           | fiction       |
+|      694 | The Shining                                                    | Overlook Hotel | Q16585589            |       13243 | Overlook Hotel | Overlook Hotel   | NULL          |
++----------+----------------------------------------------------------------+----------------+----------------------+-------------+----------------+------------------+---------------+
++-------------+----------------+----------+----------------------------------------------------------------+-------------------------------------------------------------------------+--------------+---------------+------------+
+| ID_LOCATION | LOCATION_NAME  | ID_MOVIE | MOVIE_TITLE                                                    | MOVIE_TITLE_FR                                                          | RELEASE_YEAR | LOCATION_ROLE | SOURCE     |
++-------------+----------------+----------+----------------------------------------------------------------+-------------------------------------------------------------------------+--------------+---------------+------------+
+|       13243 | Overlook Hotel |      694 | The Shining                                                    | Shining                                                                 |         1980 | narrative     | screenplay |
+|       13251 | Narnia         |      411 | The Chronicles of Narnia: The Lion, the Witch and the Wardrobe | Le Monde de Narnia : Le Lion, la sorcière blanche et l'armoire magique  |         2005 | narrative     | screenplay |
++-------------+----------------+----------+----------------------------------------------------------------+-------------------------------------------------------------------------+--------------+---------------+------------+
++----------+-------------+-------------------------+---------------+------------+
+| ID_MOVIE | ID_LOCATION | LOCATION_NAME           | LOCATION_ROLE | SOURCE     |
++----------+-------------+-------------------------+---------------+------------+
+|      411 |        5258 | Adršpach-Teplice Rocks  | filming       | wikidata   |
+|      411 |        4544 | Barrandov Studios       | filming       | wikidata   |
+|      411 |        1064 | Czech Republic          | filming       | wikidata   |
+|      411 |         459 | New Zealand             | filming       | wikidata   |
+|      411 |        6900 | Neznabohy               | filming       | wikidata   |
+|      411 |         493 | Prague                  | filming       | wikidata   |
+|      411 |       11149 | Tyssaer Wände           | filming       | wikidata   |
+|      411 |          21 | London                  | narrative     | wikidata   |
+|      411 |       13251 | Narnia                  | narrative     | screenplay |
+|      694 |           5 | California              | filming       | wikidata   |
+|      694 |          55 | Colorado                | filming       | wikidata   |
+|      694 |          66 | Hertfordshire           | filming       | wikidata   |
+|      694 |        4558 | Pinewood Studios        | filming       | wikidata   |
+|      694 |          55 | Colorado                | narrative     | wikidata   |
+|      694 |       13243 | Overlook Hotel          | narrative     | screenplay |
++----------+-------------+-------------------------+---------------+------------+
