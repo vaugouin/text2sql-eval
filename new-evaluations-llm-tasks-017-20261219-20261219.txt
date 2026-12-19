@@ -1,0 +1,11 @@
+-- new-evaluations-llm-tasks-017-20261219.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-19 18:12:02 +0100
+--
++-------------------+--------------------------------------+-------------------------------------------------------------------------------------------+-----------+---------------------------------------------+
+| ID_T2S_EVALUATION | CATEGORY                             | QUESTION                                                                                  | IS_SAMPLE | ASSERTIONS_QUERY_RESULT                     |
++-------------------+--------------------------------------+-------------------------------------------------------------------------------------------+-----------+---------------------------------------------+
+|              3122 | Movies - Where the story takes place | Where is the story of The Shining set?                                                    |         0 | COUNT(*) &gt;= 1 AND ID_LOCATION IN (13243) |
+|              3123 | Movies - Where the story takes place | Which films are set at the Overlook Hotel?                                                |         1 | COUNT(*) &gt;= 1 AND ID_MOVIE IN (694)      |
+|              3124 | Movies - Where the story takes place | Where is the story of The Chronicles of Narnia: The Lion, the Witch and the Wardrobe set? |         0 | COUNT(*) &gt;= 1 AND ID_LOCATION IN (13251) |
+|              3125 | Movies - Where the story takes place | Which films are set in Narnia?                                                            |         1 | COUNT(*) &gt;= 1 AND ID_MOVIE IN (411)      |
++-------------------+--------------------------------------+-------------------------------------------------------------------------------------------+-----------+---------------------------------------------+
