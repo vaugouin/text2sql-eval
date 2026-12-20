@@ -239,10 +239,26 @@ class PromptCacheGuard:
 
     Calibration: gpt-4o's text2sql read 98.7 % of the 1.1.19 baseline, entity_extraction 97 % in
     the Sol run itself; the Sol run would have been stopped after 23 questions. min_hit 0 disables.
+
+    The floor depends on the provider (2026-12-20). Gemini's implicit cache starts at 4,096 input
+    tokens on the 3.x and 4 models (ai.google.dev, context caching, read that day), not at
+    OpenAI's 1,024. With the 1,024 floor, result_entity on gemini-3.5-flash-lite (about 1,570
+    tokens) was counted, never read from cache, and stopped the first all-Gemini campaign at
+    evaluation 31. On Gemini a miss is billed at the plain input price, with no write premium,
+    so such a task has nothing for the guard to protect.
     """
 
     HIT_RATIO = 0.9
     MIN_PROMPT_PER_CALL = 1024
+    MIN_PROMPT_PER_CALL_BY_MODEL_PREFIX = (("gemini-", 4096),)
+
+    @classmethod
+    def min_prompt_per_call(cls, model) -> int:
+        strmodel = str(model or "").lower()
+        for strprefix, lngfloor in cls.MIN_PROMPT_PER_CALL_BY_MODEL_PREFIX:
+            if strmodel.startswith(strprefix):
+                return lngfloor
+        return cls.MIN_PROMPT_PER_CALL
 
     def __init__(self, min_hit: float = 0.7, window: int = 20, warmup: int = 3):
         self.min_hit = float(min_hit or 0)
@@ -266,7 +282,7 @@ class PromptCacheGuard:
                 continue
             calls = int(entry.get("calls") or 0)
             prompt = int(entry.get("prompt_tokens") or 0)
-            if calls <= 0 or prompt / calls < self.MIN_PROMPT_PER_CALL:
+            if calls <= 0 or prompt / calls < self.min_prompt_per_call(entry.get("model")):
                 continue
             hit = (int(entry.get("cached_tokens") or 0) / prompt) >= self.HIT_RATIO
             self.seen[task] = self.seen.get(task, 0) + 1
