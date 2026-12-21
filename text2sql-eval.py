@@ -246,15 +246,25 @@ class PromptCacheGuard:
     tokens) was counted, never read from cache, and stopped the first all-Gemini campaign at
     evaluation 31. On Gemini a miss is billed at the plain input price, with no write premium,
     so such a task has nothing for the guard to protect.
+
+    Gemini 4 models are not guarded at all (2026-12-21). Google offers no explicit cache for
+    them, so the API creates none and they rely on the implicit cache alone, which Google does
+    not guarantee. complex_question on gemini-4-neon (about 4,380 tokens, a shared prefix
+    probably under the 4,096 minimum) read 0 % from cache and stopped the same campaign at
+    evaluation 2484, though a miss there costs only the plain input price. The gemini-3.x tasks
+    keep the guard: they use the explicit cache, whose breakage is what it catches.
     """
 
     HIT_RATIO = 0.9
     MIN_PROMPT_PER_CALL = 1024
     MIN_PROMPT_PER_CALL_BY_MODEL_PREFIX = (("gemini-", 4096),)
+    UNGUARDED_MODEL_PREFIXES = ("gemini-4",)
 
     @classmethod
-    def min_prompt_per_call(cls, model) -> int:
+    def min_prompt_per_call(cls, model) -> float:
         strmodel = str(model or "").lower()
+        if strmodel.startswith(cls.UNGUARDED_MODEL_PREFIXES):
+            return float("inf")
         for strprefix, lngfloor in cls.MIN_PROMPT_PER_CALL_BY_MODEL_PREFIX:
             if strmodel.startswith(strprefix):
                 return lngfloor
