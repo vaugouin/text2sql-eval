@@ -317,31 +317,56 @@ class ReasoningBudgetGuard:
     Why it exists: the all-Gemini campaign on 1.1.21 (2026-12-20/21) ran gemini-3.8-flash at its
     `medium` default thinking level, the API sending none. It matched OpenAI on accuracy but
     cost 2.5 times as much and answered 3 times slower, and nothing stopped it: $52 for two
-    languages before anyone read the bill. Measured per text-to-SQL call on the two arms:
-
-        arm (EN)                          completion tokens p50 / p90    text2sql time p50 / p90
-        gpt-6-sol, effort low             310 / 484                      3.2 s / 4.6 s
-        gemini-3.8-flash, medium          1,349 / 4,295                  9.8 s / 28.3 s
+    languages before anyone read the bill.
 
     How it reads: on every response with at least one text2sql call, completion tokens per call
     (reasoning included, as the providers bill them) and `text2sql_processing_time`. A cache hit
-    or a direct lookup makes no call and is skipped. After `warmup` calls, the MEDIAN over the
-    last `window` calls is compared with two ceilings, either of which stops the run:
+    or a direct lookup makes no call and is skipped. After `warmup` calls, two medians are
+    compared with ceilings, and any one crossed stops the run:
 
-    - `max_tokens` 800: 2.6 times the OpenAI median and above its p99 (737), so a healthy low
-      effort run never reaches it, while the Gemini medium run sat at 1,349. The median, not a
-      single call, because one hard question can legitimately think for 1,000 tokens.
-    - `max_seconds` 7.0: twice the OpenAI median, under the Gemini medium one (9.8 s). Latency
-      also moves with the provider's load, so tokens are the primary signal and time the
-      backstop; the time ceiling is off under OpenAI Flex, slow by design.
+    - the median over the last `window` (50) calls, against the WINDOW ceiling: catches a
+      runaway early, from the 53rd call;
+    - the median over the whole run once it has 100 calls, against the RUN ceiling, lower:
+      catches a thinking level that is steadily too high without being a runaway.
 
-    0 disables a ceiling.
+    Ceilings per provider, because Claude's tokenizer counts about twice as many tokens as
+    OpenAI's for the same prompt (1.7 to 2 times, measured on 1.1.19) and Opus writes longer
+    answers. Simulated on the exports of the three past campaigns (2026-12-22), the healthy runs
+    must pass and the Gemini medium run must stop:
+
+        run (text2sql)                 median over 50 calls, max     run median after 100, max
+        gpt-6-sol, effort low          468 tokens, 4.2 s             347 tokens, 3.3 s
+        claude-opus-5-5, effort low    804 tokens, 7.5 s             613 tokens, 5.9 s
+        gemini-3.8-flash, medium       5,476 tokens, 34.9 s          its MIN is 887 tokens, 6.8 s
+
+        ceilings                       window: tokens / seconds      run: tokens / seconds
+        claude-*                       1,200 / 10                    900 / 8
+        every other model              800 / 7                       600 / 5
+
+    The first guard (2.26.11: 800 tokens or 7 s over 30 calls, for every provider) would have
+    stopped the healthy Opus 5.5 run, whose median over 30 calls reached 1,034 tokens and 8.5 s
+    when a category of long SQL came up. Hence 50 calls, and a ceiling per tokenizer. Replayed
+    on the Opus 5.5 English run with its tokens multiplied (its median at low effort is 540
+    tokens, 5.4 s): times 1.3 passes, times 1.5 stops at question 160, times 2 at question 103.
+    The Gemini medium runs stop at question 53 in both languages.
+
+    `max_tokens` / `max_seconds` given explicitly (a number) replace the window ceiling of every
+    provider, the run ceiling becoming 3/4 of it; 0 disables; None keeps the table. Seconds are
+    off under OpenAI Flex, slow by design.
     """
 
-    def __init__(self, max_tokens: float = 800, max_seconds: float = 7.0, window: int = 30,
+    CEILINGS = {
+        # prefix: (window tokens, window seconds, run tokens, run seconds)
+        "claude-": (1200.0, 10.0, 900.0, 8.0),
+        "": (800.0, 7.0, 600.0, 5.0),
+    }
+    RUN_MIN_CALLS = 100
+
+    def __init__(self, max_tokens=None, max_seconds=None, window: int = 50,
                  warmup: int = 3, check_seconds: bool = True):
-        self.max_tokens = float(max_tokens or 0)
-        self.max_seconds = float(max_seconds or 0) if check_seconds else 0.0
+        self.override_tokens = None if max_tokens is None else float(max_tokens or 0)
+        self.override_seconds = None if max_seconds is None else float(max_seconds or 0)
+        self.check_seconds = check_seconds
         self.window = max(1, int(window))
         self.warmup = max(0, int(warmup))
         self.seen = 0
@@ -349,9 +374,30 @@ class ReasoningBudgetGuard:
         self.seconds = []
         self.model = None
 
+    def ceilings(self, model=None):
+        """(window tokens, window seconds, run tokens, run seconds) for this model, 0 = off."""
+        strmodel = str(model or self.model or "").strip().lower()
+        prefix = next(p for p in self.CEILINGS if strmodel.startswith(p))
+        wt, ws, rt, rs = self.CEILINGS[prefix]
+        if self.override_tokens is not None:
+            wt, rt = self.override_tokens, self.override_tokens * 0.75
+        if self.override_seconds is not None:
+            ws, rs = self.override_seconds, self.override_seconds * 0.75
+        if not self.check_seconds:
+            ws = rs = 0.0
+        return wt, ws, rt, rs
+
+    def describe(self, model) -> str:
+        wt, ws, rt, rs = self.ceilings(model)
+        if not (wt or ws or rt or rs):
+            return "off"
+        return (f"{model}: median over the last {self.window} text2sql calls above {wt:,.0f} tokens or "
+                f"{ws:.0f} s, or over the run (from {self.RUN_MIN_CALLS} calls) above {rt:,.0f} tokens or "
+                f"{rs:.0f} s (0 = off)")
+
     def observe(self, response_json):
         """Record one response; return a stop reason, or None to go on."""
-        if (self.max_tokens <= 0 and self.max_seconds <= 0) or not isinstance(response_json, dict):
+        if not isinstance(response_json, dict):
             return None
         entry = (response_json.get("llm_usage") or {}).get("text2sql")
         if not isinstance(entry, dict):
@@ -364,21 +410,22 @@ class ReasoningBudgetGuard:
         if self.seen <= self.warmup:
             return None
         self.tokens.append(int(entry.get("completion_tokens") or 0) / calls)
-        del self.tokens[:-self.window]
         fltseconds = response_json.get("text2sql_processing_time")
         if isinstance(fltseconds, (int, float)) and fltseconds > 0:
             self.seconds.append(float(fltseconds))
-            del self.seconds[:-self.window]
-        if self.max_tokens > 0 and len(self.tokens) == self.window:
-            fltmedian = statistics.median(self.tokens)
-            if fltmedian > self.max_tokens:
-                return (f"text2sql on {self.model}: median of {fltmedian:,.0f} completion tokens per call "
-                        f"over its last {self.window} calls (the ceiling is {self.max_tokens:,.0f})")
-        if self.max_seconds > 0 and len(self.seconds) == self.window:
-            fltmedian = statistics.median(self.seconds)
-            if fltmedian > self.max_seconds:
-                return (f"text2sql on {self.model}: median of {fltmedian:.1f} s per question over its "
-                        f"last {self.window} calls (the ceiling is {self.max_seconds:.1f} s)")
+        wt, ws, rt, rs = self.ceilings()
+        checks = (
+            (self.tokens[-self.window:], self.window, wt, "tokens per call", f"its last {self.window} calls"),
+            (self.seconds[-self.window:], self.window, ws, "s per question", f"its last {self.window} calls"),
+            (self.tokens, self.RUN_MIN_CALLS, rt, "tokens per call", f"the {len(self.tokens)} calls of the run"),
+            (self.seconds, self.RUN_MIN_CALLS, rs, "s per question", f"the {len(self.seconds)} calls of the run"),
+        )
+        for values, needed, ceiling, unit, scope in checks:
+            if ceiling > 0 and len(values) >= needed:
+                fltmedian = statistics.median(values)
+                if fltmedian > ceiling:
+                    return (f"text2sql on {self.model}: median of {fltmedian:,.1f} {unit} over {scope} "
+                            f"(the ceiling is {ceiling:,.0f})")
         return None
 
 
@@ -767,15 +814,19 @@ _parser.add_argument("--cache-guard-min-hit", type=float, default=0.7,
                           "the provider cache. 0 disables the guard.")
 _parser.add_argument("--cache-guard-window", type=int, default=20,
                      help="Calls per task the cache guard looks back over (default 20).")
-_parser.add_argument("--reasoning-guard-max-tokens", type=float, default=800,
+_parser.add_argument("--reasoning-guard-max-tokens", default="auto",
                      help="Stop the run when the median of completion tokens per text2sql call, over "
                           "the last --reasoning-guard-window calls, exceeds this (a thinking level "
-                          "set too high). 0 disables.")
-_parser.add_argument("--reasoning-guard-max-seconds", type=float, default=7.0,
-                     help="Same, on the median text2sql_processing_time in seconds. 0 disables; "
-                          "off under OpenAI Flex.")
-_parser.add_argument("--reasoning-guard-window", type=int, default=30,
-                     help="text2sql calls the reasoning guard looks back over (default 30).")
+                          "set too high). auto (default): the ceiling of the provider, 1,200 for "
+                          "claude-* and 800 for the others, with a run-wide median ceiling of 900 / "
+                          "600 from 100 calls. A number replaces the window ceiling of every "
+                          "provider (run ceiling 3/4 of it). 0 disables.")
+_parser.add_argument("--reasoning-guard-max-seconds", default="auto",
+                     help="Same, on the median text2sql_processing_time in seconds: auto = 10 s for "
+                          "claude-* and 7 s for the others (run-wide 8 / 5). 0 disables; off under "
+                          "OpenAI Flex.")
+_parser.add_argument("--reasoning-guard-window", type=int, default=50,
+                     help="text2sql calls the reasoning guard looks back over (default 50).")
 _parser.add_argument("--cache-guard-warmup", type=int, default=3,
                      help="First calls of each task the cache guard ignores, a cold prefix being a write (default 3).")
 # FASTAPI-TEXT2SQL-301. Restrict phases 11 (run), 20 (score) and 32 (export) to a subset of the
@@ -916,15 +967,16 @@ try:
             print(f"Prompt-cache guard: stop under {objcacheguard.min_hit:.0%} of cache hits over the last "
                   f"{objcacheguard.window} calls of a task, after {objcacheguard.warmup} warm-up calls"
                   + ("" if objcacheguard.min_hit > 0 else " (DISABLED)"))
+            def _guard_ceiling(strvalue):
+                strvalue = str(strvalue if strvalue is not None else "auto").strip().lower()
+                return None if strvalue in ("", "auto") else float(strvalue)
             objreasoningguard = ReasoningBudgetGuard(
-                max_tokens=_cli_args.reasoning_guard_max_tokens,
-                max_seconds=_cli_args.reasoning_guard_max_seconds,
+                max_tokens=_guard_ceiling(_cli_args.reasoning_guard_max_tokens),
+                max_seconds=_guard_ceiling(_cli_args.reasoning_guard_max_seconds),
                 window=_cli_args.reasoning_guard_window,
                 check_seconds=not blnflexprocessing,
             )
-            print(f"Reasoning guard: stop above a median of {objreasoningguard.max_tokens:,.0f} completion tokens "
-                  f"or {objreasoningguard.max_seconds:.1f} s per text2sql call over the last "
-                  f"{objreasoningguard.window} calls (0 = off)")
+            print(f"Reasoning guard: {objreasoningguard.describe(strtext2sqlmodeleval)}")
 
             # FASTAPI-TEXT2SQL-301: the subset, computed once, before any phase. None = whole bank.
             arrsubsetids = None
@@ -1568,8 +1620,9 @@ try:
                                     print(f"  {strreasoningstop}.")
                                     print(f"  Last evaluation stored: {lngid} [{strevallang}]. Every row written so far is kept;")
                                     print("  relaunching the same command resumes where this run stopped (skip rule).")
-                                    print("  The text-to-SQL model is thinking far more than the gpt-6-sol baseline (median")
-                                    print("  310 tokens, 3.2 s): check the thinking level the API sends for this model.")
+                                    print("  The text-to-SQL model is thinking far more than its baseline at low effort")
+                                    print("  (median gpt-6-sol 340 tokens and 3.2 s, claude-opus-5-5 540 tokens and 5.4 s):")
+                                    print("  check the thinking level the API sends for this model.")
                                     print("  To run anyway: REASONING_GUARD_MAX_TOKENS=0 REASONING_GUARD_MAX_SECONDS=0 with text2sql-eval.sh.")
                                     print("=" * 78)
                                     cp.f_setservervariable("strtext2sqlevalcurrentprocess", "", "Current process in the Text2SQL evaluation", 0)
