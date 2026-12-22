@@ -254,12 +254,20 @@ class PromptCacheGuard:
     probably under the 4,096 minimum) read 0 % from cache and stopped the same campaign at
     evaluation 2484, though a miss there costs only the plain input price. The gemini-3.x tasks
     keep the guard: they use the explicit cache, whose breakage is what it catches.
+
+    result_entity on Claude is not guarded either (2026-12-22). The API puts a Claude cache
+    breakpoint only where the prompt carries its CACHE_BOUNDARY marker (text2sql, entity
+    extraction, the escalation); the classifier's prompt (about 2,300 tokens on Haiku 5.5) has
+    none, on purpose, so it is never cached and a miss is billed at the plain input price, with
+    no write premium: $0.0003 a call on Haiku. Counted, it stopped the first Claude 5.6 campaign
+    at evaluation 24 (0 of 20 calls from cache).
     """
 
     HIT_RATIO = 0.9
     MIN_PROMPT_PER_CALL = 1024
     MIN_PROMPT_PER_CALL_BY_MODEL_PREFIX = (("gemini-", 4096),)
     UNGUARDED_MODEL_PREFIXES = ("gemini-4",)
+    UNGUARDED_TASKS_BY_MODEL_PREFIX = (("claude-", "result_entity"),)
 
     @classmethod
     def min_prompt_per_call(cls, model) -> float:
@@ -294,6 +302,9 @@ class PromptCacheGuard:
             calls = int(entry.get("calls") or 0)
             prompt = int(entry.get("prompt_tokens") or 0)
             if calls <= 0 or prompt / calls < self.min_prompt_per_call(entry.get("model")):
+                continue
+            strmodel = str(entry.get("model") or "").lower()
+            if any(strmodel.startswith(p) and task == t for p, t in self.UNGUARDED_TASKS_BY_MODEL_PREFIX):
                 continue
             hit = (int(entry.get("cached_tokens") or 0) / prompt) >= self.HIT_RATIO
             self.seen[task] = self.seen.get(task, 0) + 1
