@@ -344,7 +344,7 @@ class ReasoningBudgetGuard:
     (movies and series together, aggregates per decade), and a 50-call median measures the
     block. Measured on 2026-12-22: Gemini's worst 50-call window reached 4.2 times its run
     median; on the healthy Sonnet 5.6 run (median 607 tokens, 4.1 s over 897 calls) the window
-    had already climbed to 960 tokens on ids 2500 to 2527, questions that cost Gemini 2.2 times
+    reached 1,270 tokens on ids 2500 to 2527 and stopped it, questions that cost Gemini 2.2 times
     its own median, with the bank's harder tail still to come. The run median holds: on Gemini
     it only rose from 1,146 to 1,375 tokens between call 897 and the end. A RESUMED run is
     another matter: it starts its medians on the bank's tail, 1.7 times harder than its head on
