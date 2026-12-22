@@ -190,6 +190,12 @@ fi
 # missed on 57 % of its text2sql calls and went to the end, measuring a price nobody would pay.
 # 0 disables the guard.
 CACHE_GUARD_MIN_HIT=${CACHE_GUARD_MIN_HIT:-0.7}
+# PROVIDER-INDEP-004. The evaluator stops the run when the median text-to-SQL call, over the
+# last 30, writes more than this many completion tokens or takes more than this many seconds:
+# a thinking level set too high (gemini-3.8-flash at medium, 2026-12-21: 1,349 tokens and 9.8 s
+# against 310 and 3.2 s for gpt-6-sol at low). 0 disables a ceiling.
+REASONING_GUARD_MAX_TOKENS=${REASONING_GUARD_MAX_TOKENS:-800}
+REASONING_GUARD_MAX_SECONDS=${REASONING_GUARD_MAX_SECONDS:-7}
 # FASTAPI-TEXT2SQL-301. Limit phases 11, 20 and 32 to a subset of the bank.
 #   EVAL_SUBSET=escalated   the questions the baseline escalated, plus the declared-complex ones.
 #                           The baseline is THIS configuration with COMPLEX_MODEL replaced by
@@ -531,6 +537,7 @@ else
     echo "                for Flex: FLEX_PROCESSING=--flex-processing"
 fi
 echo "  Cache guard : stops the run under $CACHE_GUARD_MIN_HIT of provider-cache hits over the last 20 calls of a task (0 = off)"
+echo "  Reasoning   : stops the run above a median of $REASONING_GUARD_MAX_TOKENS completion tokens or $REASONING_GUARD_MAX_SECONDS s per text2sql call over the last 30 (0 = off)"
 echo "  Pacing      : TEXT2SQL_EVAL_API_CALL_DELAY_SECONDS and 429 retries, from $EVAL_HOME/.env"
 echo "  Resume from : ID_T2S_EVALUATION >= $(pf PF_RESUME) (server variable strtext2sqlevalrunevalid)"
 echo "  Phases      : 4-6 translate, 10 purge, 11 run, 20 score, 30-32 export to $SHARED_DIR"
@@ -759,6 +766,8 @@ f_runlogged text2sql-eval --rm --network="host" \
     "$COMPLEX_QUESTION_PROCESSING" \
     "$FLEX_PROCESSING" \
     --cache-guard-min-hit "$CACHE_GUARD_MIN_HIT" \
+    --reasoning-guard-max-tokens "$REASONING_GUARD_MAX_TOKENS" \
+    --reasoning-guard-max-seconds "$REASONING_GUARD_MAX_SECONDS" \
     --input-kind "$INPUT_KIND" \
     --vision-identification-model "$VISION_IDENTIFICATION_MODEL" \
     --embedding-model "$EMBEDDING_MODEL" \

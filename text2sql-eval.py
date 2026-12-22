@@ -1,5 +1,6 @@
 import argparse
 import time
+import statistics
 import requests
 import pymysql.cursors
 import json
@@ -307,6 +308,77 @@ class PromptCacheGuard:
                 if rate < self.min_hit:
                     return (f"task {task} on {self.models[task]}: {sum(ring)} of its last {self.window} calls "
                             f"read the prompt from cache ({rate:.0%}, the floor is {self.min_hit:.0%})")
+        return None
+
+
+class ReasoningBudgetGuard:
+    """Stop a campaign whose text-to-SQL task thinks too much (PROVIDER-INDEP-004, 2026-12-22).
+
+    Why it exists: the all-Gemini campaign on 1.1.21 (2026-12-20/21) ran gemini-3.8-flash at its
+    `medium` default thinking level, the API sending none. It matched OpenAI on accuracy but
+    cost 2.5 times as much and answered 3 times slower, and nothing stopped it: $52 for two
+    languages before anyone read the bill. Measured per text-to-SQL call on the two arms:
+
+        arm (EN)                          completion tokens p50 / p90    text2sql time p50 / p90
+        gpt-6-sol, effort low             310 / 484                      3.2 s / 4.6 s
+        gemini-3.8-flash, medium          1,349 / 4,295                  9.8 s / 28.3 s
+
+    How it reads: on every response with at least one text2sql call, completion tokens per call
+    (reasoning included, as the providers bill them) and `text2sql_processing_time`. A cache hit
+    or a direct lookup makes no call and is skipped. After `warmup` calls, the MEDIAN over the
+    last `window` calls is compared with two ceilings, either of which stops the run:
+
+    - `max_tokens` 800: 2.6 times the OpenAI median and above its p99 (737), so a healthy low
+      effort run never reaches it, while the Gemini medium run sat at 1,349. The median, not a
+      single call, because one hard question can legitimately think for 1,000 tokens.
+    - `max_seconds` 7.0: twice the OpenAI median, under the Gemini medium one (9.8 s). Latency
+      also moves with the provider's load, so tokens are the primary signal and time the
+      backstop; the time ceiling is off under OpenAI Flex, slow by design.
+
+    0 disables a ceiling.
+    """
+
+    def __init__(self, max_tokens: float = 800, max_seconds: float = 7.0, window: int = 30,
+                 warmup: int = 3, check_seconds: bool = True):
+        self.max_tokens = float(max_tokens or 0)
+        self.max_seconds = float(max_seconds or 0) if check_seconds else 0.0
+        self.window = max(1, int(window))
+        self.warmup = max(0, int(warmup))
+        self.seen = 0
+        self.tokens = []
+        self.seconds = []
+        self.model = None
+
+    def observe(self, response_json):
+        """Record one response; return a stop reason, or None to go on."""
+        if (self.max_tokens <= 0 and self.max_seconds <= 0) or not isinstance(response_json, dict):
+            return None
+        entry = (response_json.get("llm_usage") or {}).get("text2sql")
+        if not isinstance(entry, dict):
+            return None
+        calls = int(entry.get("calls") or 0)
+        if calls <= 0:
+            return None
+        self.seen += 1
+        self.model = entry.get("model") or self.model
+        if self.seen <= self.warmup:
+            return None
+        self.tokens.append(int(entry.get("completion_tokens") or 0) / calls)
+        del self.tokens[:-self.window]
+        fltseconds = response_json.get("text2sql_processing_time")
+        if isinstance(fltseconds, (int, float)) and fltseconds > 0:
+            self.seconds.append(float(fltseconds))
+            del self.seconds[:-self.window]
+        if self.max_tokens > 0 and len(self.tokens) == self.window:
+            fltmedian = statistics.median(self.tokens)
+            if fltmedian > self.max_tokens:
+                return (f"text2sql on {self.model}: median of {fltmedian:,.0f} completion tokens per call "
+                        f"over its last {self.window} calls (the ceiling is {self.max_tokens:,.0f})")
+        if self.max_seconds > 0 and len(self.seconds) == self.window:
+            fltmedian = statistics.median(self.seconds)
+            if fltmedian > self.max_seconds:
+                return (f"text2sql on {self.model}: median of {fltmedian:.1f} s per question over its "
+                        f"last {self.window} calls (the ceiling is {self.max_seconds:.1f} s)")
         return None
 
 
@@ -695,6 +767,15 @@ _parser.add_argument("--cache-guard-min-hit", type=float, default=0.7,
                           "the provider cache. 0 disables the guard.")
 _parser.add_argument("--cache-guard-window", type=int, default=20,
                      help="Calls per task the cache guard looks back over (default 20).")
+_parser.add_argument("--reasoning-guard-max-tokens", type=float, default=800,
+                     help="Stop the run when the median of completion tokens per text2sql call, over "
+                          "the last --reasoning-guard-window calls, exceeds this (a thinking level "
+                          "set too high). 0 disables.")
+_parser.add_argument("--reasoning-guard-max-seconds", type=float, default=7.0,
+                     help="Same, on the median text2sql_processing_time in seconds. 0 disables; "
+                          "off under OpenAI Flex.")
+_parser.add_argument("--reasoning-guard-window", type=int, default=30,
+                     help="text2sql calls the reasoning guard looks back over (default 30).")
 _parser.add_argument("--cache-guard-warmup", type=int, default=3,
                      help="First calls of each task the cache guard ignores, a cold prefix being a write (default 3).")
 # FASTAPI-TEXT2SQL-301. Restrict phases 11 (run), 20 (score) and 32 (export) to a subset of the
@@ -835,6 +916,15 @@ try:
             print(f"Prompt-cache guard: stop under {objcacheguard.min_hit:.0%} of cache hits over the last "
                   f"{objcacheguard.window} calls of a task, after {objcacheguard.warmup} warm-up calls"
                   + ("" if objcacheguard.min_hit > 0 else " (DISABLED)"))
+            objreasoningguard = ReasoningBudgetGuard(
+                max_tokens=_cli_args.reasoning_guard_max_tokens,
+                max_seconds=_cli_args.reasoning_guard_max_seconds,
+                window=_cli_args.reasoning_guard_window,
+                check_seconds=not blnflexprocessing,
+            )
+            print(f"Reasoning guard: stop above a median of {objreasoningguard.max_tokens:,.0f} completion tokens "
+                  f"or {objreasoningguard.max_seconds:.1f} s per text2sql call over the last "
+                  f"{objreasoningguard.window} calls (0 = off)")
 
             # FASTAPI-TEXT2SQL-301: the subset, computed once, before any phase. None = whole bank.
             arrsubsetids = None
@@ -1466,6 +1556,21 @@ try:
                                     print("  in this state measures a cost nobody would pay. Before relaunching, check the")
                                     print("  cache at the same pace with fastapi-text2sql/checks/bench-prompt-cache.py (no output cap).")
                                     print("  To run anyway: --cache-guard-min-hit 0 (CACHE_GUARD_MIN_HIT=0 with text2sql-eval.sh).")
+                                    print("=" * 78)
+                                    cp.f_setservervariable("strtext2sqlevalcurrentprocess", "", "Current process in the Text2SQL evaluation", 0)
+                                    sys.exit(3)
+                                # PROVIDER-INDEP-004: same placement, after the row is stored.
+                                strreasoningstop = objreasoningguard.observe(response_json)
+                                if strreasoningstop:
+                                    print("")
+                                    print("=" * 78)
+                                    print("STOPPED BY THE REASONING GUARD (PROVIDER-INDEP-004)")
+                                    print(f"  {strreasoningstop}.")
+                                    print(f"  Last evaluation stored: {lngid} [{strevallang}]. Every row written so far is kept;")
+                                    print("  relaunching the same command resumes where this run stopped (skip rule).")
+                                    print("  The text-to-SQL model is thinking far more than the gpt-6-sol baseline (median")
+                                    print("  310 tokens, 3.2 s): check the thinking level the API sends for this model.")
+                                    print("  To run anyway: REASONING_GUARD_MAX_TOKENS=0 REASONING_GUARD_MAX_SECONDS=0 with text2sql-eval.sh.")
                                     print("=" * 78)
                                     cp.f_setservervariable("strtext2sqlevalcurrentprocess", "", "Current process in the Text2SQL evaluation", 0)
                                     sys.exit(3)
