@@ -103,7 +103,8 @@ EVAL = load_questions("is_eval")
 
 def api_headers():
     # TEXT2SQL-EVAL-010: the provider keys of text2sql-eval/.env, OpenAI first (the API has none).
-    return {"X-API-Key": API_KEY, "Content-Type": "application/json", **PROVIDER_HEADERS}
+    return {"X-API-Key": API_KEY, "Content-Type": "application/json",
+            "X-T2S-Client": "text2sql-load", **PROVIDER_HEADERS}
 
 
 def check_t2s(response):

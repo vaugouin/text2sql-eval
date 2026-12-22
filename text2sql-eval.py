@@ -1237,7 +1237,10 @@ try:
                             base_url = dictapitarget["base_url"]
                             url = f"{base_url}/search/text2sql"
                             api_key = os.getenv("TEXT2SQL_API_KEY")
-                            headers = {"Content-Type": "application/json"}
+                            # The API writes this label on the cache rows it stores (REQUEST_SOURCE,
+                            # FASTAPI-TEXT2SQL-454): a campaign that stores to the production cache
+                            # (--store-to-cache) can then be told from the visitors' questions.
+                            headers = {"Content-Type": "application/json", "X-T2S-Client": "text2sql-eval"}
                             if api_key:
                                 headers["X-API-Key"] = api_key
                             # TEXT2SQL-EVAL-010: the provider keys, OpenAI first (the API has none).
