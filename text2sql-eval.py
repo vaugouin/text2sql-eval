@@ -335,10 +335,20 @@ class ReasoningBudgetGuard:
     or a direct lookup makes no call and is skipped. After `warmup` calls, two medians are
     compared with ceilings, and any one crossed stops the run:
 
-    - the median over the last `window` (50) calls, against the WINDOW ceiling: catches a
-      runaway early, from the 53rd call;
+    - the median over the last `window` (50) calls, against the WINDOW ceiling, during the
+      first 100 calls only: catches a misconfigured thinking level early, from the 53rd call;
     - the median over the whole run once it has 100 calls, against the RUN ceiling, lower:
       catches a thinking level that is steadily too high without being a runaway.
+
+    Why the window stops watching after 100 calls: the bank's hard questions come in blocks
+    (movies and series together, aggregates per decade), and a 50-call median measures the
+    block. Measured on 2026-12-22: Gemini's worst 50-call window reached 4.2 times its run
+    median; on the healthy Sonnet 5.6 run (median 607 tokens, 4.1 s over 897 calls) the window
+    had already climbed to 960 tokens on ids 2500 to 2527, questions that cost Gemini 2.2 times
+    its own median, with the bank's harder tail still to come. The run median holds: on Gemini
+    it only rose from 1,146 to 1,375 tokens between call 897 and the end. A RESUMED run is
+    another matter: it starts its medians on the bank's tail, 1.7 times harder than its head on
+    Gemini, so resume a run already proven healthy with the guard off.
 
     Ceilings per provider, because Claude's tokenizer counts about twice as many tokens as
     OpenAI's for the same prompt (1.7 to 2 times, measured on 1.1.19) and Opus writes longer
@@ -425,9 +435,12 @@ class ReasoningBudgetGuard:
         if isinstance(fltseconds, (int, float)) and fltseconds > 0:
             self.seconds.append(float(fltseconds))
         wt, ws, rt, rs = self.ceilings()
+        # The window only watches the opening calls: later, the bank's hard questions come in
+        # blocks and a 50-call median measures the block, not the model (see the docstring).
+        blnopening = len(self.tokens) <= self.RUN_MIN_CALLS
         checks = (
-            (self.tokens[-self.window:], self.window, wt, "tokens per call", f"its last {self.window} calls"),
-            (self.seconds[-self.window:], self.window, ws, "s per question", f"its last {self.window} calls"),
+            (self.tokens[-self.window:], self.window, wt if blnopening else 0, "tokens per call", f"its last {self.window} calls"),
+            (self.seconds[-self.window:], self.window, ws if blnopening else 0, "s per question", f"its last {self.window} calls"),
             (self.tokens, self.RUN_MIN_CALLS, rt, "tokens per call", f"the {len(self.tokens)} calls of the run"),
             (self.seconds, self.RUN_MIN_CALLS, rs, "s per question", f"the {len(self.seconds)} calls of the run"),
         )
