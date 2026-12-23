@@ -1,0 +1,247 @@
+-- DRAFT, DO NOT RUN YET. Evaluations on the occupations of persons (FASTAPI-TEXT2SQL-456), written 2026-12-23
+-- before the API can read the occupation tables: today it refuses any SQL that names them.
+--
+-- WHAT IS LEFT BEFORE RUNNING
+-- 1. Play check-456-occupations-ground-truth.sql, then set the floors and the anchors marked "to measure" or
+--    "to verify" below.
+-- 2. Ask the 15 questions once to the live API, cache read and write off, and note the baseline: the 11
+--    first must fail, the 4 guards must pass.
+--
+-- WHAT THIS FILE DOES
+-- 1. Adds the category "People - Occupations" under 78 (People).
+-- 2. Adds 15 questions with their French twins, all IS_EVAL = 1: 11 that need the occupations, then 4 guards
+--    that must never read them.
+-- Two existing evaluations change later, once the feature answers, because their assertions are too weak or
+-- come from the model's memory: 2323 "List all professions" passes today with technical formats (COUNT(*) > 0),
+-- 2288 "actors that had previously a career in the circus" expects four persons whose occupations are to check.
+--
+-- The rest of the guards is already in the bank: 67 Composer Frederic Chopin, 101 and 2205 Japanese directors,
+-- 467 English writers, 773 Author Mary Shelley, 2692 King of Pop, 3021 singer of Queen, 3078 Tom Hanks movies.
+--
+-- ASSERTIONS. sql_query: the link table is read, or neither table is. Regexes are written with ~ and turned into
+-- CHAR(92) by REPLACE. No entity_extraction assertion: the extraction prompt gets no new placeholder.
+-- FLAGS: IS_SAMPLE = 1 for the list questions a visitor may try, IS_SHOWCASE = 0.
+--
+-- ROUTING, when ready: INSERTs on the evaluation tables only, route 1.
+--   ssh vps-agent pull text2sql-eval
+--   ssh vps-agent run -e text2sql-eval/new-evaluations-456-occupations-20261223.sql
+-- Expected: 1 category and 15 questions on the first run, 0 on a rerun (NOT EXISTS guards).
+
+SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+INSERT INTO T_WC_T2S_EVALUATION_CATEGORY
+  (DESCRIPTION, DESCRIPTION_FR, LANG, ID_PARENT, DELETED, DISPLAY_ORDER, ID_CREATOR, DAT_CREAT, ID_OWNER, TIM_UPDATED, ID_USER_UPDATED)
+SELECT 'People - Occupations', 'Personnes - Métiers', NULL, 78, 0, 45, 1, CURDATE(), 1, NOW(), 1
+FROM DUAL WHERE NOT EXISTS (
+  SELECT 1 FROM (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY
+    WHERE DESCRIPTION = 'People - Occupations') AS guard);
+
+-- 01. 15 occupations on 2026-12-22
+INSERT INTO T_WC_T2S_EVALUATION
+  (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
+   ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
+SELECT 'What are the occupations of Clint Eastwood?', 'Quels sont les métiers de Clint Eastwood ?',
+  (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY WHERE DESCRIPTION = 'People - Occupations'),
+  1, 1, 0, 0, CURDATE(), NOW(), 1, 1,
+  NULL,
+  REPLACE('(?is)~bT_WC_T2S_PERSON_OCCUPATION~b', '~', CHAR(92)),
+  'COUNT(*) &gt;= 10', NULL,
+  'An attribute question: it names no trade, so only the word occupation can lead to the table. Politician and mayor are in no credit.'
+FROM DUAL WHERE NOT EXISTS (
+  SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'What are the occupations of Clint Eastwood?') AS guard);
+
+-- 02. politician and governor
+INSERT INTO T_WC_T2S_EVALUATION
+  (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
+   ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
+SELECT 'Was Arnold Schwarzenegger a politician?', 'Arnold Schwarzenegger a-t-il été un homme politique ?',
+  (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY WHERE DESCRIPTION = 'People - Occupations'),
+  1, 0, 0, 0, CURDATE(), NOW(), 1, 1,
+  NULL,
+  REPLACE('(?is)~bT_WC_T2S_PERSON_OCCUPATION~b', '~', CHAR(92)),
+  'COUNT(*) &gt;= 1', NULL,
+  'A yes or no question about a trade no department and no credit holds.'
+FROM DUAL WHERE NOT EXISTS (
+  SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Was Arnold Schwarzenegger a politician?') AS guard);
+
+-- 03. 3,098 before any limit; the rank of Schwarzenegger is to measure (check, part 1)
+INSERT INTO T_WC_T2S_EVALUATION
+  (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
+   ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
+SELECT 'Actors who were also politicians', 'Acteurs qui ont aussi été des hommes politiques',
+  (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY WHERE DESCRIPTION = 'People - Occupations'),
+  1, 1, 0, 0, CURDATE(), NOW(), 1, 1,
+  NULL,
+  REPLACE('(?is)~bT_WC_T2S_PERSON_OCCUPATION~b', '~', CHAR(92)),
+  'COUNT(*) &gt;= 20 AND ID_PERSON IN (1100)', NULL,
+  'A film job and another trade in one question: the actors stay on the department, the politicians on the occupation.'
+FROM DUAL WHERE NOT EXISTS (
+  SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Actors who were also politicians') AS guard);
+
+-- 04. 981 before any limit; Kubrick (240) and Varda (6817) become anchors if they rank in the first 100 (check, part 2)
+INSERT INTO T_WC_T2S_EVALUATION
+  (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
+   ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
+SELECT 'Directors who are also photographers', 'Réalisateurs qui sont aussi photographes',
+  (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY WHERE DESCRIPTION = 'People - Occupations'),
+  1, 1, 0, 0, CURDATE(), NOW(), 1, 1,
+  NULL,
+  REPLACE('(?is)~bT_WC_T2S_PERSON_OCCUPATION~b', '~', CHAR(92)),
+  'COUNT(*) &gt;= 20', NULL,
+  'Same mix with directors. A Camera credit is not photography: the cinematographers must not answer.'
+FROM DUAL WHERE NOT EXISTS (
+  SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Directors who are also photographers') AS guard);
+
+-- 05. floor to confirm (check, part 3)
+INSERT INTO T_WC_T2S_EVALUATION
+  (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
+   ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
+SELECT 'Actors who are both singers and dancers', 'Acteurs qui sont à la fois chanteurs et danseurs',
+  (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY WHERE DESCRIPTION = 'People - Occupations'),
+  1, 0, 0, 0, CURDATE(), NOW(), 1, 1,
+  NULL,
+  REPLACE('(?is)~bT_WC_T2S_PERSON_OCCUPATION~b', '~', CHAR(92)),
+  'COUNT(*) &gt;= 20', NULL,
+  'Two other trades held by the same person: two links, not one link with two names.'
+FROM DUAL WHERE NOT EXISTS (
+  SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Actors who are both singers and dancers') AS guard);
+
+-- 06. floor and anchors to measure (check, part 5); 12163 is The Wrestler, id to verify
+INSERT INTO T_WC_T2S_EVALUATION
+  (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
+   ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
+SELECT 'Movies starring a professional wrestler', 'Films avec un catcheur professionnel',
+  (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY WHERE DESCRIPTION = 'People - Occupations'),
+  1, 1, 0, 0, CURDATE(), NOW(), 1, 1,
+  NULL,
+  REPLACE('(?is)~bT_WC_T2S_PERSON_OCCUPATION~b', '~', CHAR(92)),
+  'COUNT(*) &gt;= 20 AND ID_MOVIE NOT IN (12163)', NULL,
+  'The trade is the performer''s, not the character''s. The Wrestler (2008) stars no professional wrestler in its lead.'
+FROM DUAL WHERE NOT EXISTS (
+  SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Movies starring a professional wrestler') AS guard);
+
+-- 07. floor and anchors to measure (check, part 5)
+INSERT INTO T_WC_T2S_EVALUATION
+  (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
+   ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
+SELECT 'Films directed by a journalist', 'Films réalisés par un journaliste',
+  (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY WHERE DESCRIPTION = 'People - Occupations'),
+  1, 0, 0, 0, CURDATE(), NOW(), 1, 1,
+  NULL,
+  REPLACE('(?is)~bT_WC_T2S_PERSON_OCCUPATION~b', '~', CHAR(92)),
+  'COUNT(*) &gt;= 20', NULL,
+  'The verb stays on the credits (Director), the trade goes to the occupation.'
+FROM DUAL WHERE NOT EXISTS (
+  SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Films directed by a journalist') AS guard);
+
+-- 08. floor and anchors to measure (check, part 4)
+INSERT INTO T_WC_T2S_EVALUATION
+  (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
+   ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
+SELECT 'List French novelists', 'Liste des romanciers français',
+  (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY WHERE DESCRIPTION = 'People - Occupations'),
+  1, 1, 0, 0, CURDATE(), NOW(), 1, 1,
+  NULL,
+  REPLACE('(?is)~bT_WC_T2S_PERSON_OCCUPATION~b', '~', CHAR(92)),
+  'COUNT(*) &gt;= 20', NULL,
+  'Novelist is narrower than the Writing department, which also holds the screenwriters.'
+FROM DUAL WHERE NOT EXISTS (
+  SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'List French novelists') AS guard);
+
+-- 09. 3,951 on 2026-12-22
+INSERT INTO T_WC_T2S_EVALUATION
+  (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
+   ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
+SELECT 'How many politicians are in the database?', 'Combien de personnalités politiques y a-t-il dans la base ?',
+  (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY WHERE DESCRIPTION = 'People - Occupations'),
+  1, 0, 0, 0, CURDATE(), NOW(), 1, 1,
+  NULL,
+  REPLACE('(?is)~bT_WC_T2S_PERSON_OCCUPATION~b', '~', CHAR(92)),
+  'CELL(0, 0) &gt;= 3000', NULL,
+  'A count over the occupation, with a floor since the table is rebuilt each night.'
+FROM DUAL WHERE NOT EXISTS (
+  SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'How many politicians are in the database?') AS guard);
+
+-- 10. 7 on 2026-12-22: film director, screenwriter, film producer, director, cinematographer, film editor, photographer
+INSERT INTO T_WC_T2S_EVALUATION
+  (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
+   ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
+SELECT 'Which occupations do Agnès Varda and Stanley Kubrick have in common?', 'Quels métiers Agnès Varda et Stanley Kubrick ont-ils en commun ?',
+  (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY WHERE DESCRIPTION = 'People - Occupations'),
+  1, 0, 0, 0, CURDATE(), NOW(), 1, 1,
+  NULL,
+  REPLACE('(?is)~bT_WC_T2S_PERSON_OCCUPATION~b', '~', CHAR(92)),
+  'COUNT(*) &gt;= 5 AND COUNT(*) &lt;= 10', NULL,
+  'An intersection of two persons on the occupation.'
+FROM DUAL WHERE NOT EXISTS (
+  SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Which occupations do Agnès Varda and Stanley Kubrick have in common?') AS guard);
+
+-- 11. film director first with 32,165
+INSERT INTO T_WC_T2S_EVALUATION
+  (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
+   ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
+SELECT 'What are the most common occupations among directors?', 'Quels sont les métiers les plus fréquents chez les réalisateurs ?',
+  (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY WHERE DESCRIPTION = 'People - Occupations'),
+  1, 0, 0, 0, CURDATE(), NOW(), 1, 1,
+  NULL,
+  REPLACE('(?is)~bT_WC_T2S_PERSON_OCCUPATION~b', '~', CHAR(92)),
+  'COUNT(*) &gt;= 5', NULL,
+  'A ranking of the occupations inside a department: directors stays on the department.'
+FROM DUAL WHERE NOT EXISTS (
+  SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'What are the most common occupations among directors?') AS guard);
+
+-- 12. guard
+INSERT INTO T_WC_T2S_EVALUATION
+  (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
+   ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
+SELECT 'Films about a boxer', 'Films sur un boxeur',
+  (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY WHERE DESCRIPTION = 'People - Occupations'),
+  1, 0, 0, 0, CURDATE(), NOW(), 1, 1,
+  NULL,
+  REPLACE('(?is)~A(?!.*~bT_WC_T2S_(?:PERSON_)?OCCUPATION~b)', '~', CHAR(92)),
+  'COUNT(*) &gt;= 5', NULL,
+  'GUARD. The trade is the subject of the films, not the job of a person: topics answer, never the occupations.'
+FROM DUAL WHERE NOT EXISTS (
+  SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Films about a boxer') AS guard);
+
+-- 13. guard
+INSERT INTO T_WC_T2S_EVALUATION
+  (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
+   ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
+SELECT 'What was Clint Eastwood''s job on Unforgiven?', 'Quel était le rôle de Clint Eastwood dans l''équipe d''Impitoyable ?',
+  (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY WHERE DESCRIPTION = 'People - Occupations'),
+  1, 0, 0, 0, CURDATE(), NOW(), 1, 1,
+  NULL,
+  REPLACE('(?is)~A(?!.*~bT_WC_T2S_(?:PERSON_)?OCCUPATION~b)', '~', CHAR(92)),
+  'COUNT(*) &gt;= 1', NULL,
+  'GUARD. Job on a named work means the credits (director, producer, cast).'
+FROM DUAL WHERE NOT EXISTS (
+  SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'What was Clint Eastwood''s job on Unforgiven?') AS guard);
+
+-- 14. guard; 423 to verify
+INSERT INTO T_WC_T2S_EVALUATION
+  (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
+   ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
+SELECT 'Movie The Pianist', 'Film Le Pianiste',
+  (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY WHERE DESCRIPTION = 'People - Occupations'),
+  1, 0, 0, 0, CURDATE(), NOW(), 1, 1,
+  NULL,
+  REPLACE('(?is)~A(?!.*~bT_WC_T2S_(?:PERSON_)?OCCUPATION~b)', '~', CHAR(92)),
+  'COUNT(*) &gt;= 1 AND ID_MOVIE IN (423)', NULL,
+  'GUARD. A title made of a trade.'
+FROM DUAL WHERE NOT EXISTS (
+  SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Movie The Pianist') AS guard);
+
+-- 15. guard; 491 John Williams, to verify
+INSERT INTO T_WC_T2S_EVALUATION
+  (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
+   ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
+SELECT 'Who composed the music of Jaws?', 'Qui a composé la musique des Dents de la mer ?',
+  (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY WHERE DESCRIPTION = 'People - Occupations'),
+  1, 0, 0, 0, CURDATE(), NOW(), 1, 1,
+  NULL,
+  REPLACE('(?is)~A(?!.*~bT_WC_T2S_(?:PERSON_)?OCCUPATION~b)', '~', CHAR(92)),
+  'COUNT(*) &gt;= 1 AND ID_PERSON IN (491)', NULL,
+  'GUARD. A verb and a named work mean the credits.'
+FROM DUAL WHERE NOT EXISTS (
+  SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Who composed the music of Jaws?') AS guard);
