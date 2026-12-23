@@ -2,7 +2,8 @@
 -- before the API can read the occupation tables: today it refuses any SQL that names them.
 --
 -- WHAT IS LEFT BEFORE RUNNING
--- 1. Done 2026-12-23: check-456-occupations-ground-truth.sql played on pv7, floors and anchors set from its result.
+-- 1. Done 2026-12-23: check-456-occupations-ground-truth.sql played on pv7, floors and anchors set from its result,
+--    except the painters of question 04.
 -- 2. Ask the 15 questions once to the live API, cache read and write off, and note the baseline: the 11
 --    first must fail, the 4 guards must pass.
 --
@@ -78,19 +79,19 @@ SELECT 'Actors who were also politicians', 'Acteurs qui ont aussi été des homm
 FROM DUAL WHERE NOT EXISTS (
   SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Actors who were also politicians') AS guard);
 
--- 04. 981 before any limit; Kubrick (240) ranks 3rd and Varda (6817) 26th by popularity on 2026-12-23
+-- 04. painters and not photographers: a still-photography credit is a fair answer to the latter. Floor and anchors to measure
 INSERT INTO T_WC_T2S_EVALUATION
   (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
    ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
-SELECT 'Directors who are also photographers', 'Réalisateurs qui sont aussi photographes',
+SELECT 'Directors who are also painters', 'Réalisateurs qui sont aussi peintres',
   (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY WHERE DESCRIPTION = 'People - Occupations'),
   1, 1, 0, 0, CURDATE(), NOW(), 1, 1,
   NULL,
   REPLACE('(?is)~bT_WC_T2S_PERSON_OCCUPATION~b', '~', CHAR(92)),
-  'COUNT(*) &gt;= 20 AND ID_PERSON IN (240, 6817)', NULL,
-  'Same mix with directors. A Camera credit is not photography: the cinematographers must not answer.'
+  'COUNT(*) &gt;= 20', NULL,
+  'Same mix with directors, on a trade that no department and no credit holds.'
 FROM DUAL WHERE NOT EXISTS (
-  SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Directors who are also photographers') AS guard);
+  SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Directors who are also painters') AS guard);
 
 -- 05. 1,256 before any limit on 2026-12-23
 INSERT INTO T_WC_T2S_EVALUATION
