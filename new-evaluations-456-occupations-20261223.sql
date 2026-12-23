@@ -1,11 +1,10 @@
--- DRAFT, DO NOT RUN YET. Evaluations on the occupations of persons (FASTAPI-TEXT2SQL-456), written 2026-12-23
+-- Evaluations on the occupations of persons (FASTAPI-TEXT2SQL-456), written 2026-12-23
 -- before the API can read the occupation tables: today it refuses any SQL that names them.
 --
--- WHAT IS LEFT BEFORE RUNNING
--- 1. Done 2026-12-23: check-456-occupations-ground-truth.sql played on pv7, floors and anchors set from its result,
---    except the painters of question 04.
--- 2. Ask the 15 questions once to the live API, cache read and write off, and note the baseline: the 11
---    first must fail, the 4 guards must pass.
+-- BEFORE RUNNING, both done on 2026-12-23
+-- 1. check-456-occupations-ground-truth.sql and check-456-painters-wrestlers.sql played on pv7, floors and anchors
+--    set from their results.
+-- 2. Baseline on the live API 1.1.21, cache off: the 11 first questions fail in both languages, the 4 guards pass.
 --
 -- WHAT THIS FILE DOES
 -- 1. Adds the category "People - Occupations" under 78 (People).
@@ -21,9 +20,10 @@
 --
 -- ASSERTIONS. sql_query: the link table is read, or neither table is. Regexes are written with ~ and turned into
 -- CHAR(92) by REPLACE. No entity_extraction assertion: the extraction prompt gets no new placeholder.
--- FLAGS: IS_SAMPLE = 1 for the list questions a visitor may try, IS_SHOWCASE = 0.
+-- FLAGS: IS_SAMPLE = 0 everywhere while the API cannot answer. Once it can, set it to 1 on questions 01, 03, 04, 06
+-- and 08, which a visitor may try. IS_SHOWCASE = 0.
 --
--- ROUTING, when ready: INSERTs on the evaluation tables only, route 1.
+-- ROUTING: INSERTs on the evaluation tables only, route 1.
 --   ssh vps-agent pull text2sql-eval
 --   ssh vps-agent run -e text2sql-eval/new-evaluations-456-occupations-20261223.sql
 -- Expected: 1 category and 15 questions on the first run, 0 on a rerun (NOT EXISTS guards).
@@ -43,7 +43,7 @@ INSERT INTO T_WC_T2S_EVALUATION
    ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
 SELECT 'What are the occupations of Clint Eastwood?', 'Quels sont les métiers de Clint Eastwood ?',
   (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY WHERE DESCRIPTION = 'People - Occupations'),
-  1, 1, 0, 0, CURDATE(), NOW(), 1, 1,
+  1, 0, 0, 0, CURDATE(), NOW(), 1, 1,
   NULL,
   REPLACE('(?is)~bT_WC_T2S_PERSON_OCCUPATION~b', '~', CHAR(92)),
   'COUNT(*) &gt;= 10', NULL,
@@ -71,7 +71,7 @@ INSERT INTO T_WC_T2S_EVALUATION
    ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
 SELECT 'Actors who were also politicians', 'Acteurs qui ont aussi été des hommes politiques',
   (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY WHERE DESCRIPTION = 'People - Occupations'),
-  1, 1, 0, 0, CURDATE(), NOW(), 1, 1,
+  1, 0, 0, 0, CURDATE(), NOW(), 1, 1,
   NULL,
   REPLACE('(?is)~bT_WC_T2S_PERSON_OCCUPATION~b', '~', CHAR(92)),
   'COUNT(*) &gt;= 20 AND ID_PERSON IN (1100)', NULL,
@@ -79,16 +79,17 @@ SELECT 'Actors who were also politicians', 'Acteurs qui ont aussi été des homm
 FROM DUAL WHERE NOT EXISTS (
   SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Actors who were also politicians') AS guard);
 
--- 04. painters and not photographers: a still-photography credit is a fair answer to the latter. Floor and anchors to measure
+-- 04. painters and not photographers: a still-photography credit is a fair answer to the latter. 583 before any limit;
+--     Kurosawa (5026) ranks 3rd and Lynch (5602) 4th by popularity on 2026-12-23
 INSERT INTO T_WC_T2S_EVALUATION
   (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
    ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
 SELECT 'Directors who are also painters', 'Réalisateurs qui sont aussi peintres',
   (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY WHERE DESCRIPTION = 'People - Occupations'),
-  1, 1, 0, 0, CURDATE(), NOW(), 1, 1,
+  1, 0, 0, 0, CURDATE(), NOW(), 1, 1,
   NULL,
   REPLACE('(?is)~bT_WC_T2S_PERSON_OCCUPATION~b', '~', CHAR(92)),
-  'COUNT(*) &gt;= 20', NULL,
+  'COUNT(*) &gt;= 20 AND ID_PERSON IN (5026, 5602)', NULL,
   'Same mix with directors, on a trade that no department and no credit holds.'
 FROM DUAL WHERE NOT EXISTS (
   SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Directors who are also painters') AS guard);
@@ -108,16 +109,16 @@ FROM DUAL WHERE NOT EXISTS (
   SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Actors who are both singers and dancers') AS guard);
 
 -- 06. 6,437 movies when any cast credit counts, The Godfather first: starring needs a limit on the billing order.
---     Floor not measured under such a limit.
+--     2,386 when a wrestler is billed first, 3,281 up to third: They Live (8337) is in both, The Godfather (238) in neither.
 INSERT INTO T_WC_T2S_EVALUATION
   (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
    ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
 SELECT 'Movies starring a professional wrestler', 'Films avec un catcheur professionnel',
   (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY WHERE DESCRIPTION = 'People - Occupations'),
-  1, 1, 0, 0, CURDATE(), NOW(), 1, 1,
+  1, 0, 0, 0, CURDATE(), NOW(), 1, 1,
   NULL,
   REPLACE('(?is)(?=.*~bT_WC_T2S_PERSON_OCCUPATION~b).*~bDISPLAY_ORDER~s*(?:&lt;|BETWEEN)', '~', CHAR(92)),
-  'COUNT(*) &gt;= 20', NULL,
+  'COUNT(*) &gt;= 20 AND ID_MOVIE IN (8337) AND ID_MOVIE NOT IN (238)', NULL,
   'The trade is the performer''s, not the character''s. Starring means a leading role: the SQL must limit the billing order (DISPLAY_ORDER), or any bit part counts.'
 FROM DUAL WHERE NOT EXISTS (
   SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Movies starring a professional wrestler') AS guard);
@@ -142,7 +143,7 @@ INSERT INTO T_WC_T2S_EVALUATION
    ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
 SELECT 'List French novelists', 'Liste des romanciers français',
   (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY WHERE DESCRIPTION = 'People - Occupations'),
-  1, 1, 0, 0, CURDATE(), NOW(), 1, 1,
+  1, 0, 0, 0, CURDATE(), NOW(), 1, 1,
   NULL,
   REPLACE('(?is)~bT_WC_T2S_PERSON_OCCUPATION~b', '~', CHAR(92)),
   'COUNT(*) &gt;= 20', NULL,
@@ -247,3 +248,12 @@ SELECT 'Who composed the music of Jaws?', 'Qui a composé la musique des Dents d
   'GUARD. A verb and a named work mean the credits.'
 FROM DUAL WHERE NOT EXISTS (
   SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Who composed the music of Jaws?') AS guard);
+
+-- Control: 1 category, 15 questions, 11 on the link table and 4 guards, no sample.
+SELECT c.ID_T2S_EVALUATION_CATEGORY, c.DESCRIPTION, c.DESCRIPTION_FR, c.ID_PARENT, COUNT(e.ID_T2S_EVALUATION) AS QUESTIONS,
+  SUM(e.LONG_DESC LIKE 'GUARD%') AS GUARDS, SUM(e.IS_EVAL) AS EVALS, SUM(e.IS_SAMPLE) AS SAMPLES
+FROM T_WC_T2S_EVALUATION_CATEGORY c LEFT JOIN T_WC_T2S_EVALUATION e ON e.ID_T2S_EVALUATION_CATEGORY = c.ID_T2S_EVALUATION_CATEGORY
+WHERE c.DESCRIPTION = 'People - Occupations' GROUP BY c.ID_T2S_EVALUATION_CATEGORY, c.DESCRIPTION, c.DESCRIPTION_FR, c.ID_PARENT;
+SELECT e.ID_T2S_EVALUATION, e.QUESTION, e.QUESTION_FR, e.ASSERTIONS_SQL_QUERY, e.ASSERTIONS_QUERY_RESULT
+FROM T_WC_T2S_EVALUATION e JOIN T_WC_T2S_EVALUATION_CATEGORY c ON c.ID_T2S_EVALUATION_CATEGORY = e.ID_T2S_EVALUATION_CATEGORY
+WHERE c.DESCRIPTION = 'People - Occupations' ORDER BY e.ID_T2S_EVALUATION;

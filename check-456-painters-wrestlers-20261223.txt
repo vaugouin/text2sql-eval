@@ -1,0 +1,106 @@
+-- check-456-painters-wrestlers.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-23 16:54:01 +0100
+--
++-------+-------+-----------+------------------------+
+| RANK_ | TOTAL | ID_PERSON | PERSON_NAME            |
++-------+-------+-----------+------------------------+
+|     1 |   583 |   1999657 | Rashid Johnson         |
+|     2 |   583 |     96801 | Hiroshi Teshigahara    |
+|     3 |   583 |      5026 | Akira Kurosawa         |
+|     4 |   583 |      5602 | David Lynch            |
+|     5 |   583 |     24419 | Sergei Yutkevich       |
+|     6 |   583 |      3317 | Takeshi Kitano         |
+|     7 |   583 |    990408 | José Bohr              |
+|     8 |   583 |   1465488 | Václav Mergl           |
+|     9 |   583 |   1962776 | Dagmar Doubková        |
+|    10 |   583 |   1088494 | Peter Foldès           |
+|    11 |   583 |    119294 | Abbas Kiarostami       |
+|    12 |   583 |        68 | Fritz Lang             |
+|    13 |   583 |   1107515 | Takashi Murakami       |
+|    14 |   583 |   1571618 | Del Kathryn Barton     |
+|    15 |   583 |    225723 | Aleksandr Ptushko      |
+|    16 |   583 |     15189 | Michelangelo Antonioni |
+|    17 |   583 |   2143292 | František Lukáš        |
+|    18 |   583 |   1127013 | Vlado Kristl           |
+|    19 |   583 |    550475 | Fyodor Khitruk         |
+|    20 |   583 |     13620 | William Hanna          |
+|    21 |   583 |    185050 | John Paddy Carstairs   |
+|    22 |   583 |     41670 | Rebecca Miller         |
+|    23 |   583 |   1282462 | Pavel Koutský          |
+|    24 |   583 |     83784 | Jan Švankmajer         |
+|    25 |   583 |   1156225 | Kote Mikaberidze       |
+|    26 |   583 |   1257266 | Oleg Kuzovkov          |
+|    27 |   583 |     20659 | Marjane Satrapi        |
+|    28 |   583 |     38007 | Just Jaeckin           |
+|    29 |   583 |     96676 | Tomm Moore             |
+|    30 |   583 |   1059911 | Suzan Pitt             |
+|    31 |   583 |     16384 | Ralph Bakshi           |
+|    32 |   583 |     18626 | Andy Warhol            |
+|    33 |   583 |     12160 | Satyajit Ray           |
+|    34 |   583 |    550476 | Yuri Norstein          |
+|    35 |   583 |   1100017 | J. Stuart Blackton     |
+|    36 |   583 |      5714 | Carlos Saldanha        |
+|    37 |   583 |   1327963 | Vladimir Danilevich    |
+|    38 |   583 |   1146748 | Robert Sahakyants      |
+|    39 |   583 |   1179210 | Rustam Khamdamov       |
+|    40 |   583 |   1916348 | Carlos F. Borcosque    |
++-------+-------+-----------+------------------------+
++---------------+-----------------------+-------------------+
+| DISPLAY_ORDER | PERSON_NAME           | CAST_CHARACTER    |
++---------------+-----------------------+-------------------+
+|             1 | Marlon Brando         | Don Vito Corleone |
+|             2 | Al Pacino             | Michael Corleone  |
+|             3 | James Caan            | Sonny Corleone    |
+|             4 | Robert Duvall         | Tom Hagen         |
+|             5 | Richard S. Castellano | Clemenza          |
+|             6 | Diane Keaton          | Kay Adams         |
++---------------+-----------------------+-------------------+
++-----------+----------+---------+---------+---------+---------+----------+
+| ALL_FILMS | NO_ORDER | UP_TO_1 | UP_TO_2 | UP_TO_3 | UP_TO_5 | UP_TO_10 |
++-----------+----------+---------+---------+---------+---------+----------+
+|      6437 |        1 |    2386 |    2892 |    3281 |    3861 |     4891 |
++-----------+----------+---------+---------+---------+---------+----------+
++----------+----------------------------------------------------------------------------------------------+--------------+----------------------+------------+---------------------------------------------------+
+| ID_MOVIE | MOVIE_TITLE                                                                                  | RELEASE_YEAR | IMDB_RATING_WEIGHTED | BEST_ORDER | WRESTLERS                                         |
++----------+----------------------------------------------------------------------------------------------+--------------+----------------------+------------+---------------------------------------------------+
+|   118340 | Guardians of the Galaxy                                                                      |         2014 |    7.984770902346202 |          3 | Dave Bautista                                     |
+|   447365 | Guardians of the Galaxy Vol. 3                                                               |         2023 |    7.862464100736099 |          3 | Dave Bautista                                     |
+|    15383 | Army of Shadows                                                                              |         1969 |    7.635321671227548 |          1 | Lino Ventura                                      |
+|   283995 | Guardians of the Galaxy Vol. 2                                                               |         2017 |    7.584923162890689 |          3 | Dave Bautista                                     |
+|   277834 | Moana                                                                                        |         2016 |    7.572147627637371 |          2 | Dwayne Johnson                                    |
+|   292011 | Richard Jewell                                                                               |         2019 |     7.41533155283806 |          1 | Paul Walter Hauser                                |
+|   980431 | Avatar Aang: The Last Airbender                                                              |         2026 |    7.366783344651753 |          2 | Dave Bautista                                     |
+|   737157 | Kiss the Ground                                                                              |         2020 |    7.287919307908619 |          2 | David Arquette                                    |
+|   209740 | WWE WrestleMania X-Seven                                                                     |         2001 |    7.221672828690707 |          1 | Dwayne Johnson, Mark Calaway, Steve Austin        |
+|    25047 | Le Deuxième Souffle                                                                          |         1966 |   7.2160769409587715 |          1 | Lino Ventura                                      |
+|   436969 | The Suicide Squad                                                                            |         2021 |    7.190057070105506 |          3 | John Cena                                         |
+|   446663 | Andre the Giant                                                                              |         2018 |    7.182713660528572 |          1 | André Roussimoff, Hulk Hogan                      |
+|    13636 | Bigger Stronger Faster*                                                                      |         2008 |    7.181238106227269 |          2 | Mike Bell                                         |
+|     8337 | They Live                                                                                    |         1988 |    7.174460013023162 |          1 | Roddy Piper                                       |
+|    14271 | Beyond the Mat                                                                               |         1999 |    7.168646332740335 |          1 | Mick Foley, Terry Funk, Vince McMahon             |
+|    25253 | Crooks in Clover                                                                             |         1963 |    7.156288162270583 |          1 | Lino Ventura                                      |
+|    34303 | Hitman Hart: Wrestling with Shadows                                                          |         1998 |    7.155414372306604 |          1 | Bret Hart, Owen Hart, Vince McMahon               |
+|  1204680 | Coyote vs. Acme                                                                              |         2026 |    7.138617565187543 |          3 | John Cena                                         |
+|       21 | The Endless Summer                                                                           |         1966 |    7.126027700860812 |          3 | Lord James Blears                                 |
+|     5062 | The Inquisitor                                                                               |         1981 |    7.118853080549796 |          1 | Lino Ventura                                      |
+|     4235 | The Sicilian Clan                                                                            |         1969 |    7.114256709458386 |          3 | Lino Ventura                                      |
+|   168259 | Furious 7                                                                                    |         2015 |    7.094020142924015 |          3 | Dwayne Johnson                                    |
+|   324181 | The Resurrection of Jake The Snake                                                           |         2015 |   7.0861971135550705 |          1 | Aurelian Smith Jr., Dallas Page, Scott Hall       |
+|   265330 | Bad Boys                                                                                     |         2014 |    7.081315146120383 |          2 | Dennis Rodman                                     |
+|  1005576 | WWE WrestleMania XL Saturday                                                                 |         2024 |    7.074285917183659 |          1 | Cody Rhodes, Dwayne Johnson, Joe Anoa'i           |
+|    33209 | WWE: The Rise + Fall of ECW                                                                  |         2004 |    7.072631503138792 |          1 | Jerry Lawler, Michael Manna, Peter Senerchia      |
+|    84682 | WWE Wrestlemania XIX                                                                         |         2003 |    7.070735522122545 |          1 | Brock Lesnar, Dwayne Johnson, Kurt Angle          |
+|    43040 | Sergeant Rutledge                                                                            |         1960 |     7.06680244281034 |          2 | Woody Strode                                      |
+|    58974 | WWE WrestleMania XX                                                                          |         2004 |    7.061212846096187 |          1 | Chris Benoit, Michael Hickenbottom, Paul Levesque |
+|   327593 | WWE WrestleMania 31                                                                          |         2015 |    7.057405463189856 |          1 | Brock Lesnar, Joe Anoa'i, Paul Levesque           |
+|    34145 | The Big Risk                                                                                 |         1960 |    7.053295812280393 |          1 | Lino Ventura                                      |
+|   257747 | WWE WrestleMania XXX                                                                         |         2014 |    7.050448738215112 |          1 | Bryan Danielson, Dave Bautista, Randy Orton       |
+|    71980 | ECW One Night Stand 2005                                                                     |         2005 |     7.04815141955302 |          1 | Devon Hughes, Mark LoMonaco, Tom Laughlin         |
+|    53193 | WWE WrestleMania III                                                                         |         1987 |    7.042603400981951 |          1 | André Roussimoff, Hulk Hogan, Randy Poffo         |
+|   134584 | CM Punk: Best in the World                                                                   |         2012 |    7.041270467108916 |          1 | Amy Dumas, John Cena, Phil Brooks                 |
+|    35997 | The Smashing Machine                                                                         |         2002 |     7.03810100281939 |          2 | Bas Rutten, Mark Coleman                          |
+|    99704 | WWE WrestleMania XXVIII                                                                      |         2012 |    7.035121722398166 |          1 | Dwayne Johnson, John Cena, Paul Levesque          |
+|   102132 | WWE: Bret 'Hitman' Hart - The Best There Is, The Best There Was, The Best There Ever Will Be |         2005 |    7.031670073255227 |          1 | Bret Hart, Chris Benoit, David Smith              |
+|  1663207 | Terry Tate: Office Linebacker                                                                |         2002 |    7.025866964074794 |          1 | Lester Speight                                    |
+|   199048 | WWE WrestleMania XXIV                                                                        |         2008 |   7.0241963527259195 |          1 | Adam Copeland, Mark Calaway, Randy Orton          |
++----------+----------------------------------------------------------------------------------------------+--------------+----------------------+------------+---------------------------------------------------+
