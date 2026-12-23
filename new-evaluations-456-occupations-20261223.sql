@@ -2,8 +2,7 @@
 -- before the API can read the occupation tables: today it refuses any SQL that names them.
 --
 -- WHAT IS LEFT BEFORE RUNNING
--- 1. Play check-456-occupations-ground-truth.sql, then set the floors and the anchors marked "to measure" or
---    "to verify" below.
+-- 1. Done 2026-12-23: check-456-occupations-ground-truth.sql played on pv7, floors and anchors set from its result.
 -- 2. Ask the 15 questions once to the live API, cache read and write off, and note the baseline: the 11
 --    first must fail, the 4 guards must pass.
 --
@@ -13,7 +12,8 @@
 --    that must never read them.
 -- Two existing evaluations change later, once the feature answers, because their assertions are too weak or
 -- come from the model's memory: 2323 "List all professions" passes today with technical formats (COUNT(*) > 0),
--- 2288 "actors that had previously a career in the circus" expects four persons whose occupations are to check.
+-- 2288 "actors that had previously a career in the circus" stays as it is: none of its four persons has a circus
+-- occupation in Wikidata, so the stronger model keeps answering it and the second pass must not open on it.
 --
 -- The rest of the guards is already in the bank: 67 Composer Frederic Chopin, 101 and 2205 Japanese directors,
 -- 467 English writers, 773 Author Mary Shelley, 2692 King of Pop, 3021 singer of Queen, 3078 Tom Hanks movies.
@@ -64,7 +64,7 @@ SELECT 'Was Arnold Schwarzenegger a politician?', 'Arnold Schwarzenegger a-t-il 
 FROM DUAL WHERE NOT EXISTS (
   SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Was Arnold Schwarzenegger a politician?') AS guard);
 
--- 03. 3,098 before any limit; the rank of Schwarzenegger is to measure (check, part 1)
+-- 03. 3,098 before any limit; Schwarzenegger ranks 7th and Eastwood 8th by popularity on 2026-12-23
 INSERT INTO T_WC_T2S_EVALUATION
   (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
    ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
@@ -78,7 +78,7 @@ SELECT 'Actors who were also politicians', 'Acteurs qui ont aussi été des homm
 FROM DUAL WHERE NOT EXISTS (
   SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Actors who were also politicians') AS guard);
 
--- 04. 981 before any limit; Kubrick (240) and Varda (6817) become anchors if they rank in the first 100 (check, part 2)
+-- 04. 981 before any limit; Kubrick (240) ranks 3rd and Varda (6817) 26th by popularity on 2026-12-23
 INSERT INTO T_WC_T2S_EVALUATION
   (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
    ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
@@ -87,12 +87,12 @@ SELECT 'Directors who are also photographers', 'Réalisateurs qui sont aussi pho
   1, 1, 0, 0, CURDATE(), NOW(), 1, 1,
   NULL,
   REPLACE('(?is)~bT_WC_T2S_PERSON_OCCUPATION~b', '~', CHAR(92)),
-  'COUNT(*) &gt;= 20', NULL,
+  'COUNT(*) &gt;= 20 AND ID_PERSON IN (240, 6817)', NULL,
   'Same mix with directors. A Camera credit is not photography: the cinematographers must not answer.'
 FROM DUAL WHERE NOT EXISTS (
   SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Directors who are also photographers') AS guard);
 
--- 05. floor to confirm (check, part 3)
+-- 05. 1,256 before any limit on 2026-12-23
 INSERT INTO T_WC_T2S_EVALUATION
   (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
    ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
@@ -106,7 +106,8 @@ SELECT 'Actors who are both singers and dancers', 'Acteurs qui sont à la fois c
 FROM DUAL WHERE NOT EXISTS (
   SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Actors who are both singers and dancers') AS guard);
 
--- 06. floor and anchors to measure (check, part 5); 12163 is The Wrestler, id to verify
+-- 06. 6,437 movies when any cast credit counts, The Godfather first: starring needs a limit on the billing order.
+--     Floor not measured under such a limit.
 INSERT INTO T_WC_T2S_EVALUATION
   (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
    ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
@@ -114,13 +115,13 @@ SELECT 'Movies starring a professional wrestler', 'Films avec un catcheur profes
   (SELECT ID_T2S_EVALUATION_CATEGORY FROM T_WC_T2S_EVALUATION_CATEGORY WHERE DESCRIPTION = 'People - Occupations'),
   1, 1, 0, 0, CURDATE(), NOW(), 1, 1,
   NULL,
-  REPLACE('(?is)~bT_WC_T2S_PERSON_OCCUPATION~b', '~', CHAR(92)),
-  'COUNT(*) &gt;= 20 AND ID_MOVIE NOT IN (12163)', NULL,
-  'The trade is the performer''s, not the character''s. The Wrestler (2008) stars no professional wrestler in its lead.'
+  REPLACE('(?is)(?=.*~bT_WC_T2S_PERSON_OCCUPATION~b).*~bDISPLAY_ORDER~s*(?:&lt;|BETWEEN)', '~', CHAR(92)),
+  'COUNT(*) &gt;= 20', NULL,
+  'The trade is the performer''s, not the character''s. Starring means a leading role: the SQL must limit the billing order (DISPLAY_ORDER), or any bit part counts.'
 FROM DUAL WHERE NOT EXISTS (
   SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Movies starring a professional wrestler') AS guard);
 
--- 07. floor and anchors to measure (check, part 5)
+-- 07. 9,214 before any limit on 2026-12-23
 INSERT INTO T_WC_T2S_EVALUATION
   (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
    ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
@@ -134,7 +135,7 @@ SELECT 'Films directed by a journalist', 'Films réalisés par un journaliste',
 FROM DUAL WHERE NOT EXISTS (
   SELECT 1 FROM (SELECT ID_T2S_EVALUATION FROM T_WC_T2S_EVALUATION WHERE QUESTION = 'Films directed by a journalist') AS guard);
 
--- 08. floor and anchors to measure (check, part 4)
+-- 08. 244 persons born in France on 2026-12-23
 INSERT INTO T_WC_T2S_EVALUATION
   (QUESTION, QUESTION_FR, ID_T2S_EVALUATION_CATEGORY, IS_EVAL, IS_SAMPLE, IS_SHOWCASE, DELETED, DAT_CREAT, TIM_UPDATED, ID_CREATOR, ID_OWNER,
    ASSERTIONS_ENTITY_EXTRACTION, ASSERTIONS_SQL_QUERY, ASSERTIONS_QUERY_RESULT, ASSERTIONS_RESULT_SHAPE, LONG_DESC)
