@@ -34,7 +34,7 @@ SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;
 UPDATE T_WC_T2S_EVALUATION SET
   ASSERTIONS_SQL_QUERY = REPLACE('(?is)~bT_WC_T2S_MOVIE_LIKE~b', '~', CHAR(92)),
   ASSERTIONS_QUERY_RESULT = 'ID_MOVIE IN (603, 77) AND ID_MOVIE NOT IN (605, 8843, 14043, 10163, 3511, 18215, 9620, 353491)',
-  COMMENT = 'Films sharing the rarest topics of Inception (T_WC_T2S_MOVIE_LIKE), with a floor on the rating for good: The Matrix and Memento in, the head films under IMDb 7 out, and TMDb''s Paycheck and The Dark Tower.',
+  LONG_DESC = 'Films sharing the rarest topics of Inception (T_WC_T2S_MOVIE_LIKE), with a floor on the rating for good: The Matrix and Memento in, the head films under IMDb 7 out, and TMDb''s Paycheck and The Dark Tower.',
   TIM_UPDATED = NOW(), ID_USER_UPDATED = 1
 WHERE ID_T2S_EVALUATION = 3119 AND QUESTION = 'good movies like Inception'
   AND ASSERTIONS_QUERY_RESULT = 'COUNT(*) &gt; 0 AND ID_MOVIE NOT IN (9620, 353491)';
