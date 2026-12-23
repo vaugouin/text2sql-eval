@@ -1,0 +1,66 @@
+-- Ground truth for the "movies like X" evaluations (FASTAPI-TEXT2SQL-457), written 2026-12-23.
+-- Read-only: SELECT and temporary tables. Route 1:
+--   ssh vps-agent pull text2sql-eval
+--   ssh vps-agent run text2sql-eval/check-457-movie-like-ground-truth.sql
+--
+-- T_WC_T2S_MOVIE_LIKE is rebuilt each night by tmdb-movie-preprocess (process 87): for each film with 10,000 IMDb
+-- votes or more, 50 films sharing its rarest topics. The evaluations must assert films that stay at the head of a
+-- list, so this file shows the heads, the same-saga rows, a quality floor at 7, and candidates for the fallback.
+
+SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- 1. The source films and their size in the table
+SELECT m.ID_MOVIE, m.MOVIE_TITLE, m.RELEASE_YEAR, m.IMDB_RATING, m.IMDB_VOTES,
+  (SELECT COUNT(*) FROM T_WC_T2S_MOVIE_LIKE l WHERE l.ID_MOVIE = m.ID_MOVIE AND COALESCE(l.DELETED,0) = 0) AS LIKE_ROWS,
+  (SELECT COUNT(*) FROM T_WC_T2S_MOVIE_RECOMMENDATION r WHERE r.ID_MOVIE = m.ID_MOVIE AND COALESCE(r.DELETED,0) = 0) AS RECO_ROWS
+FROM T_WC_T2S_MOVIE m
+WHERE m.ID_MOVIE IN (27205, 603, 77, 829, 496243, 194, 155, 157336, 1124)
+ORDER BY m.ID_MOVIE;
+
+-- 2. The head of each list (top 15), with the saga flag and the rating
+SELECT s.MOVIE_TITLE AS SOURCE_FILM, l.DISPLAY_ORDER AS RNK, l.ID_MOVIE_LIKE, m.MOVIE_TITLE, m.RELEASE_YEAR,
+  m.IMDB_RATING, m.IMDB_VOTES, l.SHARED_TOPIC_COUNT AS SHARED, l.IS_SAME_COLLECTION AS SAGA
+FROM T_WC_T2S_MOVIE_LIKE l
+JOIN T_WC_T2S_MOVIE s ON s.ID_MOVIE = l.ID_MOVIE
+JOIN T_WC_T2S_MOVIE m ON m.ID_MOVIE = l.ID_MOVIE_LIKE
+WHERE l.ID_MOVIE IN (27205, 603, 829, 496243) AND COALESCE(l.DELETED,0) = 0 AND l.DISPLAY_ORDER <= 15
+ORDER BY l.ID_MOVIE, l.DISPLAY_ORDER;
+
+-- 3. Inception with a floor at IMDb 7: the head a "good movies like" answer would give
+SELECT l.DISPLAY_ORDER AS RNK, l.ID_MOVIE_LIKE, m.MOVIE_TITLE, m.RELEASE_YEAR, m.IMDB_RATING, l.IS_SAME_COLLECTION AS SAGA
+FROM T_WC_T2S_MOVIE_LIKE l JOIN T_WC_T2S_MOVIE m ON m.ID_MOVIE = l.ID_MOVIE_LIKE
+WHERE l.ID_MOVIE = 27205 AND COALESCE(l.DELETED,0) = 0 AND m.IMDB_RATING >= 7
+ORDER BY l.DISPLAY_ORDER LIMIT 20;
+
+-- 4. Same-saga rows on every source film of the table, and The Matrix's
+SELECT COUNT(*) AS SAME_SAGA_ROWS, COUNT(DISTINCT ID_MOVIE) AS SOURCES_WITH_SAGA
+FROM T_WC_T2S_MOVIE_LIKE WHERE IS_SAME_COLLECTION = 1 AND COALESCE(DELETED,0) = 0;
+SELECT l.DISPLAY_ORDER AS RNK, l.ID_MOVIE_LIKE, m.MOVIE_TITLE, m.RELEASE_YEAR
+FROM T_WC_T2S_MOVIE_LIKE l JOIN T_WC_T2S_MOVIE m ON m.ID_MOVIE = l.ID_MOVIE_LIKE
+WHERE l.ID_MOVIE = 603 AND l.IS_SAME_COLLECTION = 1 AND COALESCE(l.DELETED,0) = 0 ORDER BY l.DISPLAY_ORDER;
+
+-- 5. What TMDb recommends today for Inception (the current answer to question 3119)
+SELECT r.DISPLAY_ORDER AS RNK, r.ID_MOVIE_RECOMMENDED, m.MOVIE_TITLE, m.RELEASE_YEAR, m.IMDB_RATING
+FROM T_WC_T2S_MOVIE_RECOMMENDATION r JOIN T_WC_T2S_MOVIE m ON m.ID_MOVIE = r.ID_MOVIE_RECOMMENDED
+WHERE r.ID_MOVIE = 27205 AND COALESCE(r.DELETED,0) = 0 ORDER BY r.DISPLAY_ORDER LIMIT 20;
+
+-- 6. Fallback candidates: known films under 10,000 IMDb votes, absent from the table, with TMDb recommendations.
+--    One title, unique in the base, so the question resolves without ambiguity.
+CREATE TEMPORARY TABLE tmp_fallback AS
+SELECT m.ID_MOVIE, m.MOVIE_TITLE, m.RELEASE_YEAR, m.IMDB_RATING, m.IMDB_VOTES, m.POPULARITY,
+  (SELECT COUNT(*) FROM T_WC_T2S_MOVIE_RECOMMENDATION r WHERE r.ID_MOVIE = m.ID_MOVIE AND COALESCE(r.DELETED,0) = 0) AS RECO_ROWS
+FROM T_WC_T2S_MOVIE m
+WHERE m.IMDB_VOTES BETWEEN 3000 AND 9999 AND m.IMDB_RATING >= 7 AND COALESCE(m.DELETED,0) = 0
+  AND NOT EXISTS (SELECT 1 FROM T_WC_T2S_MOVIE_LIKE l WHERE l.ID_MOVIE = m.ID_MOVIE);
+SELECT f.*, (SELECT COUNT(*) FROM T_WC_T2S_MOVIE x WHERE x.MOVIE_TITLE = f.MOVIE_TITLE AND COALESCE(x.DELETED,0) = 0) AS SAME_TITLE
+FROM tmp_fallback f WHERE f.RECO_ROWS >= 10 ORDER BY f.POPULARITY DESC LIMIT 15;
+
+-- 7. Chinatown (question 2325, "I just watched Chinatown, what do you recommend?"): its expected film 32669
+--    in the recommendations and in the like table
+SELECT 'RECOMMENDATION' AS SRC, r.DISPLAY_ORDER AS RNK, r.ID_MOVIE_RECOMMENDED AS ID, m.MOVIE_TITLE
+FROM T_WC_T2S_MOVIE_RECOMMENDATION r JOIN T_WC_T2S_MOVIE m ON m.ID_MOVIE = r.ID_MOVIE_RECOMMENDED
+WHERE r.ID_MOVIE = 829 AND r.ID_MOVIE_RECOMMENDED = 32669
+UNION ALL
+SELECT 'LIKE', l.DISPLAY_ORDER, l.ID_MOVIE_LIKE, m.MOVIE_TITLE
+FROM T_WC_T2S_MOVIE_LIKE l JOIN T_WC_T2S_MOVIE m ON m.ID_MOVIE = l.ID_MOVIE_LIKE
+WHERE l.ID_MOVIE = 829 AND l.ID_MOVIE_LIKE = 32669;
