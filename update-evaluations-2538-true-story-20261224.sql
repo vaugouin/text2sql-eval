@@ -11,7 +11,7 @@
 --   LONG_DESC says why. The SQL assertion does not change.
 -- 2538 belongs to Cinéphile Bench v1: its fingerprint no longer matches the 2026-10-14 manifest, as expected.
 --
--- UNDO: ASSERTIONS_ENTITY_EXTRACTION = NULL, ASSERTIONS_QUERY_RESULT = 'COUNT(*) &gt; 0'.
+-- UNDO: ASSERTIONS_ENTITY_EXTRACTION = '' (the admin form stores an empty string, not NULL), ASSERTIONS_QUERY_RESULT = 'COUNT(*) &gt; 0'.
 -- ROUTING: one UPDATE on the evaluation table, route 1. Expected: 1 row on the first run, 0 on a rerun.
 SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -21,7 +21,7 @@ UPDATE T_WC_T2S_EVALUATION SET
   LONG_DESC = 'No work is named in "based on a true story": it stays on the topic and must not be pulled into the source-work tables by the words "based on". The topic is "based on true story", not the small "real story", where the search lands when the extraction writes "true story": Schindler''s List and GoodFellas are only in the first.',
   TIM_UPDATED = NOW(), ID_USER_UPDATED = 1
 WHERE ID_T2S_EVALUATION = 2538 AND QUESTION = 'Movies based on a true story'
-  AND ASSERTIONS_ENTITY_EXTRACTION IS NULL
+  AND COALESCE(ASSERTIONS_ENTITY_EXTRACTION, '') = ''
   AND ASSERTIONS_QUERY_RESULT IN ('COUNT(*) &gt; 0', 'COUNT(*) > 0');
 SELECT ROW_COUNT() AS ROWS_UPDATED;
 
