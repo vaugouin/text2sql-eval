@@ -1,0 +1,21 @@
+-- WIKIPEDIA-CRAWLER-037: what the base holds for the award names on which the award questions of
+-- 2026-12-31 fail (BAFTA, Golden Globe, Emmy, Jean Vigo, Walk of Fame, Razzie, Oscar nominations):
+-- the generic name, its children by ID_AWARD_PARENT, and the winners. Read-only.
+SELECT a.ID_AWARD, a.ID_WIKIDATA, a.AWARD_NAME, a.AWARD_NAME_FR, a.ID_AWARD_PARENT AS PARENT, a.MOVIE_COUNT AS M, a.SERIE_COUNT AS S, a.PERSON_COUNT AS P,
+       (SELECT COUNT(*) FROM T_WC_T2S_AWARD c WHERE c.ID_AWARD_PARENT = a.ID_AWARD AND COALESCE(c.DELETED, 0) = 0) AS CHILDREN
+FROM T_WC_T2S_AWARD a
+WHERE COALESCE(a.DELETED, 0) = 0 AND (a.AWARD_NAME IN ('Academy Awards', 'Emmy Award', 'Emmy Awards', 'Primetime Emmy Award', 'Golden Globe Award', 'Golden Globe Awards', 'Golden Globe', 'BAFTA Award', 'BAFTA Awards', 'British Academy Film Awards')
+   OR a.AWARD_NAME LIKE '%Vigo%' OR a.AWARD_NAME LIKE '%Walk of Fame%' OR a.AWARD_NAME LIKE '%Worst Picture%' OR a.AWARD_NAME_FR LIKE '%pire film%' OR a.AWARD_NAME_FR LIKE 'BAFTA%')
+ORDER BY a.AWARD_NAME;
+SELECT CASE WHEN AWARD_NAME LIKE 'BAFTA%' THEN 'BAFTA...' WHEN AWARD_NAME LIKE 'Golden Globe%' THEN 'Golden Globe...' WHEN AWARD_NAME LIKE 'Primetime Emmy%' THEN 'Primetime Emmy...' ELSE 'Academy Award...' END AS FAMILY,
+       ID_AWARD_PARENT AS PARENT, COUNT(*) AS AWARDS, SUM(MOVIE_COUNT) AS M, SUM(SERIE_COUNT) AS S, SUM(PERSON_COUNT) AS P
+FROM T_WC_T2S_AWARD WHERE COALESCE(DELETED, 0) = 0 AND (AWARD_NAME LIKE 'BAFTA%' OR AWARD_NAME LIKE 'Golden Globe%' OR AWARD_NAME LIKE 'Primetime Emmy%' OR AWARD_NAME LIKE 'Academy Award%')
+GROUP BY FAMILY, PARENT ORDER BY FAMILY, AWARDS DESC;
+SELECT ID_NOMINATION, NOMINATION_NAME, SERIE_COUNT AS S, PERSON_COUNT AS P FROM T_WC_T2S_NOMINATION
+WHERE COALESCE(DELETED, 0) = 0 AND NOMINATION_NAME IN ('Academy Awards', 'Academy Award', 'Primetime Emmy Award', 'Emmy Award', 'Academy Award for Best Actress');
+-- The columns of the nomination table: is there a parent, as for the awards?
+SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'T_WC_T2S_NOMINATION' AND COLUMN_NAME LIKE 'ID%';
+-- The questions of the 58 with no assertion on the result (left out of the global score).
+SELECT ID_T2S_EVALUATION, QUESTION, ASSERTIONS_ENTITY_EXTRACTION FROM T_WC_T2S_EVALUATION
+WHERE ID_T2S_EVALUATION IN (39,65,75,197,2194,2278,2283,2301,2302,2303,2313,2349,2399,2400,2447,2456,2470,2486,2487,2585,2632,2699,2712,2713,2714,2731,2864,2898,2943,2944,3020,3089,3093,3095,3097,3098,3110,3117)
+  AND (COALESCE(ASSERTIONS_QUERY_RESULT, '') = '' OR ID_T2S_EVALUATION = 2944);
