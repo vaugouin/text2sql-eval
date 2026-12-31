@@ -1,0 +1,38 @@
+-- Retire the 104 answers (52 award questions, English and French) given on 2026-12-31 between 16:39
+-- and 16:53, so the evaluator asks them again: it skips any evaluation that already has a live
+-- execution for the same API version, models and language, and only re-scores the old answer.
+--
+-- WHY. The award link tables changed after those answers: the merge of the Wikipedia results
+-- (process 89 of tmdb-movie-preprocess) was corrected and run again that evening. Repeated wins of
+-- one Oscar and festival side prizes are gone, so question 3075 (youngest Best Actress) now has the
+-- right answer in the base. Re-scored on the corrected expectations before this file: 37 of 52 pass
+-- in English, 38 of 52 in French (doc/sql/check-037-award-failures-20261231.txt).
+--
+-- HOW (route 2: T_WC_T2S_EVALUATION_EXECUTION is not one of the agent-writable tables):
+--   ~/docker/tools/runsqlvaugouindb.sh ~/docker/text2sql-eval/retire-executions-037-awards-rerun-20261231.sql
+-- Expected: section 1 shows 104 rows, section 2 retires 104, section 3 shows 0. Safe to run again:
+-- it never touches an answer given after 19:30 that day. The next evaluator run purges the rows.
+
+-- 1. What is there. Read-only: 104 rows expected.
+SELECT ID_ROW, ID_T2S_EVALUATION, LANG, TIM_EXECUTION, ASSERTIONS_TOTAL_SCORE AS TOTAL
+FROM T_WC_T2S_EVALUATION_EXECUTION
+WHERE DELETED = 0 AND API_VERSION = '001.001.021' AND TIM_EXECUTION < '2026-12-31 19:30:00'
+  AND ENTITY_EXTRACTION_MODEL = 'gpt-6-sol' AND TEXT2SQL_MODEL = 'gpt-6-sol' AND COMPLEX_MODEL = 'gpt-6.2-sol'
+  AND RESULT_ENTITY_MODEL = 'gpt-6-luna' AND VISION_MODEL IS NULL AND (EMBEDDING_MODEL IS NULL OR EMBEDDING_MODEL = 'text-embedding-3-large')
+  AND ID_T2S_EVALUATION IN (39,65,75,197,331,332,337,338,694,883,959,2194,2278,2283,2289,2291,2301,2302,2303,2304,2305,2309,2310,2311,2313,2337,2343,2349,2399,2400,2447,2456,2469,2470,2486,2487,2585,2632,2699,2712,2713,2714,2731,2864,2898,2919,2943,2944,3020,3075,3089,3091,3093,3095,3097,3098,3110,3117)
+ORDER BY LANG, ID_T2S_EVALUATION;
+
+-- 2. Retire them. Soft delete only (DELETED = 1), what every evaluator query filters on.
+UPDATE T_WC_T2S_EVALUATION_EXECUTION SET DELETED = 1, TIM_UPDATED = NOW()
+WHERE DELETED = 0 AND API_VERSION = '001.001.021' AND TIM_EXECUTION < '2026-12-31 19:30:00'
+  AND ENTITY_EXTRACTION_MODEL = 'gpt-6-sol' AND TEXT2SQL_MODEL = 'gpt-6-sol' AND COMPLEX_MODEL = 'gpt-6.2-sol'
+  AND RESULT_ENTITY_MODEL = 'gpt-6-luna' AND VISION_MODEL IS NULL AND (EMBEDDING_MODEL IS NULL OR EMBEDDING_MODEL = 'text-embedding-3-large')
+  AND ID_T2S_EVALUATION IN (39,65,75,197,331,332,337,338,694,883,959,2194,2278,2283,2289,2291,2301,2302,2303,2304,2305,2309,2310,2311,2313,2337,2343,2349,2399,2400,2447,2456,2469,2470,2486,2487,2585,2632,2699,2712,2713,2714,2731,2864,2898,2919,2943,2944,3020,3075,3089,3091,3093,3095,3097,3098,3110,3117);
+SELECT ROW_COUNT() AS retired;
+
+-- 3. Check: 0 left.
+SELECT COUNT(*) AS still_live FROM T_WC_T2S_EVALUATION_EXECUTION
+WHERE DELETED = 0 AND API_VERSION = '001.001.021' AND TIM_EXECUTION < '2026-12-31 19:30:00'
+  AND ENTITY_EXTRACTION_MODEL = 'gpt-6-sol' AND TEXT2SQL_MODEL = 'gpt-6-sol' AND COMPLEX_MODEL = 'gpt-6.2-sol'
+  AND RESULT_ENTITY_MODEL = 'gpt-6-luna' AND VISION_MODEL IS NULL AND (EMBEDDING_MODEL IS NULL OR EMBEDDING_MODEL = 'text-embedding-3-large')
+  AND ID_T2S_EVALUATION IN (39,65,75,197,331,332,337,338,694,883,959,2194,2278,2283,2289,2291,2301,2302,2303,2304,2305,2309,2310,2311,2313,2337,2343,2349,2399,2400,2447,2456,2469,2470,2486,2487,2585,2632,2699,2712,2713,2714,2731,2864,2898,2919,2943,2944,3020,3075,3089,3091,3093,3095,3097,3098,3110,3117);
