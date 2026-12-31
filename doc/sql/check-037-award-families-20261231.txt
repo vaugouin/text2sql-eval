@@ -1,0 +1,82 @@
+-- check-037-award-families.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-31 19:59:52 +0100
+--
++----------+-------------+------------------------------------------------------------------+------------------------------------------------------------------+--------+------+------+------+----------+
+| ID_AWARD | ID_WIKIDATA | AWARD_NAME                                                       | AWARD_NAME_FR                                                    | PARENT | M    | S    | P    | CHILDREN |
++----------+-------------+------------------------------------------------------------------+------------------------------------------------------------------+--------+------+------+------+----------+
+|    10464 | Q19020      | Academy Awards                                                   | Oscars du cinéma                                                 |   NULL |    7 |    0 |   18 |       64 |
+|    28502 | Q787065     | BAFTA Award for Best British Screenplay                          | BAFTA Award for Best British Screenplay                          |  27357 |    4 |    0 |   12 |        0 |
+|    31970 | Q133252175  | BAFTA Award for Best Children's & Family Film                    | BAFTA Award for Best Children's & Family Film                    |  27357 |    2 |    0 |    5 |        0 |
+|     2246 | Q114267430  | BAFTA Award for Best Foreign Actor                               | BAFTA Award for Best Foreign Actor                               |  27357 |    1 |    0 |    2 |        0 |
+|    11968 | Q21162336   | BAFTA Award for Best Foreign Actress                             | BAFTA Award for Best Foreign Actress                             |  27357 |    0 |    0 |    1 |        0 |
+|    21541 | Q4834542    | BAFTA Award for Best Short Animation                             | BAFTA Award for Best Short Animation                             |  27357 |    8 |    0 |    6 |        0 |
+|    54453 | Q141142497  | BAFTA Award for Best Single Documentary                          | BAFTA Award for Best Single Documentary                          |  27357 |    1 |    0 |    0 |        0 |
+|    30478 | Q962381     | BAFTA Cymru                                                      | BAFTA Cymru                                                      |   NULL |    0 |    0 |    3 |        0 |
+|    28510 | Q787148     | BAFTA Fellowship                                                 | BAFTA Fellowship                                                 |  27357 |    0 |    0 |   58 |        0 |
+|     2415 | Q115325390  | BAFTA's Children & Young People Award - Animation                | BAFTA's Children & Young People Award - Animation                |   NULL |    1 |    0 |    0 |        0 |
+|     2416 | Q115325401  | BAFTA's Children & Young People Award - Content for Change       | BAFTA's Children & Young People Award - Content for Change       |   NULL |    0 |    1 |    0 |        0 |
+|     2417 | Q115325409  | BAFTA's Children & Young People Award - Director                 | BAFTA's Children & Young People Award - Director                 |   NULL |    1 |    0 |    1 |        0 |
+|     2418 | Q115325414  | BAFTA's Children & Young People Award - Feature Film             | BAFTA's Children & Young People Award - Feature Film             |  27357 |   20 |    0 |    0 |        0 |
+|     2419 | Q115325445  | BAFTA's Children & Young People Award - International            | BAFTA's Children & Young People Award - International            |   NULL |    0 |    1 |    0 |        0 |
+|     2420 | Q115325447  | BAFTA's Children & Young People Award - Performer                | BAFTA's Children & Young People Award - Performer                |   NULL |    1 |    0 |    1 |        0 |
+|     2421 | Q115325448  | BAFTA's Children & Young People Award - Pre-school - Animation   | BAFTA's Children & Young People Award - Pre-school - Animation   |   NULL |    0 |    1 |    0 |        0 |
+|     2422 | Q115325449  | BAFTA's Children & Young People Award - Pre-school - Live Action | BAFTA's Children & Young People Award - Pre-school - Live Action |   NULL |    0 |    1 |    0 |        0 |
+|     2423 | Q115325450  | BAFTA's Children & Young People Award - Scripted                 | BAFTA's Children & Young People Award - Scripted                 |   NULL |    0 |    1 |    0 |        0 |
+|     2424 | Q115325453  | BAFTA's Children & Young People Award - Writer                   | BAFTA's Children & Young People Award - Writer                   |   NULL |    0 |    1 |    0 |        0 |
+|     2425 | Q115325454  | BAFTA's Children & Young People Award - Young Performer          | BAFTA's Children & Young People Award - Young Performer          |   NULL |    0 |    1 |    0 |        0 |
+|      800 | Q106515063  | Black Music & Entertainment Walk of Fame                         | Black Music & Entertainment Walk of Fame                         |   NULL |    0 |    0 |    2 |        0 |
+|    29202 | Q849771     | Britannia Awards                                                 | BAFTA/LA                                                         |   NULL |    0 |    0 |    9 |        0 |
+|    27357 | Q732997     | British Academy Film Awards                                      | British Academy Film Awards                                      |   NULL |   22 |    1 |   13 |       37 |
+|      458 | Q104860729  | Bronx Walk of Fame                                               | Bronx Walk of Fame                                               |   NULL |    0 |    0 |    1 |        0 |
+|    46683 | Q69394811   | Caledon Walk of Fame                                             | Caledon Walk of Fame                                             |   NULL |    0 |    0 |    1 |        0 |
+|    29296 | Q857933     | Canada's Walk of Fame                                            | Allée des célébrités canadiennes                                 |   NULL |    0 |    3 |  144 |        0 |
+|     3873 | Q123737     | Emmy Award                                                       | Emmy Award                                                       |   NULL |   14 |   36 |  538 |       16 |
+|     9451 | Q1780634    | Golden Raspberry Award for Worst Picture                         | Golden Raspberry Award for Worst Picture                         |  19585 |   49 |    0 |   60 |        0 |
+|     6129 | Q1421666    | Golden Raspberry Award for Worst Screenplay                      | Razzie Award du pire film                                        |  19585 |   29 |    0 |   74 |        0 |
+|    30794 | Q98399879   | Haugesund Walk of Fame                                           | Haugesund Walk of Fame                                           |   NULL |    0 |    0 |   12 |        0 |
+|    27042 | Q71719      | Hollywood Walk of Fame                                           | Walk of Fame                                                     |   NULL |    0 |    1 |    3 |        0 |
+|    22212 | Q50620708   | honorary doctorate of the University of Vigo                     | docteur honoris causa de l'université de Vigo                    |   NULL |    0 |    0 |    1 |        0 |
+|    24644 | Q6049273    | International Civil Rights Walk of Fame                          | International Civil Rights Walk of Fame                          |   NULL |    0 |    0 |    3 |        0 |
+|    28249 | Q776096     | Italian Walk of Fame                                             | Italian Walk of Fame                                             |   NULL |    0 |    0 |    1 |        0 |
+|      367 | Q1044427    | Primetime Emmy Award                                             | Primetime Emmy Award                                             |   3873 |    5 |    9 |  114 |       87 |
+|     8525 | Q1685299    | Prix Jean Vigo                                                   | prix Jean-Vigo                                                   |   NULL |   68 |    0 |   20 |        0 |
+|    41794 | Q7589721    | St. Louis Walk of Fame                                           | St. Louis Walk of Fame                                           |   NULL |    0 |    0 |    1 |        0 |
+|     9550 | Q17985761   | star on Hollywood Walk of Fame                                   | étoile du Hollywood Walk of Fame                                 |   NULL |    1 |    0 | 2179 |        0 |
++----------+-------------+------------------------------------------------------------------+------------------------------------------------------------------+--------+------+------+------+----------+
++-------------------+--------+--------+------+------+------+
+| FAMILY            | PARENT | AWARDS | M    | S    | P    |
++-------------------+--------+--------+------+------+------+
+| Academy Award...  |  10464 |     56 | 2197 |    4 | 2828 |
+| Academy Award...  |   NULL |      1 |    7 |    0 |   18 |
+| BAFTA...          |  27357 |     36 |  573 |    4 | 1269 |
+| BAFTA...          |   NULL |     11 |    3 |    7 |    5 |
+| Golden Globe...   |     71 |     37 |  501 |   95 | 1231 |
+| Golden Globe...   |   NULL |      4 |    7 |    3 |  170 |
+| Golden Globe...   |   6455 |      1 |    7 |    1 |    0 |
+| Primetime Emmy... |    367 |     84 |   99 |  402 | 2078 |
+| Primetime Emmy... |   NULL |     29 |   25 |   39 |  287 |
+| Primetime Emmy... |   3873 |      2 |    5 |   13 |  131 |
++-------------------+--------+--------+------+------+------+
++---------------+--------------------------------+------+------+
+| ID_NOMINATION | NOMINATION_NAME                | S    | P    |
++---------------+--------------------------------+------+------+
+|           235 | Academy Award for Best Actress |    0 |  246 |
+|         23945 | Academy Awards                 |    0 |   11 |
+|          2522 | Emmy Award                     |   28 |   22 |
+|           307 | Primetime Emmy Award           |   11 |   14 |
++---------------+--------------------------------+------+------+
++-----------------+
+| COLUMN_NAME     |
++-----------------+
+| ID_NOMINATION   |
+| ID_WIKIDATA     |
+| ID_CREATOR      |
+| ID_OWNER        |
+| ID_USER_UPDATED |
++-----------------+
++-------------------+-----------------------------------------------------------------+------------------------------+
+| ID_T2S_EVALUATION | QUESTION                                                        | ASSERTIONS_ENTITY_EXTRACTION |
++-------------------+-----------------------------------------------------------------+------------------------------+
+|               197 | Which cinematographers worked on the most Best Picture winners? | NULL                         |
+|              2944 | What share of the Palme d'Or winners are French films?          | NULL                         |
++-------------------+-----------------------------------------------------------------+------------------------------+
