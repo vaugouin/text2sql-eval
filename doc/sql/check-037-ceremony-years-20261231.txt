@@ -1,0 +1,55 @@
+-- check-037-ceremony-years.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2026-12-31 20:07:38 +0100
+--
++--------+-----------+-----------+-------+
+| KIND   | SOURCE    | YEAR_IS   | N     |
++--------+-----------+-----------+-------+
+| movie  | wikidata  | further   |    36 |
+| movie  | wikidata  | no year   |    92 |
+| movie  | wikidata  | one apart |    16 |
+| movie  | wikidata  | same      |  3696 |
+| movie  | wikipedia | further   |     5 |
+| movie  | wikipedia | no year   |   150 |
+| movie  | wikipedia | one apart |    37 |
+| movie  | wikipedia | same      |  2180 |
+| person | wikidata  | further   |   100 |
+| person | wikidata  | no year   |    64 |
+| person | wikidata  | one apart |   115 |
+| person | wikidata  | same      | 10978 |
+| person | wikipedia | further   |    10 |
+| person | wikipedia | no year   |   291 |
+| person | wikipedia | one apart |    76 |
+| person | wikipedia | same      |  4265 |
++--------+-----------+-----------+-------+
++--------+-----------+---------+-------------------------+----------------------------------------------------+------+--------+---------+
+| KIND   | SOURCE    | ID      | PERSON_NAME             | AWARD_NAME                                         | Y    | MF     | CER     |
++--------+-----------+---------+-------------------------+----------------------------------------------------+------+--------+---------+
+| person | wikipedia |   14855 | Frank Borzage           | Academy Award for Best Director                    | 1927 |  82474 | Q109886 |
+| movie  | wikidata  |     631 | NULL                    | Academy Award for Best Cinematography              | 1929 |   NULL | Q109886 |
+| movie  | wikidata  |     631 | NULL                    | Academy Award for Best Actress                     | 1929 |   NULL | Q109886 |
+| movie  | wikidata  |   28391 | NULL                    | Academy Award for Best Actress                     | 1929 |   NULL | Q109886 |
+| movie  | wikidata  |   28966 | NULL                    | Academy Award for Best Picture                     | 1929 |   NULL | Q109886 |
+| movie  | wikidata  |   28966 | NULL                    | Academy Award for Best Engineering Effects         | 1929 |   NULL | Q109886 |
+| movie  | wikidata  |   42565 | NULL                    | Academy Award for Best Story                       | 1929 |   NULL | Q109886 |
+| movie  | wikidata  |   52679 | NULL                    | Academy Award for Best Actor                       | 1929 |   NULL | Q109886 |
+| movie  | wikidata  |   79757 | NULL                    | Academy Award for Best Production Design           | 1929 |   NULL | Q109886 |
+| movie  | wikidata  |   79760 | NULL                    | Academy Award for Best Production Design           | 1929 |   NULL | Q109886 |
+| movie  | wikidata  |   82474 | NULL                    | Academy Award for Best Director (Dramatic Picture) | 1929 |   NULL | Q109886 |
+| movie  | wikidata  |   82474 | NULL                    | Academy Award for Best Writing, Adapted Screenplay | 1929 |   NULL | Q109886 |
+| movie  | wikidata  |   82474 | NULL                    | Academy Award for Best Actress                     | 1929 |   NULL | Q109886 |
+| movie  | wikidata  |   85499 | NULL                    | Academy Award for Best Actor                       | 1929 |   NULL | Q109886 |
+| movie  | wikidata  |  102384 | NULL                    | Academy Award for Best Director (Comedy Picture)   | 1929 |   NULL | Q109886 |
+| person | wikidata  |    2000 | Lewis Milestone         | Academy Award for Best Director (Comedy Picture)   | 1929 | 102384 | Q109886 |
+| person | wikidata  |    2895 | Emil Jannings           | Academy Award for Best Actor                       | 1929 |  52679 | Q109886 |
+| person | wikidata  |    4341 | Ben Hecht               | Academy Award for Best Story                       | 1929 |  42565 | Q109886 |
+| person | wikidata  |    9080 | Charles Rosher          | Academy Award for Best Cinematography              | 1929 |    631 | Q109886 |
+| person | wikidata  |    9081 | Karl Struss             | Academy Award for Best Cinematography              | 1929 |    631 | Q109886 |
+| person | wikidata  |    9088 | Janet Gaynor            | Academy Award for Best Actress                     | 1929 |    631 | Q109886 |
+| person | wikidata  |   11489 | William Cameron Menzies | Academy Award for Best Production Design           | 1929 |  79757 | Q109886 |
+| person | wikidata  |   13848 | Charlie Chaplin         | Academy Honorary Award                             | 1929 |  28978 | Q109886 |
+| person | wikidata  |   14855 | Frank Borzage           | Academy Award for Best Director (Dramatic Picture) | 1929 |  82474 | Q109886 |
+| person | wikidata  |   29965 | Joseph Farnham          | Academy Award for Best Title Writing               | 1929 |   NULL | Q109886 |
+| person | wikidata  |   89045 | Benjamin Glazer         | Academy Award for Best Writing, Adapted Screenplay | 1929 |  82474 | Q109886 |
+| person | wikidata  | 1173151 | Roy Pomeroy             | Academy Award for Best Engineering Effects         | 1929 |  28966 | Q109886 |
+| person | wikipedia | 1173151 | Roy Pomeroy             | Academy Award for Best Visual Effects              | 1929 |  28966 | Q109886 |
++--------+-----------+---------+-------------------------+----------------------------------------------------+------+--------+---------+
