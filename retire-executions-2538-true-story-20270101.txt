@@ -1,0 +1,19 @@
+-- retire-executions-2538-true-story.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2027-01-01 16:02:48 +0100
+--
++------+------+
+| LANG | LIVE |
++------+------+
+| en   |    5 |
+| fr   |    4 |
++------+------+
++---------+
+| RETIRED |
++---------+
+|       9 |
++---------+
++------------+
+| STILL_LIVE |
++------------+
+|          0 |
++------------+
