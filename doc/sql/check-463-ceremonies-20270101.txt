@@ -1,0 +1,443 @@
+-- check-463-ceremonies.sql
+-- run on vaugouindb (container damp-vaugouin-com-mariadb-1) at 2027-01-01 15:49:29 +0100
+--
++------------+-------+--------+--------+-------+-------+------------+------------+---------+---------------+
+| CEREMONIES | WINS  | T2S_EN | T2S_FR | V1_EN | V1_FR | ORDINAL_EN | ORDINAL_FR | YEAR_EN | MANY_FAMILIES |
++------------+-------+--------+--------+-------+-------+------------+------------+---------+---------------+
+|       3820 | 25898 |   2951 |   2951 |  2951 |  2951 |       1777 |       1223 |    1038 |           224 |
++------------+-------+--------+--------+-------+-------+------------+------------+---------+---------------+
++----------+------------------------------------------------------------------+------------+------+------------------------------------------------------------+-----------------------------------------------------------------------------+------------------------------------------------------------------+
+| ID_AWARD | AWARD_NAME                                                       | CEREMONIES | WINS | SAMPLE_EN                                                  | SAMPLE_FR                                                                   | SAMPLE_EN_2                                                      |
++----------+------------------------------------------------------------------+------------+------+------------------------------------------------------------+-----------------------------------------------------------------------------+------------------------------------------------------------------+
+|    10464 | Academy Awards                                                   |        102 | 5652 | 10th Academy Awards                                        | 10e cérémonie des Oscars                                                    | Academy Awards                                                   |
+|      367 | Primetime Emmy Award                                             |         94 | 1820 | 10th Primetime Emmy Awards                                 |                                                                             | Primetime Emmy Award for Outstanding Drama Series                |
+|    12671 | European Film Awards                                             |         39 | 1429 | 10th European Film Awards                                  | 10e cérémonie des prix du cinéma européen                                   | 9th European Film Awards                                         |
+|    10540 | Tony Awards                                                      |         79 | 1021 | 10th Tony Awards                                           | 10e cérémonie des Tony Awards                                               | 9th Tony Awards                                                  |
+|    27357 | British Academy Film Awards                                      |         93 |  954 | 10th British Academy Film Awards                           |                                                                             | British Academy Film and Television Arts Awards                  |
+|     9151 | César Award                                                      |         55 |  804 | 10th César Awards                                          | 10e cérémonie des César                                                     | César Award for Best Film                                        |
+|       71 | Golden Globes                                                    |         97 |  628 | 10th Golden Globe Awards                                   | 10e cérémonie des Golden Globes                                             | Golden Globes                                                    |
+|      576 | Saturn Awards                                                    |         53 |  563 | 10th Saturn Awards                                         | 10e cérémonie des Saturn Awards                                             | Saturn Awards                                                    |
+|    19697 | Grammy Awards                                                    |         69 |  446 | 10th Annual Grammy Awards                                  | 10e cérémonie des Grammy Awards                                             | 9th Annual Grammy Awards                                         |
+|    19585 | Golden Raspberry Awards                                          |         44 |  429 | 10th Golden Raspberry Awards                               | 10e cérémonie des Razzie Awards                                             | 9th Golden Raspberry Awards                                      |
+|    44926 | Cannes Film Festival Awards                                      |         82 |  397 | 14th Berlin International Film Festival                    | 1957                                                                        | Cannes Film Festival                                             |
+|     4335 | Jussi Awards                                                     |         77 |  390 | 3rd Jussi Awards                                           |                                                                             | Stormskerry Maja                                                 |
+|    19543 | Satellite Awards                                                 |         36 |  357 | 18th Satellite Awards                                      | 10e cérémonie des Satellite Awards                                          | Satellite Awards 2012                                            |
+|    16228 | Seiyu Awards                                                     |         19 |  351 | 10th Seiyu Awards                                          |                                                                             | 9th Seiyu Awards                                                 |
+|     9443 | Gullruten                                                        |         29 |  289 | Gullruten 1998                                             |                                                                             | Gullruten 2022                                                   |
+|    12039 | Goya Awards                                                      |         39 |  274 | 10th Goya Awards                                           | 10e cérémonie des Goyas                                                     | Goya Awards                                                      |
+|    17986 | Czech Lion Awards                                                |         33 |  266 | 1994 Czech Lion Awards                                     |                                                                             | Czech Lion Awards                                                |
+|    15334 | Golden Horse Awards                                              |         61 |  255 | 10th Golden Horse Film Awards                              |                                                                             | 9th Golden Horse Film Awards                                     |
+|    18760 | Filmfare Awards                                                  |         62 |  245 | 10th Filmfare Awards                                       | 10e cérémonie des Filmfare Awards                                           | 70th Filmfare Awards                                             |
+|    17780 | Mestre Mateo Awards                                              |         23 |  240 | 2002 Mestre Mateo Awards                                   |                                                                             | 2020 Mestre Mateo Awards                                         |
+|    16780 | Film Independent Spirit Awards                                   |         33 |  237 | 12th Independent Spirit Awards                             |                                                                             | LA Film Festival                                                 |
+|     6556 | Genie Awards                                                     |         51 |  229 | 10th Canadian Screen Awards                                | 10e cérémonie des prix Écrans canadiens                                     | Canadian Film Award                                              |
+|    27833 | Critics' Choice Awards                                           |         35 |  212 | 10th Critics' Choice Awards                                | 10e cérémonie des Critics' Choice Movie Awards                              | Critics' Choice Awards                                           |
+|    14830 | Actor Awards                                                     |         32 |  199 | 10th Screen Actors Guild Awards                            | 10e cérémonie des Screen Actors Guild Awards                                | 9th Screen Actors Guild Awards                                   |
+|    16964 | David di Donatello                                               |         55 |  194 | 12th David di Donatello Awards                             |                                                                             | David di Donatello                                               |
+|     5512 | National Film Awards                                             |         49 |  175 | 50th National Film Awards                                  | National Film Awards 2003                                                   | 70th National Film Awards                                        |
+|    15673 | AACTA Awards                                                     |         27 |  173 | 10th AACTA Awards                                          | 1re cérémonie des Australian Academy of Cinema and Television Arts Awards   | Australian Film Critics Association                              |
+|    10679 | Hong Kong Film Awards                                            |         41 |  170 | 10th Hong Kong Film Awards                                 | 10e cérémonie des Hong Kong Film Awards                                     | 9th Hong Kong Film Awards                                        |
+|    26840 | Silver Bear                                                      |         69 |  170 | 10th Berlin International Film Festival                    | 2006                                                                        | Berlin International Film Festival                               |
+|    26564 | Lumière Awards                                                   |         31 |  163 | 14th Lumière Awards                                        | 14e cérémonie des Prix Lumières                                             | screenplay                                                       |
+|     1505 |                                                                  |         27 |  162 | 10th annual NRJ Music Awards                               | 10e édition des NRJ Music Awards                                            | 9th annual NRJ Music Awards                                      |
+|     2943 | Daytime Emmy Award                                               |         40 |  148 | 10th Daytime Emmy Awards                                   |                                                                             | 7th Daytime Emmy Awards                                          |
+|    11622 | MTV Europe Music Awards                                          |         27 |  142 | 1994 MTV Europe Music Awards                               | MTV Europe Music Awards 1994                                                | 2024 MTV Europe Music Awards                                     |
+|    36210 | Magritte Awards                                                  |         15 |  137 | 10th Magritte Awards                                       | 10e cérémonie des Magritte                                                  | 9th Magritte Awards                                              |
+|     1494 |                                                                  |         30 |  117 | 1992 MTV Movie Awards                                      |                                                                             | 2023 MTV Movie & TV Awards                                       |
+|    20588 | Amanda Awards                                                    |         13 |  113 | Amanda Award 2011                                          |                                                                             | Amanda Award 2018                                                |
+|     7976 | Nastro d'Argento                                                 |         55 |  111 | 1949                                                       |                                                                             | Nastro d’Argento 1970                                            |
+|     5636 | Guldbagge Awards                                                 |         41 |  103 | 12th Guldbagge Awards                                      |                                                                             | 59th Guldbagge Awards                                            |
+|    26854 | German Film Award                                                |         18 |   98 | 1982                                                       | 1982                                                                        | German Film Awards 2015                                          |
+|    12670 |                                                                  |         27 |   89 | 1991 MTV Video Music Awards                                | 1991 MTV Video Music Awards                                                 | 2025 MTV Video Music Awards                                      |
+|    13888 | Critics' Choice Television Award                                 |         18 |   87 | 10th Critics' Choice Television Awards                     | 10e cérémonie des Critics' Choice Television Awards                         | 9th Critics' Choice Television Awards                            |
+|    21224 | Grimme-Preis                                                     |         19 |   83 | 1965 Adolf-Grimme-Preis                                    |                                                                             | Grimme-Preis 2018                                                |
+|     2426 | NAACP Image Awards                                               |         22 |   80 | 26th NAACP Image Awards                                    |                                                                             | NAACP Image Awards                                               |
+|    28855 | National Board of Review Awards                                  |         42 |   79 | 2006                                                       | 2006                                                                        | National Board of Review Awards 2024                             |
+|    11930 | Prix Iris                                                        |         22 |   74 | 10th Jutra Awards                                          | 10e cérémonie des Jutra                                                     | 7th Jutra Awards                                                 |
+|    11624 | American Music Awards                                            |         19 |   71 | American Music Awards of 2010                              |                                                                             | American Music Awards of 2021                                    |
+|     2233 | Czech Medal of Merit                                             |         18 |   69 | list of personalities honored on October 28, 2011          |                                                                             | list of recipients of the Czech Medal of Merit                   |
+|    13869 | Empire Awards                                                    |         19 |   63 | 10th Empire Awards                                         | 10e cérémonie des Empire Awards                                             | 8th Empire Awards                                                |
+|     7621 | Toronto International Film Festival Award for Best Canadian Film |         43 |   62 | 1984 Toronto International Film Festival                   | Festival international du film de Toronto 1984                              | Toronto International Film Festival Award for Best Canadian Film |
+|    25994 | International Indian Film Academy Awards                         |         16 |   62 | 1st IIFA Awards                                            | IIFA Awards 2000                                                            | 4th IIFA Awards                                                  |
+|    23945 | Annie Award                                                      |         24 |   61 | 23rd Annie Awards                                          | 27e cérémonie des Annie Awards                                              | 49th Annie Awards                                                |
+|    21822 | Volpi Cup                                                        |         41 |   57 | 17th Venice International Film Festival                    | 1989                                                                        | 9th Venice International Film Festival                           |
+|    29487 | Romy                                                             |         10 |   56 | Romy 2014 (TV award)                                       |                                                                             | Romyverleihung 2013                                              |
+|    19416 | Teen Choice Awards                                               |         16 |   51 | 2000 Teen Choice Awards                                    |                                                                             | 2019 Teen Choice Awards                                          |
+|    31043 | Asian Film Awards                                                |         13 |   50 | 10th Asian Film Awards                                     |                                                                             | 9th Asian Film Awards                                            |
+|     8252 | Platino Awards                                                   |         12 |   46 | 10th Platino Awards                                        |                                                                             | 9th Platino Awards                                               |
+|     7231 | Feroz Awards                                                     |         11 |   46 | 10th Feroz Awards                                          | 10e cérémonie des prix Feroz                                                | VIII Premios Feroz                                               |
+|     6290 | Robert Award                                                     |         13 |   46 | 18th Robert Awards                                         |                                                                             | 43rd Robert Awards                                               |
+|     5760 | British Academy Television Awards                                |         20 |   45 | 1965 Society of Film and Television Arts Television Awards |                                                                             | British Academy Television Awards 2011                           |
+|      964 | Un Certain Regard                                                |         21 |   44 | 2001 Cannes Film Festival                                  | Festival de Cannes 2001                                                     | 2026 Cannes Film Festival                                        |
++----------+------------------------------------------------------------------+------------+------+------------------------------------------------------------+-----------------------------------------------------------------------------+------------------------------------------------------------------+
++------------+----+------+------+------+----------------------------+----------------------------+----------------------------+----------------------------+-----------------------------------------------------------------------------------+
+| CER        | N  | Y1   | Y2   | FAMS | T2S_EN                     | T2S_FR                     | V1_EN                      | V1_FR                      | ALIASES                                                                           |
++------------+----+------+------+------+----------------------------+----------------------------+----------------------------+----------------------------+-----------------------------------------------------------------------------------+
+| Q109886    | 28 | 1929 | 1929 |    1 | 1st Academy Awards         | 1re cérémonie des Oscars   | 1st Academy Awards         | 1re cérémonie des Oscars   | |The 1st Academy Awards|                                                          |
+| Q508496    | 17 | 1929 | 1930 |    1 | 3rd Academy Awards         | 3e cérémonie des Oscars    | 3rd Academy Awards         | 3e cérémonie des Oscars    | |The 3rd Academy Awards|                                                          |
+| Q178809    | 13 | 1930 | 1930 |    1 | 2nd Academy Awards         | 2e cérémonie des Oscars    | 2nd Academy Awards         | 2e cérémonie des Oscars    | |1929 Academy Awards|The 2nd Academy Awards|                                      |
+| Q508539    | 16 | 1931 | 1931 |    1 | 4th Academy Awards         | 4e cérémonie des Oscars    | 4th Academy Awards         | 4e cérémonie des Oscars    | |The 4th Academy Awards|                                                          |
+| Q508662    | 24 | 1932 | 1932 |    1 | 5th Academy Awards         | 5e cérémonie des Oscars    | 5th Academy Awards         | 5e cérémonie des Oscars    | |The 5th Academy Awards|                                                          |
+| Q508570    | 32 | 1934 | 1934 |    1 | 6th Academy Awards         | 6e cérémonie des Oscars    | 6th Academy Awards         | 6e cérémonie des Oscars    | |The 6th Academy Awards|                                                          |
+| Q508451    | 36 | 1935 | 1935 |    1 | 7th Academy Awards         | 7e cérémonie des Oscars    | 7th Academy Awards         | 7e cérémonie des Oscars    | |The 7th Academy Awards|                                                          |
+| Q132080    | 36 | 1936 | 1936 |    1 | 8th Academy Awards         | 8e cérémonie des Oscars    | 8th Academy Awards         | 8e cérémonie des Oscars    | |The 8th Academy Awards|                                                          |
+| Q508426    | 42 | 1937 | 1937 |    1 | 9th Academy Awards         | 9e cérémonie des Oscars    | 9th Academy Awards         | 9e cérémonie des Oscars    | |The 9th Academy Awards|                                                          |
+| Q508601    | 47 | 1938 | 1938 |    1 | 10th Academy Awards        | 10e cérémonie des Oscars   | 10th Academy Awards        | 10e cérémonie des Oscars   | |The 10th Academy Awards|                                                         |
+| Q508390    | 48 | 1939 | 1939 |    1 | 11th Academy Awards        | 11e cérémonie des Oscars   | 11th Academy Awards        | 11e cérémonie des Oscars   | |The 11th Academy Awards|                                                         |
+| Q508513    | 51 | 1940 | 1940 |    1 | 12th Academy Awards        | 12e cérémonie des Oscars   | 12th Academy Awards        | 12e cérémonie des Oscars   | |The 12th Academy Awards|                                                         |
+| Q508554    | 51 | 1941 | 1941 |    1 | 13th Academy Awards        | 13e cérémonie des Oscars   | 13th Academy Awards        | 13e cérémonie des Oscars   | |The 13th Academy Awards|                                                         |
+| Q508406    | 63 | 1942 | 1942 |    1 | 14th Academy Awards        | 14e cérémonie des Oscars   | 14th Academy Awards        | 14e cérémonie des Oscars   | |The 14th Academy Awards|                                                         |
+| Q508528    | 60 | 1943 | 1943 |    1 | 15th Academy Awards        | 15e cérémonie des Oscars   | 15th Academy Awards        | 15e cérémonie des Oscars   | |The 15th Academy Awards|                                                         |
+| Q18623     |  2 | 1943 | 1943 |    1 | 1943                       | 1943                       | 1943                       | 1943                       |                                                                                   |
+| Q148609    | 68 | 1944 | 1944 |    1 | 16th Academy Awards        | 16e cérémonie des Oscars   | 16th Academy Awards        | 16e cérémonie des Oscars   | |The 16th Academy Awards|                                                         |
+| Q917159    | 59 | 1945 | 1945 |    1 | 17th Academy Awards        | 17e cérémonie des Oscars   | 17th Academy Awards        | 17e cérémonie des Oscars   | |The 17th Academy Awards|                                                         |
+| Q917178    | 60 | 1946 | 1946 |    1 | 18th Academy Awards        | 18e cérémonie des Oscars   | 18th Academy Awards        | 18e cérémonie des Oscars   | |The 18th Academy Awards|                                                         |
+| Q917174    | 57 | 1946 | 1947 |    1 | 19th Academy Awards        | 19e cérémonie des Oscars   | 19th Academy Awards        | 19e cérémonie des Oscars   | |The 19th Academy Awards|                                                         |
+| Q303473    | 58 | 1948 | 1948 |    1 | 20th Academy Awards        | 20e cérémonie des Oscars   | 20th Academy Awards        | 20e cérémonie des Oscars   | |The 20th Academy Awards|                                                         |
+| Q917170    | 68 | 1949 | 1949 |    1 | 21st Academy Awards        | 21e cérémonie des Oscars   | 21st Academy Awards        | 21e cérémonie des Oscars   | |The 21st Academy Awards|                                                         |
+| Q521644    | 72 | 1950 | 1950 |    1 | 22nd Academy Awards        | 22e cérémonie des Oscars   | 22nd Academy Awards        | 22e cérémonie des Oscars   | |The 22nd Academy Awards|                                                         |
+| Q917076    | 70 | 1951 | 1951 |    1 | 23rd Academy Awards        | 23e cérémonie des Oscars   | 23rd Academy Awards        | 23e cérémonie des Oscars   | |The 23rd Academy Awards|                                                         |
+| Q917184    | 68 | 1952 | 1952 |    1 | 24th Academy Awards        | 24e cérémonie des Oscars   | 24th Academy Awards        | 24e cérémonie des Oscars   | |The 24th Academy Awards|                                                         |
+| Q614408    | 61 | 1952 | 1953 |    1 | 25th Academy Awards        | 25e cérémonie des Oscars   | 25th Academy Awards        | 25e cérémonie des Oscars   | |The 25th Academy Awards|                                                         |
+| Q516479    | 75 | 1954 | 1954 |    1 | 26th Academy Awards        | 26e cérémonie des Oscars   | 26th Academy Awards        | 26e cérémonie des Oscars   | |The 26th Academy Awards|                                                         |
+| Q19020     |  1 | 1954 | 1954 |    1 | Academy Awards             | Oscars du cinéma           | Academy Awards             | Oscars du cinéma           | |Oscars|The Oscars|                                                               |
+| Q608130    | 66 | 1955 | 1955 |    1 | 27th Academy Awards        | 27e cérémonie des Oscars   | 27th Academy Awards        | 27e cérémonie des Oscars   | |The 27th Academy Awards|                                                         |
+| Q279914    | 68 | 1956 | 1956 |    1 | 28th Academy Awards        | 28e cérémonie des Oscars   | 28th Academy Awards        | 28e cérémonie des Oscars   | |The 28th Academy Awards|                                                         |
+| Q787207    | 76 | 1957 | 1957 |    1 | 29th Academy Awards        | 29e cérémonie des Oscars   | 29th Academy Awards        | 29e cérémonie des Oscars   | |The 29th Academy Awards|                                                         |
+| Q684095    | 46 | 1958 | 1958 |    2 | 30th Academy Awards        | 30e cérémonie des Oscars   | 30th Academy Awards        | 30e cérémonie des Oscars   | |The 30th Academy Awards|                                                         |
+| Q178975    | 52 | 1959 | 1959 |    1 | 31st Academy Awards        | 31e cérémonie des Oscars   | 31st Academy Awards        | 31e cérémonie des Oscars   | |The 31st Academy Awards|                                                         |
+| Q917167    | 73 | 1960 | 1960 |    2 | 32nd Academy Awards        | 32e cérémonie des Oscars   | 32nd Academy Awards        | 32e cérémonie des Oscars   | |The 32nd Academy Awards|                                                         |
+| Q917071    | 69 | 1961 | 1961 |    2 | 33rd Academy Awards        | 33e cérémonie des Oscars   | 33rd Academy Awards        | 33e cérémonie des Oscars   | |The 33rd Academy Awards|                                                         |
+| Q917163    | 67 | 1962 | 1962 |    2 | 34th Academy Awards        | 34e cérémonie des Oscars   | 34th Academy Awards        | 34e cérémonie des Oscars   | |The 34th Academy Awards|                                                         |
+| Q917148    | 69 | 1963 | 1963 |    2 | 35th Academy Awards        | 35e cérémonie des Oscars   | 35th Academy Awards        | 35e cérémonie des Oscars   | |The 35th Academy Awards|                                                         |
+| Q917143    | 61 | 1964 | 1964 |    1 | 36th Academy Awards        | 36e cérémonie des Oscars   | 36th Academy Awards        | 36e cérémonie des Oscars   | |The 36th Academy Awards|                                                         |
+| Q917138    | 65 | 1965 | 1965 |    1 | 37th Academy Awards        | 37e cérémonie des Oscars   | 37th Academy Awards        | 37e cérémonie des Oscars   | |The 37th Academy Awards|                                                         |
+| Q917067    | 63 | 1966 | 1966 |    1 | 38th Academy Awards        | 38e cérémonie des Oscars   | 38th Academy Awards        | 38e cérémonie des Oscars   | |The 38th Academy Awards|                                                         |
+| Q167214    | 68 | 1967 | 1967 |    1 | 39th Academy Awards        | 39e cérémonie des Oscars   | 39th Academy Awards        | 39e cérémonie des Oscars   | |The 39th Academy Awards|                                                         |
+| Q1065291   | 49 | 1968 | 1968 |    2 | 40th Academy Awards        | 40e cérémonie des Oscars   | 40th Academy Awards        | 40e cérémonie des Oscars   | |The 40th Academy Awards|                                                         |
+| Q544731    | 56 | 1969 | 1969 |    2 | 41st Academy Awards        | 41e cérémonie des Oscars   | 41st Academy Awards        | 41e cérémonie des Oscars   | |The 41st Academy Awards|                                                         |
+| Q221467    | 52 | 1970 | 1970 |    2 | 42nd Academy Awards        | 42e cérémonie des Oscars   | 42nd Academy Awards        | 42e cérémonie des Oscars   | |The 42nd Academy Awards|                                                         |
+| Q937162    | 52 | 1971 | 1971 |    2 | 43rd Academy Awards        | 43e cérémonie des Oscars   | 43rd Academy Awards        | 43e cérémonie des Oscars   | |The 43rd Academy Awards|                                                         |
+| Q289412    | 50 | 1972 | 1972 |    1 | 44th Academy Awards        | 44e cérémonie des Oscars   | 44th Academy Awards        | 44e cérémonie des Oscars   | |The 44th Academy Awards|                                                         |
+| Q918125    | 50 | 1973 | 1973 |    2 | 45th Academy Awards        | 45e cérémonie des Oscars   | 45th Academy Awards        | 45e cérémonie des Oscars   | |The 45th Academy Awards|                                                         |
+| Q2477      |  3 | 1973 | 1973 |    2 | 1973                       | 1973                       | 1973                       | 1973                       | |'73|MCMLXXIII|                                                                   |
+| Q570921    | 50 | 1974 | 1974 |    1 | 46th Academy Awards        | 46e cérémonie des Oscars   | 46th Academy Awards        | 46e cérémonie des Oscars   | |The 46th Academy Awards|                                                         |
+| Q369706    | 57 | 1975 | 1975 |    1 | 47th Academy Awards        | 47e cérémonie des Oscars   | 47th Academy Awards        | 47e cérémonie des Oscars   | |The 47th Academy Awards|                                                         |
+| Q611050    | 55 | 1976 | 1977 |    1 | 49th Academy Awards        | 49e cérémonie des Oscars   | 49th Academy Awards        | 49e cérémonie des Oscars   | |The 49th Academy Awards|                                                         |
+| Q388978    | 52 | 1976 | 1976 |    1 | 48th Academy Awards        | 48e cérémonie des Oscars   | 48th Academy Awards        | 48e cérémonie des Oscars   | |The 48th Academy Awards|                                                         |
+| Q900495    | 31 | 1976 | 1976 |    1 | 1st César Awards           | 1re cérémonie des César    | 1st César Awards           | 1re cérémonie des César    |                                                                                   |
+| Q24110     | 11 | 1977 | 1977 |    1 | 2nd César Awards           | 2e cérémonie des César     | 2nd César Awards           | 2e cérémonie des César     |                                                                                   |
+| Q282159    | 61 | 1978 | 1978 |    2 | 50th Academy Awards        | 50e cérémonie des Oscars   | 50th Academy Awards        | 50e cérémonie des Oscars   | |The 50th Academy Awards|                                                         |
+| Q24107     |  4 | 1978 | 1978 |    1 | 3rd César Awards           | 3e cérémonie des César     | 3rd César Awards           | 3e cérémonie des César     |                                                                                   |
+| Q1065282   | 61 | 1979 | 1979 |    1 | 51st Academy Awards        | 51e cérémonie des Oscars   | 51st Academy Awards        | 51e cérémonie des Oscars   | |The 51st Academy Awards|                                                         |
+| Q24105     |  6 | 1979 | 1979 |    1 | 4th César Awards           | 4e cérémonie des César     | 4th César Awards           | 4e cérémonie des César     |                                                                                   |
+| Q543438    | 58 | 1980 | 1980 |    1 | 52nd Academy Awards        | 52e cérémonie des Oscars   | 52nd Academy Awards        | 52e cérémonie des Oscars   | |The 52nd Academy Awards|                                                         |
+| Q24103     |  9 | 1980 | 1980 |    1 | 5th César Awards           | 5e cérémonie des César     | 5th César Awards           | 5e cérémonie des César     |                                                                                   |
+| Q767355    | 45 | 1981 | 1981 |    1 | 53rd Academy Awards        | 53e cérémonie des Oscars   | 53rd Academy Awards        | 53e cérémonie des Oscars   | |The 53rd Academy Awards|                                                         |
+| Q18959     |  7 | 1981 | 1981 |    1 | 6th César Awards           | 6e cérémonie des César     | 6th César Awards           | 6e cérémonie des César     |                                                                                   |
+| Q28969     | 59 | 1982 | 1982 |    2 | 54th Academy Awards        | 54e cérémonie des Oscars   | 54th Academy Awards        | 54e cérémonie des Oscars   | |The 54th Academy Awards|                                                         |
+| Q253351    |  6 | 1982 | 1982 |    1 | 7th César Awards           | 7e cérémonie des César     | 7th César Awards           | 7e cérémonie des César     |                                                                                   |
+| Q41918     | 62 | 1983 | 1983 |    2 | 55th Academy Awards        | 55e cérémonie des Oscars   | 55th Academy Awards        | 55e cérémonie des Oscars   | |The 55th Academy Awards|                                                         |
+| Q604085    | 11 | 1983 | 1983 |    1 | 8th César Awards           | 8e cérémonie des César     | 8th César Awards           | 8e cérémonie des César     |                                                                                   |
+| Q2434      |  4 | 1983 | 1983 |    4 | 1983                       | 1983                       | 1983                       | 1983                       |                                                                                   |
+| Q47193     | 57 | 1984 | 1984 |    2 | 56th Academy Awards        | 56e cérémonie des Oscars   | 56th Academy Awards        | 56e cérémonie des Oscars   | |The 56th Academy Awards|                                                         |
+| Q664926    | 16 | 1984 | 1984 |    1 | 9th César Awards           | 9e cérémonie des César     | 9th César Awards           | 9e cérémonie des César     |                                                                                   |
+| Q427425    | 57 | 1985 | 1985 |    2 | 57th Academy Awards        | 57e cérémonie des Oscars   | 57th Academy Awards        | 57e cérémonie des Oscars   | |The 57th Academy Awards|                                                         |
+| Q431673    |  7 | 1985 | 1985 |    1 | 10th César Awards          | 10e cérémonie des César    | 10th César Awards          | 10e cérémonie des César    |                                                                                   |
+| Q938235    | 55 | 1986 | 1986 |    2 | 58th Academy Awards        | 58e cérémonie des Oscars   | 58th Academy Awards        | 58e cérémonie des Oscars   | |The 58th Academy Awards|                                                         |
+| Q900497    | 13 | 1986 | 1986 |    1 | 11th César Awards          | 11e cérémonie des César    | 11th César Awards          | 11e cérémonie des César    |                                                                                   |
+| Q917235    | 57 | 1987 | 1987 |    1 | 59th Academy Awards        | 59e cérémonie des Oscars   | 59th Academy Awards        | 59e cérémonie des Oscars   | |The 59th Academy Awards|                                                         |
+| Q534636    | 16 | 1987 | 1987 |    1 | 12th César Awards          | 12e cérémonie des César    | 12th César Awards          | 12e cérémonie des César    |                                                                                   |
+| Q257443    | 59 | 1988 | 1988 |    1 | 60th Academy Awards        | 60e cérémonie des Oscars   | 60th Academy Awards        | 60e cérémonie des Oscars   | |The 60th Academy Awards|                                                         |
+| Q896950    | 11 | 1988 | 1988 |    1 | 13th César Awards          | 13e cérémonie des César    | 13th César Awards          | 13e cérémonie des César    |                                                                                   |
+| Q924339    | 60 | 1989 | 1989 |    1 | 61st Academy Awards        | 61e cérémonie des Oscars   | 61st Academy Awards        | 61e cérémonie des Oscars   | |The 61st Academy Awards|                                                         |
+| Q896955    | 11 | 1989 | 1989 |    1 | 14th César Awards          | 14e cérémonie des César    | 14th César Awards          | 14e cérémonie des César    |                                                                                   |
+| Q910864    | 60 | 1990 | 1990 |    2 | 62nd Academy Awards        | 62e cérémonie des Oscars   | 62nd Academy Awards        | 62e cérémonie des Oscars   | |The 62nd Academy Awards|                                                         |
+| Q900505    |  2 | 1990 | 1990 |    1 | 15th César Awards          | 15e cérémonie des César    | 15th César Awards          | 15e cérémonie des César    |                                                                                   |
+| Q222461    | 61 | 1991 | 1993 |    2 | 65th Academy Awards        | 65e cérémonie des Oscars   | 65th Academy Awards        | 65e cérémonie des Oscars   | |The 65th Academy Awards|                                                         |
+| Q910856    | 56 | 1991 | 1991 |    1 | 63rd Academy Awards        | 63e cérémonie des Oscars   | 63rd Academy Awards        | 63e cérémonie des Oscars   | |The 63rd Academy Awards|                                                         |
+| Q896977    |  2 | 1991 | 1991 |    1 | 16th César Awards          | 16e cérémonie des César    | 16th César Awards          | 16e cérémonie des César    |                                                                                   |
+| Q857047    | 63 | 1992 | 1992 |    1 | 64th Academy Awards        | 64e cérémonie des Oscars   | 64th Academy Awards        | 64e cérémonie des Oscars   | |The 64th Academy Awards|                                                         |
+| Q746045    | 17 | 1992 | 1992 |    1 | 17th César Awards          | 17e cérémonie des César    | 17th César Awards          | 17e cérémonie des César    |                                                                                   |
+| Q605056    |  4 | 1993 | 1993 |    1 | 18th César Awards          | 18e cérémonie des César    | 18th César Awards          | 18e cérémonie des César    |                                                                                   |
+| Q944352    | 58 | 1994 | 1994 |    2 | 66th Academy Awards        | 66e cérémonie des Oscars   | 66th Academy Awards        | 66e cérémonie des Oscars   | |The 66th Academy Awards|                                                         |
+| Q288313    |  9 | 1994 | 1994 |    1 | 19th César Awards          | 19e cérémonie des César    | 19th César Awards          | 19e cérémonie des César    |                                                                                   |
+| Q857001    | 74 | 1995 | 1995 |    2 | 67th Academy Awards        | 67e cérémonie des Oscars   | 67th Academy Awards        | 67e cérémonie des Oscars   | |The 67th Academy Awards|                                                         |
+| Q903494    | 64 | 1995 | 1996 |    1 | 68th Academy Awards        | 68e cérémonie des Oscars   | 68th Academy Awards        | 68e cérémonie des Oscars   | |The 68th Academy Awards|                                                         |
+| Q896972    | 11 | 1995 | 1995 |    1 | 20th César Awards          | 20e cérémonie des César    | 20th César Awards          | 20e cérémonie des César    |                                                                                   |
+| Q645595    |  1 | 1995 | 1995 |    1 | César Award for Best Film  | César du meilleur film     | César Award for Best Film  | César du meilleur film     | |Cesar Award for Best Film|                                                       |
+| Q896946    | 10 | 1996 | 1996 |    1 | 21st César Awards          | 21e cérémonie des César    | 21st César Awards          | 21e cérémonie des César    |                                                                                   |
+| Q903336    | 67 | 1997 | 1997 |    1 | 69th Academy Awards        | 69e cérémonie des Oscars   | 69th Academy Awards        | 69e cérémonie des Oscars   | |The 69th Academy Awards|                                                         |
+| Q276733    |  9 | 1997 | 1997 |    1 | 22nd César Awards          | 22e cérémonie des César    | 22nd César Awards          | 22e cérémonie des César    |                                                                                   |
+| Q536749    | 71 | 1998 | 1998 |    1 | 70th Academy Awards        | 70e cérémonie des Oscars   | 70th Academy Awards        | 70e cérémonie des Oscars   | |The 70th Academy Awards|                                                         |
+| Q225063    | 12 | 1998 | 1998 |    1 | 23rd César Awards          | 23e cérémonie des César    | 23rd César Awards          | 23e cérémonie des César    |                                                                                   |
+| Q263239    | 66 | 1999 | 1999 |    1 | 71st Academy Awards        | 71e cérémonie des Oscars   | 71st Academy Awards        | 71e cérémonie des Oscars   | |The 71st Academy Awards|                                                         |
+| Q334887    | 15 | 1999 | 1999 |    1 | 24th César Awards          | 24e cérémonie des César    | 24th César Awards          | 24e cérémonie des César    |                                                                                   |
+| Q429319    | 54 | 2000 | 2000 |    1 | 72nd Academy Awards        | 72e cérémonie des Oscars   | 72nd Academy Awards        | 72e cérémonie des Oscars   | |The 72nd Academy Awards|                                                         |
+| Q401612    |  8 | 2000 | 2000 |    1 | 25th César Awards          | 25e cérémonie des César    | 25th César Awards          | 25e cérémonie des César    |                                                                                   |
+| Q751924    | 50 | 2001 | 2001 |    1 | 73rd Academy Awards        | 73e cérémonie des Oscars   | 73rd Academy Awards        | 73e cérémonie des Oscars   | |The 73rd Academy Awards|                                                         |
+| Q421542    |  6 | 2001 | 2001 |    1 | 26th César Awards          | 26e cérémonie des César    | 26th César Awards          | 26e cérémonie des César    |                                                                                   |
+| Q753167    | 61 | 2002 | 2002 |    2 | 74th Academy Awards        | 74e cérémonie des Oscars   | 74th Academy Awards        | 74e cérémonie des Oscars   | |The 74th Academy Awards|                                                         |
+| Q499580    |  7 | 2002 | 2002 |    1 | 27th César Awards          | 27e cérémonie des César    | 27th César Awards          | 27e cérémonie des César    |                                                                                   |
+| Q740425    | 55 | 2003 | 2003 |    1 | 75th Academy Awards        | 75e cérémonie des Oscars   | 75th Academy Awards        | 75e cérémonie des Oscars   | |The 75th Academy Awards|                                                         |
+| Q587393    | 19 | 2003 | 2003 |    1 | 28th César Awards          | 28e cérémonie des César    | 28th César Awards          | 28e cérémonie des César    |                                                                                   |
+| Q458646    | 65 | 2004 | 2004 |    1 | 76th Academy Awards        | 76e cérémonie des Oscars   | 76th Academy Awards        | 76e cérémonie des Oscars   | |The 76th Academy Awards|                                                         |
+| Q372154    | 20 | 2004 | 2004 |    1 | 29th César Awards          | 29e cérémonie des César    | 29th César Awards          | 29e cérémonie des César    |                                                                                   |
+| Q504962    | 64 | 2005 | 2005 |    2 | 77th Academy Awards        | 77e cérémonie des Oscars   | 77th Academy Awards        | 77e cérémonie des Oscars   | |The 77th Academy Awards|                                                         |
+| Q660332    |  7 | 2005 | 2005 |    1 | 30th César Awards          | 30e cérémonie des César    | 30th César Awards          | 30e cérémonie des César    |                                                                                   |
+| Q319132    | 72 | 2006 | 2006 |    1 | 78th Academy Awards        | 78e cérémonie des Oscars   | 78th Academy Awards        | 78e cérémonie des Oscars   | |The 78th Academy Awards|                                                         |
+| Q767326    | 14 | 2006 | 2006 |    1 | 31st César Awards          | 31e cérémonie des César    | 31st César Awards          | 31e cérémonie des César    |                                                                                   |
+| Q213699    | 60 | 2007 | 2007 |    2 | 79th Academy Awards        | 79e cérémonie des Oscars   | 79th Academy Awards        | 79e cérémonie des Oscars   | |The 79th Academy Awards|                                                         |
+| Q897541    | 18 | 2007 | 2007 |    1 | 32nd César Awards          | 32e cérémonie des César    | 32nd César Awards          | 32e cérémonie des César    |                                                                                   |
+| Q215132    | 63 | 2008 | 2008 |    1 | 80th Academy Awards        | 80e cérémonie des Oscars   | 80th Academy Awards        | 80e cérémonie des Oscars   | |The 80th Academy Awards|                                                         |
+| Q1150626   | 19 | 2008 | 2008 |    1 | 33rd César Awards          | 33e cérémonie des César    | 33rd César Awards          | 33e cérémonie des César    |                                                                                   |
+| Q190441    | 53 | 2009 | 2009 |    2 | 81st Academy Awards        | 81e cérémonie des Oscars   | 81st Academy Awards        | 81e cérémonie des Oscars   | |The 81st Academy Awards|                                                         |
+| Q261124    |  9 | 2009 | 2009 |    1 | 34th César Awards          | 34e cérémonie des César    | 34th César Awards          | 34e cérémonie des César    |                                                                                   |
+| Q189836    | 63 | 2010 | 2010 |    1 | 82nd Academy Awards        | 82e cérémonie des Oscars   | 82nd Academy Awards        | 82e cérémonie des Oscars   | |The 82nd Academy Awards|                                                         |
+| Q900523    | 15 | 2010 | 2010 |    1 | 35th César Awards          | 35e cérémonie des César    | 35th César Awards          | 35e cérémonie des César    |                                                                                   |
+| Q183355    | 64 | 2011 | 2011 |    1 | 83rd Academy Awards        | 83e cérémonie des Oscars   | 83rd Academy Awards        | 83e cérémonie des Oscars   | |The 83rd Academy Awards|                                                         |
+| Q180675    | 63 | 2011 | 2012 |    2 | 84th Academy Awards        | 84e cérémonie des Oscars   | 84th Academy Awards        | 84e cérémonie des Oscars   | |The 84th Academy Awards|                                                         |
+| Q245949    | 20 | 2011 | 2011 |    1 | 36th César Awards          | 36e cérémonie des César    | 36th César Awards          | 36e cérémonie des César    |                                                                                   |
+| Q248688    | 65 | 2012 | 2013 |    2 | 85th Academy Awards        | 85e cérémonie des Oscars   | 85th Academy Awards        | 85e cérémonie des Oscars   | |2013 Academy Awards|2013 Oscars|85th Oscars|Oscars 2013|The 85th Academy Awards| |
+| Q675929    | 16 | 2012 | 2012 |    1 | 37th César Awards          | 37e cérémonie des César    | 37th César Awards          | 37e cérémonie des César    |                                                                                   |
+| Q13419956  | 74 | 2013 | 2014 |    2 | 86th Academy Awards        | 86e cérémonie des Oscars   | 86th Academy Awards        | 86e cérémonie des Oscars   | |The 86th Academy Awards|                                                         |
+| Q2263724   | 14 | 2013 | 2013 |    1 | 38th César Awards          | 38e cérémonie des César    | 38th César Awards          | 38e cérémonie des César    |                                                                                   |
+| Q16773560  | 72 | 2014 | 2015 |    2 | 87th Academy Awards        | 87e cérémonie des Oscars   | 87th Academy Awards        | 87e cérémonie des Oscars   | |The 87th Academy Awards|                                                         |
+| Q15695059  | 16 | 2014 | 2014 |    1 | 39th César Awards          | 39e cérémonie des César    | 39th César Awards          | 39e cérémonie des César    |                                                                                   |
+| Q20022969  | 65 | 2015 | 2016 |    2 | 88th Academy Awards        | 88e cérémonie des Oscars   | 88th Academy Awards        | 88e cérémonie des Oscars   | |The 88th Academy Awards|                                                         |
+| Q17620755  | 20 | 2015 | 2015 |    1 | 40th César Awards          | 40e cérémonie des César    | 40th César Awards          | 40e cérémonie des César    |                                                                                   |
+| Q21187613  | 17 | 2016 | 2016 |    1 | 41st César Awards          | 41e cérémonie des César    | 41st César Awards          | 41e cérémonie des César    |                                                                                   |
+| Q24636843  | 69 | 2017 | 2018 |    1 | 90th Academy Awards        | 90e cérémonie des Oscars   | 90th Academy Awards        | 90e cérémonie des Oscars   | |2018 Academy Awards|2018 Oscars|90th Oscars|Oscars 2018|The 90th Academy Awards| |
+| Q22076019  | 62 | 2017 | 2017 |    1 | 89th Academy Awards        | 89e cérémonie des Oscars   | 89th Academy Awards        | 89e cérémonie des Oscars   | |2017 Academy Awards|2017 Oscars|The 89th Academy Awards|                         |
+| Q27595486  | 25 | 2017 | 2017 |    1 | 42nd César Awards          | 42e cérémonie des César    | 42nd César Awards          | 42e cérémonie des César    |                                                                                   |
+| Q16958965  |  1 | 2017 | 2017 |    1 | NULL                       | NULL                       | NULL                       | NULL                       | NULL                                                                              |
+| Q44382540  | 50 | 2018 | 2018 |    1 | 43rd César Awards          | 43e cérémonie des César    | 43rd César Awards          | 43e cérémonie des César    |                                                                                   |
+| Q16958977  |  1 | 2018 | 2018 |    1 | NULL                       | NULL                       | NULL                       | NULL                       | NULL                                                                              |
+| Q59456966  | 80 | 2019 | 2019 |    1 | 91st Academy Awards        | 91e cérémonie des Oscars   | 91st Academy Awards        | 91e cérémonie des Oscars   | |2019 Academy Awards|The 91st Academy Awards|                                     |
+| Q47496499  | 58 | 2019 | 2020 |    2 | 92nd Academy Awards        | 92e cérémonie des Oscars   | 92nd Academy Awards        | 92e cérémonie des Oscars   | |Oscars 2020|The 92nd Academy Awards|                                             |
+| Q59286956  | 25 | 2019 | 2019 |    1 | 44th César Awards          | 44e cérémonie des César    | 44th César Awards          | 44e cérémonie des César    |                                                                                   |
+| Q76161845  | 24 | 2020 | 2020 |    1 | 45th César Awards          | 45e cérémonie des César    | 45th César Awards          | 45e cérémonie des César    |                                                                                   |
+| Q57246152  | 61 | 2021 | 2021 |    2 | 93rd Academy Awards        | 93e cérémonie des Oscars   | 93rd Academy Awards        | 93e cérémonie des Oscars   | |The 93rd Academy Awards|                                                         |
+| Q104727392 | 20 | 2021 | 2021 |    1 | 46th César Awards          | 46e cérémonie des César    | 46th César Awards          | 46e cérémonie des César    |                                                                                   |
+| Q66707607  | 70 | 2022 | 2023 |    2 | 95th Academy Awards        | 95e cérémonie des Oscars   | 95th Academy Awards        | 95e cérémonie des Oscars   | |The 95th Academy Awards|                                                         |
+| Q66707597  | 57 | 2022 | 2022 |    2 | 94th Academy Awards        | 94e cérémonie des Oscars   | 94th Academy Awards        | 94e cérémonie des Oscars   | |The 94th Academy Awards|                                                         |
+| Q109048767 | 40 | 2022 | 2022 |    1 | 47th César Awards          | 47e cérémonie des César    | 47th César Awards          | 47e cérémonie des César    |                                                                                   |
+| Q115891338 | 39 | 2023 | 2023 |    1 | 48th César Awards          | 48e cérémonie des César    | 48th César Awards          | 48e cérémonie des César    |                                                                                   |
+| Q85314819  | 63 | 2024 | 2024 |    2 | 96th Academy Awards        | 96e cérémonie des Oscars   | 96th Academy Awards        | 96e cérémonie des Oscars   | |Oscars 2024|The 96th Academy Awards|2024 Academy Awards|2024 Oscars|             |
+| Q123745037 | 31 | 2024 | 2024 |    1 | 49th César Awards          | 49e cérémonie des César    | 49th César Awards          | 49e cérémonie des César    |                                                                                   |
+| Q85315076  | 61 | 2025 | 2025 |    2 | 97th Academy Awards        | 97e cérémonie des Oscars   | 97th Academy Awards        | 97e cérémonie des Oscars   | |Oscars 2025|The 97th Academy Awards|                                             |
+| Q130356848 | 27 | 2025 | 2025 |    1 | 50th César Awards          | 50e cérémonie des César    | 50th César Awards          | 50e cérémonie des César    |                                                                                   |
+| Q136490177 | 24 | 2025 | 2026 |    1 | 51st César Awards          | 51e cérémonie des César    | 51st César Awards          | 51e cérémonie des César    |                                                                                   |
+| Q174389    |  1 | 2025 | 2025 |    1 | César Award                | César du cinéma            | César Award                | César du cinéma            | |Cesar Award|                                                                     |
+| Q85315079  | 61 | 2026 | 2026 |    1 | 98th Academy Awards        | 98e cérémonie des Oscars   | 98th Academy Awards        | 98e cérémonie des Oscars   | |Oscars 2026|The 98th Academy Awards|                                             |
++------------+----+------+------+------+----------------------------+----------------------------+----------------------------+----------------------------+-----------------------------------------------------------------------------------+
++------------+-----+------+---------------------------------------------------+----------------------------------------------------------+
+| CER        | N   | Y1   | T2S_EN                                            | T2S_FR                                                   |
++------------+-----+------+---------------------------------------------------+----------------------------------------------------------+
+| Q341302    | 148 | 1993 | Czech Lion Awards                                 | Lion tchèque                                             |
+| Q138481168 |  44 | 2026 | 2026 Cannes Film Festival                         | Festival de Cannes 2026                                  |
+| Q119141934 |  35 | 2024 | 2024 Cannes Film Festival                         | Festival de Cannes 2024                                  |
+| Q24204092  |  29 | 2017 | 2017 Cannes Film Festival                         | Festival de Cannes 2017                                  |
+| Q55436055  |  28 | 2019 | 2019 Cannes Film Festival                         | Festival de Cannes 2019                                  |
+| Q120115674 |  27 | 2023 | Annecy International Animation Film Festival 2023 | Festival international du film d'animation d'Annecy 2023 |
+| Q126101704 |  27 | 2025 | 2025 Cannes Film Festival                         | Festival de Cannes 2025                                  |
+| Q43119724  |  27 | 2018 | 2018 Cannes Film Festival                         | Festival de Cannes 2018                                  |
+| Q100231227 |  25 | 2021 | 2021 Cannes Film Festival                         | Festival de Cannes 2021                                  |
+| Q107526152 |  25 | 2022 | 2022 Cannes Film Festival                         | Festival de Cannes 2022                                  |
+| Q115484744 |  23 | 2023 | 2023 Cannes Film Festival                         | Festival de Cannes 2023                                  |
+| Q131767186 |  23 | 2025 | German Film Award 2025                            | 75e cérémonie du Deutscher Filmpreis                     |
+| Q125760591 |  20 | 2024 | Annecy 2024                                       | Festival international du film d'animation d'Annecy 2024 |
+| Q15303094  |  19 | 2014 | 2014 Cannes Film Festival                         | Festival de Cannes 2014                                  |
+| Q841363    |  19 | 2012 | 2012 Cannes Film Festival                         | Festival de Cannes 2012                                  |
+| Q12052970  |  18 | 1995 | list of recipients of the Czech Medal of Merit    |                                                          |
+| Q11973238  |  17 | 2013 | Gullruten 2013                                    |                                                          |
+| Q107718641 |  16 | 2021 | 2021 San Sebastián International Film Festival    | Festival international du film de Saint-Sébastien 2021   |
+| Q111905336 |  16 | 2022 | Gullruten 2022                                    |                                                          |
+| Q18693481  |  16 | 2000 | Jussi Awards 2000                                 | cérémonie des Jussis 2000                                |
+| Q20112305  |  16 | 2015 | Gullruten 2015                                    |                                                          |
+| Q31079612  |  16 | 2017 | Gullruten 2017                                    | Gullruten 2017                                           |
+| Q406686    |  16 | 2011 | Satellite Awards 2011                             | 16e cérémonie des Satellite Awards                       |
+| Q500655    |  16 | 2012 | Satellite Awards 2012                             | 17e cérémonie des Satellite Awards                       |
+| Q11942651  |  15 | 2011 | III Gaudí Awards                                  |                                                          |
+| Q124393474 |  15 | 2024 | Austrian Film Awards 2024                         |                                                          |
+| Q131388833 |  15 | 2024 | National Board of Review Awards 2024              | National Board of Review Awards 2024                     |
+| Q945315    |  15 | 2006 | 2006 Cannes Film Festival                         | Festival de Cannes 2006                                  |
+| Q97280297  |  15 | 2020 | 2020 Czech Lion Awards                            |                                                          |
+| Q1045972   |  14 | 2002 | 2002 Cannes Film Festival                         | Festival de Cannes 2002                                  |
+| Q12398172  |  14 | 2010 | 2010 Mestre Mateo Awards                          |                                                          |
+| Q25433378  |  14 | 2016 | Gullruten 2016                                    |                                                          |
+| Q510527    |  14 | 2011 | 2011 Cannes Film Festival                         | Festival de Cannes 2011                                  |
+| Q6359604   |  14 | 1995 | 1995 Premios Ondas                                | Premios Ondas 1995                                       |
+| Q7709640   |  14 | 1998 | Thalia Awards                                     | Prix Thalia                                              |
+| Q919233    |  14 | 2004 | 2004 Cannes Film Festival                         | Festival de Cannes 2004                                  |
+| Q116172160 |  13 | 2022 | BAFTA's Children & Young People Awards 2022       | BAFTA's Children & Young People Awards 2022              |
+| Q11867981  |  13 | 2006 | Jussi Awards 2006                                 | cérémonie des Jussis 2006                                |
+| Q11973235  |  13 | 2010 | Gullruten 2010                                    |                                                          |
+| Q123724899 |  13 | 2023 | National Board of Review Awards 2023              | National Board of Review Awards 2023                     |
+| Q1542192   |  13 | 2000 | Golden Satellite Awards 1999                      | 4e cérémonie des Satellite Awards                        |
+| Q21061237  |  13 | 2016 | 2016 Cannes Film Festival                         | Festival de Cannes 2016                                  |
+| Q2891443   |  13 | 2013 | 2013 Cannes Film Festival                         | Festival de Cannes 2013                                  |
+| Q304736    |  13 | 2009 | 2009 Cannes Film Festival                         | Festival de Cannes 2009                                  |
+| Q77256802  |  13 | 2019 | National Board of Review Awards 2019              | National Board of Review Awards 2019                     |
+| Q785043    |  13 | 1946 | 1946 Cannes Film Festival                         | Festival de Cannes 1946                                  |
+| Q1091419   |  12 | 2007 | 2007 Cannes Film Festival                         | Festival de Cannes 2007                                  |
+| Q110038193 |  12 | 2021 | Berlanga Awards 2021                              |                                                          |
+| Q12398169  |  12 | 2007 | 2007 Mestre Mateo Awards                          |                                                          |
+| Q17779415  |  12 | 2012 | Gullruten 2012                                    |                                                          |
+| Q18693493  |  12 | 2010 | Jussi Awards 2010                                 | cérémonie des Jussis 2010                                |
+| Q20543780  |  12 | 2006 | 2006 Mestre Mateo Awards                          |                                                          |
+| Q24026476  |  12 | 2015 | 2015 Mestre Mateo Awards                          |                                                          |
+| Q3557060   |  12 | 2009 | Victoires de la musique 2009                      | Victoires de la musique 2009                             |
+| Q3557062   |  12 | 2010 | Victoires de la musique 2010                      | Victoires de la musique 2010                             |
+| Q43091994  |  12 | 2018 | 2018 MTV Europe Music Awards                      | MTV Europe Music Awards 2018                             |
+| Q43379479  |  12 | 2018 | 2018 MTV Movie & TV Awards                        | MTV Movie & TV Awards 2018                               |
+| Q548316    |  12 | 2005 | 2005 Cannes Film Festival                         | Festival de Cannes 2005                                  |
+| Q106464775 |  11 | 2020 | 2020 Mestre Mateo Awards                          |                                                          |
+| Q12398167  |  11 | 2002 | 2002 Mestre Mateo Awards                          |                                                          |
++------------+-----+------+---------------------------------------------------+----------------------------------------------------------+
++--------------------------------+------+---------------+-----------+
+| AWARD_NAME                     | WINS | WITH_CEREMONY | WITH_YEAR |
++--------------------------------+------+---------------+-----------+
+| Academy Awards                 | 6153 |          5652 |      5951 |
+| Primetime Emmy Award           | 3336 |          1820 |      3017 |
+| Golden Globes                  | 2254 |           628 |      1835 |
+| British Academy Film Awards    | 2102 |           954 |      1687 |
+| Filmfare Awards                | 2097 |           245 |      1257 |
+| Grammy Awards                  | 1839 |           446 |      1590 |
+| César Award                    | 1717 |           804 |      1502 |
+| European Film Awards           | 1481 |          1429 |      1464 |
+| AACTA Awards                   | 1299 |           173 |      1205 |
+| Goya Awards                    | 1283 |           274 |      1148 |
+| David di Donatello             | 1252 |           194 |       609 |
+| Saturn Awards                  | 1239 |           563 |      1000 |
+| National Film Awards           | 1224 |           175 |       760 |
+| Cannes Film Festival Awards    | 1154 |           397 |      1074 |
+| Tony Awards                    | 1124 |          1021 |      1089 |
+| Satellite Awards               |  918 |           357 |       737 |
+| Nastro d'Argento               |  875 |           111 |       383 |
+| Actor Awards                   |  749 |           199 |       548 |
+| Golden Raspberry Awards        |  715 |           429 |       622 |
+| Film Independent Spirit Awards |  672 |           237 |       530 |
+| Daytime Emmy Award             |  666 |           148 |       568 |
+| Silver Bear                    |  593 |           170 |       539 |
+| Jussi Awards                   |  548 |           390 |       484 |
+| Critics' Choice Awards         |  507 |           212 |       404 |
+| Hong Kong Film Awards          |  475 |           170 |       327 |
+| Amanda Awards                  |  472 |           113 |       461 |
+| Guldbagge Awards               |  466 |           103 |       364 |
+| Czech Lion Awards              |  426 |           266 |       394 |
+| Genie Awards                   |  413 |           229 |       353 |
+|                                |  411 |           117 |       358 |
++--------------------------------+------+---------------+-----------+
+*************************** 1. row ***************************
+               ID_T2S_EVALUATION: 2304
+                        QUESTION: List persons rewarded at the 84th Academy Awards
+                     QUESTION_FR: Liste des personnes récompensées lors de la 84e cérémonie des Oscars
+                       IS_SAMPLE: 1
+                         IS_EVAL: 1
+                     IS_SHOWCASE: NULL
+      ID_T2S_EVALUATION_CATEGORY: 49
+                         DELETED: 0
+                   DISPLAY_ORDER: 120
+                      ID_CREATOR: 1
+                       DAT_CREAT: 2026-04-13
+                        ID_OWNER: 1
+                     TIM_UPDATED: 2026-12-06 11:15:49
+                       LONG_DESC: 
+                         MOT_CLE: NULL
+                    MOT_CLE_AUTO: NULL
+                 ID_USER_UPDATED: 1
+         ASSERTIONS_QUERY_RESULT: ID_PERSON IN (290, 1243, 5064, 13235, 56024, 472101, 20674, 2589, 40471, 1638, 105648, 935043, 1445972, 32491, 9026, 964726, 240740, 2366, 6944, 67717, 1704, 1402031, 1395713, 161932, 13309)
+    ASSERTIONS_ENTITY_EXTRACTION: 
+            ASSERTIONS_SQL_QUERY: 
+         ASSERTIONS_RESULT_SHAPE: NULL
+           ASSERTION_REFRESH_SQL: NULL
+          ASSERTION_REFRESH_LAST: NULL
+                 RESOLUTION_MODE: standard
+                      INPUT_KIND: NULL
+                INPUT_IMAGE_PATH: NULL
+ASSERTIONS_VISION_IDENTIFICATION: NULL
+*************************** 2. row ***************************
+               ID_T2S_EVALUATION: 2305
+                        QUESTION: List movies rewarded at the 84th Academy Awards
+                     QUESTION_FR: Liste des films récompensés lors de la 84e cérémonie des Oscars
+                       IS_SAMPLE: 1
+                         IS_EVAL: 1
+                     IS_SHOWCASE: NULL
+      ID_T2S_EVALUATION_CATEGORY: 11
+                         DELETED: 0
+                   DISPLAY_ORDER: 110
+                      ID_CREATOR: 1
+                       DAT_CREAT: 2026-04-13
+                        ID_OWNER: 1
+                     TIM_UPDATED: 2026-12-06 11:15:49
+                       LONG_DESC: 
+                         MOT_CLE: NULL
+                    MOT_CLE_AUTO: NULL
+                 ID_USER_UPDATED: 1
+         ASSERTIONS_QUERY_RESULT: ID_MOVIE IN (50014, 55347, 60243, 65057, 65754, 74643, 89191, 86412, 82620, 59436, 44826, 44896, 92965, 71688)
+    ASSERTIONS_ENTITY_EXTRACTION: seteq(entity_keys($), [&quot;Award_name1&quot;])
+            ASSERTIONS_SQL_QUERY: 
+         ASSERTIONS_RESULT_SHAPE: NULL
+           ASSERTION_REFRESH_SQL: NULL
+          ASSERTION_REFRESH_LAST: NULL
+                 RESOLUTION_MODE: standard
+                      INPUT_KIND: NULL
+                INPUT_IMAGE_PATH: NULL
+ASSERTIONS_VISION_IDENTIFICATION: NULL
+*************************** 3. row ***************************
+               ID_T2S_EVALUATION: 2310
+                        QUESTION: Which persons did win at the 1st academy awards?
+                     QUESTION_FR: Quelles personnes ont été récompensées lors de la 1re cérémonie des Oscars ?
+                       IS_SAMPLE: 1
+                         IS_EVAL: 1
+                     IS_SHOWCASE: NULL
+      ID_T2S_EVALUATION_CATEGORY: 49
+                         DELETED: 0
+                   DISPLAY_ORDER: 130
+                      ID_CREATOR: 1
+                       DAT_CREAT: 2026-04-15
+                        ID_OWNER: 1
+                     TIM_UPDATED: 2026-12-26 13:12:33
+                       LONG_DESC: 
+                         MOT_CLE: NULL
+                    MOT_CLE_AUTO: NULL
+                 ID_USER_UPDATED: 1
+         ASSERTIONS_QUERY_RESULT: ID_PERSON IN (2000, 11489, 14855, 2895, 9080, 4341)
+    ASSERTIONS_ENTITY_EXTRACTION: 
+            ASSERTIONS_SQL_QUERY: 
+         ASSERTIONS_RESULT_SHAPE: NULL
+           ASSERTION_REFRESH_SQL: NULL
+          ASSERTION_REFRESH_LAST: NULL
+                 RESOLUTION_MODE: standard
+                      INPUT_KIND: NULL
+                INPUT_IMAGE_PATH: NULL
+ASSERTIONS_VISION_IDENTIFICATION: NULL
+*************************** 4. row ***************************
+               ID_T2S_EVALUATION: 2311
+                        QUESTION: Which movies did win at the 1st academy awards?
+                     QUESTION_FR: Quels films ont été récompensés lors de la 1re cérémonie des Oscars ?
+                       IS_SAMPLE: 1
+                         IS_EVAL: 1
+                     IS_SHOWCASE: NULL
+      ID_T2S_EVALUATION_CATEGORY: 11
+                         DELETED: 0
+                   DISPLAY_ORDER: 120
+                      ID_CREATOR: 1
+                       DAT_CREAT: 2026-04-15
+                        ID_OWNER: 1
+                     TIM_UPDATED: 2026-12-31 17:33:09
+                       LONG_DESC: 
+                         MOT_CLE: NULL
+                    MOT_CLE_AUTO: NULL
+                 ID_USER_UPDATED: 1
+         ASSERTIONS_QUERY_RESULT: ID_MOVIE IN (28966, 631, 82474, 42565, 102384, 85499, 52679, 28391)
+    ASSERTIONS_ENTITY_EXTRACTION: seteq(entity_keys($), [&quot;Award_name1&quot;])
+            ASSERTIONS_SQL_QUERY: 
+         ASSERTIONS_RESULT_SHAPE: NULL
+           ASSERTION_REFRESH_SQL: NULL
+          ASSERTION_REFRESH_LAST: NULL
+                 RESOLUTION_MODE: standard
+                      INPUT_KIND: NULL
+                INPUT_IMAGE_PATH: NULL
+ASSERTIONS_VISION_IDENTIFICATION: NULL
